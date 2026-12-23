@@ -1,0 +1,16 @@
+name: Prueba de ola larga
+on: {push: {branches: [prueba-ola-larga]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy eccodes==2.42.0
+      - run: python bajar.py
+      - run: |
+          cd datos && git init -q -b datos-prueba-ola-larga && git config user.name o && git config user.email a@users.noreply.github.com && git add . && git commit -qm p
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos-prueba-ola-larga
