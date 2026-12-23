@@ -1,12 +1,13 @@
 """
-olas_reentreno.py — v1.0
+olas_reentreno.py — v1.1
 CNAT · Reentrenamiento semanal del pronóstico de oleaje con olas medidas por satélite. MICROHELP © 2026
 Solo corre en GitHub Actions (.github/workflows/olas_reentreno.yml): usa bibliotecas que no caben en Render.
 
 1. Baja de Copernicus Marine las olas medidas en las últimas semanas (producto WAVE_GLO_PHY_SWH_L3_NRT_014_001).
 2. Las junta con lo que la NOAA había pronosticado para ese momento, con 0, 1, 3 y 5 días de anticipación.
 3. Las suma a pares.csv.gz (rama datos-olas) y entrena un modelo nuevo.
-4. El modelo nuevo reemplaza al vigente solo si, entrenado sin las últimas 8 semanas, las pronostica al menos igual de bien.
+4. Hace lo mismo con la agitación en la costa que midieron los mareógrafos (costa.csv.gz; se la pide al servidor).
+5. Cada modelo nuevo reemplaza al vigente solo si, entrenado sin las últimas 8 semanas, las pronostica al menos igual de bien.
 """
 
 import asyncio
@@ -20,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from olas_costa import LIMITES as LIM_COSTA, PUERTOS as PUERTOS_COSTA, RASGOS, agitacion, rasgos, revisar_costa
 from olas_modelo import CELDAS, ZONAS, predecir, revisar
 
 PUERTOS, PLAZOS, COLS = list(CELDAS), (0, 1, 3, 5), ["sat", "p", "v", "t", "l", "H", "G", "T", "A"]
@@ -91,8 +93,8 @@ async def bajar_noaa(desde, hasta):
         for l, r in await asyncio.gather(*tareas):
             if r:
                 t = (pd.Timestamp(r[0]).tz_localize(None) - pd.Timedelta(hours=5)).floor("6h")
-                filas += [(l, p, t, *v) for p, v in r[1].items() if None not in v]
-    return pd.DataFrame(filas, columns=["l", "p", "t", "G", "T", "A"]).drop_duplicates(["l", "p", "t"])
+                filas += [(l, p, t, *(v.get(c) for c in ("HTSGW", "PERPW", "DIRPW")), *rasgos(v).values()) for p, v in r[1].items()]
+    return pd.DataFrame(filas, columns=["l", "p", "t", "G", "T", "A", *RASGOS]).drop_duplicates(["l", "p", "t"])
 
 
 # ─── Entrenamiento ───
@@ -139,6 +141,85 @@ def decidir(pares, vigente, normal_noaa, hoy):
     return entrenar(pares, normal_noaa, f"{hoy:%Y.%m.%d}"), gana, {"aspirante": aspirante, "vigente": actual}
 
 
+# ─── Agitación en la costa ───
+
+def _ajuste(q, cols, freno=.03):
+    """agitación² = base + Σ c·rasgo, con c ≥ 0 y error relativo"""
+    from scipy.optimize import nnls
+    y = (q.hf / q.habitual).values ** 2
+    a = np.column_stack([np.ones(len(q))] + [sum(q[r] for r in c) for c in cols])
+    s = np.abs(a).mean(0)
+    s[s == 0] = 1
+    n = np.sqrt(len(q))
+    b = nnls(np.vstack([(a / s) / y[:, None] / n, np.eye(a.shape[1]) * freno]), np.r_[np.ones(len(q)) / n, np.zeros(a.shape[1])])[0]
+    return b / s
+
+
+def entrenar_costa(d, version):
+    d = d.copy()
+    habitual = d[d.l == 0].groupby("p").hf.median()
+    d["habitual"] = d.p.map(habitual)
+    puertos, partes = {}, []
+    for p, q in d.groupby("p"):
+        x = np.column_stack([np.ones(len(q))] + [q[r] for r in RASGOS])
+        re, vs, cs = (q.hf / q.habitual).values, [], []
+        for cols in ([("S0", "N0"), ("S2", "N2"), ("S4", "N4")], [(r,) for r in RASGOS]):
+            b = _ajuste(q, cols)
+            b = np.r_[b, b[1:]] if len(b) == 4 else b
+            k = np.median(re / np.sqrt(x @ b))
+            cs.append([round(float(c), 5) for c in b * k * k])
+            vs.append(np.log(np.sqrt(np.maximum(1e-6, x @ np.array(cs[-1])))))
+        v, y = np.mean(vs, 0), np.log(re)
+        puertos[p] = {"sin_rumbo": cs[0], "con_rumbo": cs[1], "media": round(float(v.mean()), 4), "centro": round(float(y.mean()), 4)}
+        partes.append((v - v.mean(), y - y.mean()))
+    v, y = (np.concatenate(z) for z in zip(*partes))
+    return revisar_costa({"version": version, "hasta": str(d.t.max().date()), "tramos": int((d.l == 0).sum()), "escala": round(float(y.std() / v.std()), 4), "puertos": puertos}), habitual
+
+
+def medir_costa(m, d, habitual, plazo=5):
+    x = d[d.l == plazo].copy()
+    if not len(x):
+        return None
+    x["pr"] = [agitacion(m, p, dict(zip(RASGOS, v))) for p, v in zip(x.p, x[list(RASGOS)].values.tolist())]
+    x["re"], x["z"] = x.hf / x.p.map(habitual), x.p.map({p: z for z, ps in ZONAS.items() for p in ps})
+    z = x.groupby(["z", "t"])[["pr", "re"]].median()
+    a, b = np.digitize(z.re, LIM_COSTA), np.digitize(z.pr, LIM_COSTA)
+    return {"error": round(float(np.abs(np.log(z.pr / z.re)).mean()), 3), "acierta": round(float((a == b).mean()), 3), "tramos": int(len(z)),
+            "agitados": int((a >= 1).sum()), "agitados_vistos": int(((a >= 1) & (b >= 1)).sum()), "marcados": int((b >= 1).sum()),
+            "muy_agitados": int((a == 2).sum()), "muy_agitados_vistos": int(((a == 2) & (b >= 1)).sum())}
+
+
+def decidir_costa(d, vigente, hoy):
+    """Con datos nuevos la misma receta debe acertar igual o mejor en las últimas 8 semanas; si empeora, los datos vienen mal y no entra.
+    «sin_verlas» es la medida honesta: entrenado sin esas semanas."""
+    corte  = d.t.max() - pd.Timedelta(weeks=8)
+    prueba = d[d.t > corte]
+    m0, hab0 = entrenar_costa(d[d.t <= corte - pd.Timedelta(days=7)], "prueba")
+    m, hab   = entrenar_costa(d, f"{hoy:%Y.%m.%d}")
+    nuevo, actual = medir_costa(m, prueba, hab), medir_costa(vigente, prueba, hab)
+    return m, nuevo["error"] <= actual["error"] * 1.02, {"nuevo": nuevo, "vigente": actual, "sin_verlas": medir_costa(m0, prueba, hab0)}
+
+
+def pase():
+    """Pase firmado de GitHub para identificarse ante el servidor: sin claves guardadas"""
+    import httpx
+    t = httpx.get(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=cnat-backend-modelo",
+                  headers={"Authorization": f"Bearer {os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}"}, timeout=30).json()["value"]
+    return {"Authorization": f"Bearer {t}"}
+
+
+def costa_nueva(noaa, desde):
+    """Lo que midieron los mareógrafos, junto a lo que la NOAA había pronosticado"""
+    import httpx
+    if not os.getenv("BACKEND_URL"):
+        return pd.DataFrame(columns=["l", "p", "t", "hf", *RASGOS])
+    r = httpx.get(os.environ["BACKEND_URL"] + "/api/olas/costa", params={"desde": str(desde)}, headers=pase(), timeout=120)
+    r.raise_for_status()
+    m = pd.DataFrame(r.json(), columns=["p", "t", "hf", "horas"])
+    m["t"] = pd.to_datetime(m.t)
+    return m[(m.horas >= 2) & m.p.isin(PUERTOS_COSTA)].merge(noaa, on=["p", "t"])[["l", "p", "t", "hf", *RASGOS]]
+
+
 def main(carpeta):
     hoy    = datetime.now(timezone.utc).date()
     pares  = pd.read_csv(f"{carpeta}/pares.csv.gz", parse_dates=["v", "t"])
@@ -148,31 +229,44 @@ def main(carpeta):
     desde  = max((ultimo - pd.Timedelta(days=3)).date(), hoy - timedelta(days=60))
     o = pasadas(bajar_satelites(desde, hoy))
     print("pasadas nuevas o repetidas:", len(o))
-    nuevos = o.merge(asyncio.run(bajar_noaa(desde, hoy)), on=["p", "t"])[COLS]
+    noaa   = asyncio.run(bajar_noaa(desde, hoy))
+    nuevos = o.merge(noaa.dropna(subset=["G", "T", "A"]), on=["p", "t"])[COLS]
     todo   = pd.concat([pares, nuevos]).drop_duplicates(["sat", "p", "v", "l"]).sort_values(["t", "sat", "p", "l"]).reset_index(drop=True)
-    semana = medir(vig, todo[todo.v > ultimo])       # lo que el modelo vigente no había visto: su acierto real
-    if len(todo) - len(pares) < 100:
-        sys.exit(f"Solo {len(todo) - len(pares)} pares nuevos: no alcanza para reentrenar")
-    m, gana, med = decidir(todo, vig, normal, hoy)
-    med["semana"] = semana
-    print(json.dumps({"nuevos": len(todo) - len(pares), "gana": gana, **med}, ensure_ascii=False))
-    todo.to_csv(f"{carpeta}/pares.csv.gz", index=False)
-    if gana:
-        json.dump(m, open(f"{carpeta}/modelo.json", "w", encoding="utf-8"), indent=1)
+    med    = {"semana": medir(vig, todo[todo.v > ultimo])}       # lo que el modelo vigente no había visto: su acierto real
+    usar, fila = vig, {"fecha": str(hoy), "nuevos": len(todo) - len(pares)}
+    if fila["nuevos"] >= 100:
+        m, fila["gana"], x = decidir(todo, vig, normal, hoy)
+        med.update(x)
+        if fila["gana"]:
+            usar = m
+        todo.to_csv(f"{carpeta}/pares.csv.gz", index=False)
+    # la costa: si algo falla aquí, la altura se entrega igual
+    costa = revisar_costa(json.load(open(f"{carpeta}/modelo_costa.json", encoding="utf-8")))
+    try:
+        c0  = pd.read_csv(f"{carpeta}/costa.csv.gz", parse_dates=["t"])
+        c1  = pd.concat([costa_nueva(noaa, desde), c0]).drop_duplicates(["l", "p", "t"]).sort_values(["t", "p", "l"]).reset_index(drop=True)
+        fila["nuevos_costa"] = len(c1) - len(c0)
+        med["costa_semana"]  = medir_costa(costa, c1[c1.t > c0.t.max()], c0[c0.l == 0].groupby("p").hf.median())
+        if fila["nuevos_costa"] >= 200:
+            m, fila["gana_costa"], med["costa"] = decidir_costa(c1, costa, hoy)
+            if fila["gana_costa"]:
+                costa = m
+            c1.to_csv(f"{carpeta}/costa.csv.gz", index=False)
+    except Exception as e:
+        fila["error_costa"] = repr(e)[:200]
+    print(json.dumps({**fila, **med}, ensure_ascii=False))
+    for n, m in (("modelo", usar), ("modelo_costa", costa)):
+        json.dump(m, open(f"{carpeta}/{n}.json", "w", encoding="utf-8"), indent=1)
     with open(f"{carpeta}/historial.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"fecha": str(hoy), "version": m["version"], "gana": gana, **med}) + "\n")
-    entregar(m if gana else vig, med, True)
+        f.write(json.dumps({**fila, "version": usar["version"], "costa_version": costa["version"], **med}) + "\n")
+    entregar(usar, costa, med)
 
 
-def entregar(m, med, activo):
-    """Se identifica con el pase firmado de GitHub: sin claves guardadas"""
+def entregar(m, costa, med):
     import httpx
     if not os.getenv("BACKEND_URL"):
         return print("sin BACKEND_URL: no se entrega")
-    t = httpx.get(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=cnat-backend-modelo",
-                  headers={"Authorization": f"Bearer {os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}"}, timeout=30).json()["value"]
-    r = httpx.post(os.environ["BACKEND_URL"] + "/api/olas/modelo", json={"modelo": m, "medidas": med, "activo": activo},
-                   headers={"Authorization": f"Bearer {t}"}, timeout=90)
+    r = httpx.post(os.environ["BACKEND_URL"] + "/api/olas/modelo", json={"modelo": m, "costa": costa, "medidas": med, "activo": True}, headers=pase(), timeout=90)
     print("entrega:", r.status_code, r.text[:200])
     r.raise_for_status()
 

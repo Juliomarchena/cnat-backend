@@ -1,8 +1,9 @@
 """
-olas_estimacion.py — v2.0
+olas_estimacion.py — v2.1
 CNAT · Pronóstico de oleaje de OceanWatch, hoy y 5 días, por zona del litoral y tramo de 6 horas. MICROHELP © 2026
 
-Lee GFS-Wave de la NOAA (0.25°, archivo público en Amazon S3, sin clave) y lo corrige con olas_modelo.py.
+Lee GFS-Wave de la NOAA (0.25°, archivo público en Amazon S3, sin clave), corrige la altura con olas_modelo.py y estima la
+agitación en la costa por la ola larga con olas_costa.py.
 El modelo se reentrena cada semana en GitHub Actions y llega por /api/olas/modelo; si no hay uno en la base, usa modelo_oleaje.json.
 Es una pieza aparte: si falla, el tablero sigue igual y la franja no se muestra. No toca la sirena ni Telegram.
 """
@@ -12,11 +13,12 @@ import asyncio
 import logging
 import statistics
 from pathlib import Path
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from olas_costa import LIMITES as LIM_COSTA, PUERTOS as PUERTOS_COSTA, TRENES, agitacion, rasgos, revisar_costa
 from olas_modelo import CELDAS, ZONAS, nivel, predecir, revisar
 from pase_github import solo_github
 
@@ -26,50 +28,62 @@ router = APIRouter()
 URL    = "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{d:%Y%m%d}/{d:%H}/wave/gridded/gfswave.t{d:%H}z.global.0p25.f{f:03d}.grib2"
 DIAS, PASO = 5, timedelta(hours=6)
 CAMPOS = ("HTSGW", "PERPW", "DIRPW")
-_modelo = {"m": revisar(json.loads((Path(__file__).parent / "modelo_oleaje.json").read_text(encoding="utf-8"))), "medidas": None}
+OTROS  = tuple(c for t in TRENES for c in t)          # trenes de olas: SWELL1, SWPER1, SWDIR1, …
+leer_json = lambda n: json.loads((Path(__file__).parent / n).read_text(encoding="utf-8"))
+_modelo = {"m": revisar(leer_json("modelo_oleaje.json")), "costa": revisar_costa(leer_json("modelo_costa.json")), "medidas": None}
 _ultima = {"clave": None, "v": None}
 
 
 # ─── Lectura de la NOAA ───
 
 def celda(valores, ni, lat, lon):
-    """Celda de mar más cercana (hasta 0.5°). La malla va de 90° N a 90° S y de 0° a 359.75°; la tierra viene en 9999."""
+    """Posición de la celda de mar más cercana (hasta 0.5°). La malla va de 90° N a 90° S y de 0° a 359.75°; la tierra viene en 9999."""
     j0, i0 = round((90 - lat) * 4), round((lon % 360) * 4)
     for d in range(3):
-        c = [((j - j0) ** 2 + (i - i0) ** 2, float(valores[j * ni + i]))
-             for j in range(j0 - d, j0 + d + 1) for i in range(i0 - d, i0 + d + 1) if valores[j * ni + i] < 9000]
+        c = [((j - j0) ** 2 + (i - i0) ** 2, j * ni + i) for j in range(j0 - d, j0 + d + 1) for i in range(i0 - d, i0 + d + 1) if valores[j * ni + i] < 9000]
         if c:
             return min(c)[1]
     return None
 
 
-def leer_grib(b):
+def leer_grib(b, posiciones=None):
+    """→ (valores por puerto, posiciones). Con posiciones dadas lee esas mismas celdas: un tren que no existe ahí queda en None."""
     import eccodes as ec             # solo aquí: si faltara la biblioteca, lo demás no se entera
     h = ec.codes_new_from_message(b)
     try:
         ec.codes_set(h, "missingValue", 9999)
         v, ni = ec.codes_get_values(h), ec.codes_get(h, "Ni")
-        return {p: celda(v, ni, *c) for p, c in CELDAS.items()}
+        pos = posiciones or {p: celda(v, ni, *c) for p, c in CELDAS.items()}
+        return {p: float(v[k]) if k is not None and v[k] < 9000 else None for p, k in pos.items()}, pos
     finally:
         ec.codes_release(h)
 
 
-async def leer_hora(c, corrida, f):
-    """→ (hora válida, {puerto: (altura, período, dirección)}) o None si la NOAA no tiene ese archivo"""
+async def leer_hora(c, corrida, f, trenes=True):
+    """→ (hora válida, {puerto: {campo: valor}}) o None si la NOAA no tiene ese archivo"""
     url = URL.format(d=corrida, f=f)
     r = await c.get(url + ".idx")
     if r.status_code in (403, 404):
         return None
     r.raise_for_status()
     ls  = [x.split(":") for x in r.text.strip().split("\n")]
-    out = {}
-    for k, x in enumerate(ls):
-        if x[3] in CAMPOS:
-            fin = int(ls[k + 1][1]) - 1 if k + 1 < len(ls) else ""
-            b = await c.get(url, headers={"Range": f"bytes={x[1]}-{fin}"})
-            b.raise_for_status()
-            out[x[3]] = await asyncio.to_thread(leer_grib, b.content)
-    return corrida + timedelta(hours=f), {p: tuple(out[k][p] for k in CAMPOS) for p in CELDAS}
+    # «SWELL … 2 in sequence» → SWELL2
+    con = {x[3] + (x[4][0] if "in sequence" in x[4] else ""): k for k, x in enumerate(ls)}
+    if not all(n in con for n in CAMPOS):
+        raise ValueError(f"faltan campos en {url}")
+    out, pos = {p: {} for p in CELDAS}, None
+    for n in CAMPOS + (OTROS if trenes else ()):
+        if n not in con:
+            continue
+        k   = con[n]
+        fin = int(ls[k + 1][1]) - 1 if k + 1 < len(ls) else ""
+        b   = await c.get(url, headers={"Range": f"bytes={ls[k][1]}-{fin}"})
+        b.raise_for_status()
+        v, q = await asyncio.to_thread(leer_grib, b.content, pos if n in OTROS else None)
+        pos = pos or q               # la celda de cada puerto la fija la altura total
+        for p in CELDAS:
+            out[p][n] = v[p]
+    return corrida + timedelta(hours=f), out
 
 
 # ─── Pronóstico ───
@@ -78,12 +92,13 @@ def armar(horas, m, corrida, ahora):
     """Días de Lima desde hoy, con 4 tramos: altura (m), veces lo normal, nivel y nivel al que podría llegar por momentos."""
     hoy  = (ahora - timedelta(hours=5)).date()
     hora = lambda i: datetime(hoy.year, hoy.month, hoy.day, 6, tzinfo=timezone.utc) + i * PASO      # 01, 07, 13 y 19 h de Lima
-    zonas = {}
+    zonas, costa = {}, {}
     for z, puertos in ZONAS.items():
         fila = []
         for i in range(4 * (DIAS + 1)):
             v = horas.get(hora(i), {})
-            r = [predecir(m, p, (hora(i) - timedelta(hours=5)).month, *v[p]) for p in puertos if v.get(p) and None not in v[p] and v[p][0] > 0]
+            x = {p: [v[p].get(c) for c in CAMPOS] for p in puertos if v.get(p)}
+            r = [predecir(m, p, (hora(i) - timedelta(hours=5)).month, *q) for p, q in x.items() if None not in q and q[0] > 0]
             if len(r) < len(puertos):
                 fila.append(None)
                 continue
@@ -92,8 +107,14 @@ def armar(horas, m, corrida, ahora):
         if sum(x is None for x in fila) > 4:
             raise ValueError("pronóstico incompleto")
         zonas[z] = fila
+        costa[z] = []
+        for i in range(4 * (DIAS + 1)):
+            v = horas.get(hora(i), {})
+            r = [agitacion(_modelo["costa"], p, rasgos(v[p])) for p in puertos if p in PUERTOS_COSTA and v.get(p) and any(v[p].get(h) for h, _, _ in TRENES)]
+            a = statistics.median(r) if r else None
+            costa[z].append(None if a is None else [round(a, 1), sum(a >= x for x in LIM_COSTA)])
     return {"corrida": corrida.isoformat(), "calculado": ahora.isoformat(), "desde": hoy.isoformat(),
-            "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas}
+            "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas, "costa": costa}
 
 
 async def calcular(ahora=None):
@@ -102,7 +123,7 @@ async def calcular(ahora=None):
     base  = ahora.replace(hour=ahora.hour // 12 * 12, minute=0, second=0, microsecond=0)
     async with httpx.AsyncClient(timeout=60, headers={"User-Agent": "OceanWatch-CNAT/1.0 (MICROHELP, Lima)"}) as c:
         for corrida in (base - timedelta(hours=12 * n) for n in range(3)):       # la más reciente que esté completa
-            clave = (corrida, m["version"], (ahora - timedelta(hours=5)).date())
+            clave = (corrida, m["version"], _modelo["costa"]["version"], (ahora - timedelta(hours=5)).date())
             if _ultima["clave"] == clave:
                 return _ultima["v"]
             if (await c.head(URL.format(d=corrida, f=24 * (DIAS + 1) + 6) + ".idx")).status_code == 200:
@@ -124,10 +145,12 @@ async def calcular(ahora=None):
 
 async def cargar_modelo(supabase):
     """El último modelo aprobado en la base; si no hay o viene mal, se queda el que ya estaba."""
-    f = (await asyncio.to_thread(lambda: supabase.table("wave_models").select("modelo,medidas").eq("activo", True)
+    f = (await asyncio.to_thread(lambda: supabase.table("wave_models").select("modelo,costa,medidas").eq("activo", True)
                                  .order("creado", desc=True).limit(1).execute())).data
     if f:
         _modelo.update(m=revisar(f[0]["modelo"]), medidas=f[0]["medidas"])
+        if f[0].get("costa"):
+            _modelo["costa"] = revisar_costa(f[0]["costa"])
 
 
 async def actualizar_estimacion(supabase):
@@ -141,7 +164,7 @@ async def actualizar_estimacion(supabase):
         v = await calcular()
         if v is not antes:           # se guarda cada corrida para poder medir después cuánto acertó
             await asyncio.to_thread(lambda: supabase.table("wave_estimates").upsert(
-                {k: v[k] for k in ("corrida", "desde", "modelo", "zonas")}, on_conflict="corrida,desde,modelo").execute())
+                {k: v[k] for k in ("corrida", "desde", "modelo", "zonas", "costa")}, on_conflict="corrida,desde,modelo").execute())
             logger.info(f"🌊 Pronóstico de oleaje: corrida {v['corrida'][:13]}, modelo {v['modelo']}, en {(datetime.now() - ini).total_seconds():.0f} s")
     except Exception as e:
         logger.error(f"🌊 Pronóstico de oleaje: {e!r}")
@@ -169,10 +192,19 @@ async def recibir_modelo(request: Request):
             raise HTTPException(413, "Demasiado grande")
     try:
         d = json.loads(crudo)
-        m, medidas, activo = revisar(d["modelo"]), dict(d["medidas"]), d["activo"] is True
+        m, costa, medidas, activo = revisar(d["modelo"]), revisar_costa(d["costa"]), dict(d["medidas"]), d["activo"] is True
     except (ValueError, KeyError, TypeError) as e:
         raise HTTPException(422, f"Modelo no válido: {e}")
     await asyncio.to_thread(lambda: request.app.state.supabase.table("wave_models").upsert(
-        {"version": m["version"], "modelo": m, "medidas": medidas, "activo": activo}, on_conflict="version").execute())
+        {"version": m["version"], "modelo": m, "costa": costa, "medidas": medidas, "activo": activo}, on_conflict="version").execute())
     logger.info(f"🌊 Modelo de oleaje {m['version']} recibido: {'en uso' if activo else 'guardado, no reemplaza al vigente'}")
     return {"version": m["version"], "activo": activo}
+
+
+@router.get("/api/olas/costa", dependencies=[Depends(pase)], include_in_schema=False)
+async def agitacion_medida(request: Request, desde: date):
+    """Agitación medida por los mareógrafos, para el reentrenamiento: [puerto, tramo de Lima, cm, horas]"""
+    if desde < (datetime.now(timezone.utc) - timedelta(days=90)).date():
+        raise HTTPException(422, "Como mucho 90 días")
+    r = await asyncio.to_thread(lambda: request.app.state.supabase.rpc("agitacion_costa", {"p_desde": desde.isoformat()}).execute())
+    return r.data or []

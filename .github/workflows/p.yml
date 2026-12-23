@@ -14,9 +14,8 @@ jobs:
       - run: pip install -q -r requirements-reentreno.txt
       - run: |
           mkdir -p /tmp/s
-          python -c "import asyncio,json,olas_estimacion as o; json.dump(asyncio.run(o.calcular()),open('/tmp/s/hoy.json','w'))"
-          python olas_reentreno.py datos-olas 2>&1 | tee /tmp/s/log.txt || true
-          grep -v INFO /tmp/s/log.txt | tail -60 > /tmp/s/fin.txt; cp datos-olas/historial.jsonl /tmp/s/ || true; ls -la datos-olas >> /tmp/s/fin.txt; rm /tmp/s/log.txt
+          python -c "import asyncio,json,resource,time,olas_estimacion as o; t=time.time(); json.dump(asyncio.run(o.calcular()),open('/tmp/s/hoy.json','w')); print(round(time.time()-t),'s',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024,'MB',file=open('/tmp/s/uso.txt','w'))"
+          echo listo > /tmp/s/fin.txt
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
