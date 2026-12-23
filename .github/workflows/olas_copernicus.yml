@@ -1,0 +1,27 @@
+# Oleaje MFWAM desde Copernicus Marine. GitHub solo corre el horario cuando el archivo está en la rama principal.
+name: Oleaje de Copernicus
+on:
+  schedule:
+    - cron: "40 2,14 * * *"   # Copernicus publica a las 0 y 12 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: olas-copernicus
+jobs:
+  olas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-copernicus.txt
+      - run: pip install -r requirements-copernicus.txt
+      - run: python olas_comparacion.py mfwam_cmems
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}

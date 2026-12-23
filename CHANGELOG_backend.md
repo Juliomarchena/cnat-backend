@@ -5,13 +5,15 @@
 
 ---
 
-## [v2.6.0] — 22/12/2026 · Comparación del oleaje: DHN y modelos (sin publicar)
+## [v2.7.0] — 23/12/2026 · Comparación del oleaje: DHN y modelos (sin publicar)
 
 ### Agregado
-- `olas_comparacion.py` (v1.0) — cada 12 horas guarda en `wave_model_zone_day` la altura de WAVEWATCH III por zona y tramo de 6 horas, dividida entre lo normal del mes (`wave_model_normal`, 2022-2025).
-- MFWAM (Copernicus Marine, por Open-Meteo) queda apagado: el acceso gratuito es solo no comercial. Se enciende con `OPEN_METEO_KEY` o `OLAS_MFWAM=gratis_no_comercial`.
+- `olas_comparacion.py` v1.1 — cada 12 horas guarda en `wave_model_zone_day` la altura de WAVEWATCH III por zona y tramo de 6 horas, dividida entre lo normal del mes (`wave_model_normal`).
 - Descarta los reinicios del archivo de WW3 (el modelo arranca con el mar en calma): ese dato y los 14 días siguientes. Hubo cinco en 2026.
-- Requiere la migración `mar_v2_0_comparacion_oleaje`.
+- `olas_copernicus.py` v1.0 — lee MFWAM directo de Copernicus Marine (altura y período) en un proceso aparte. Usuario y contraseña solo por `COPERNICUSMARINE_SERVICE_USERNAME` y `COPERNICUSMARINE_SERVICE_PASSWORD`; sin ellos, o sin la librería, queda apagado sin error.
+- `.github/workflows/olas_copernicus.yml` — corre MFWAM en GitHub Actions dos veces al día. La librería no se instala en Render: `requirements-copernicus.txt` es aparte.
+- `sql/mar_v2_1_periodo_oleaje.sql` — columna `periodos`. PENDIENTE de aplicar. Sin ella todo funciona y no se guarda el período.
+- Se retiró la lectura por Open-Meteo.
 
 ---
 

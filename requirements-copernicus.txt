@@ -1,0 +1,4 @@
+# Solo para GitHub Actions (olas_copernicus.py). No se instala en Render: suma unos 400 MB de disco.
+copernicusmarine==2.5.3
+supabase>=2.11.0
+httpx==0.27.0
