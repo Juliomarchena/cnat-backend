@@ -1,0 +1,19 @@
+name: Prueba de satelite
+on: {push: {branches: [prueba-satelite]}}
+permissions: {contents: write}
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q copernicusmarine xarray netCDF4 h5netcdf
+      - run: python sat.py
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+      - run: |
+          git config user.name oceanwatch; git config user.email bot@users.noreply.github.com
+          git checkout --orphan datos-prueba-satelite; git rm -rq --cached .; git add -f datos; git commit -qm "datos de prueba"; git push -f origin datos-prueba-satelite
