@@ -1,0 +1,25 @@
+name: Prueba de reentrenamiento
+on: {push: {branches: [prueba-reentreno]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: datos-olas, path: datos-olas}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements-reentreno.txt
+      - run: |
+          mkdir -p /tmp/s
+          python -c "import asyncio,json,olas_estimacion as o; json.dump(asyncio.run(o.calcular()),open('/tmp/s/hoy.json','w'))"
+          python olas_reentreno.py datos-olas 2>&1 | tee /tmp/s/log.txt || true
+          grep -v INFO /tmp/s/log.txt | tail -60 > /tmp/s/fin.txt; cp datos-olas/historial.jsonl /tmp/s/ || true; ls -la datos-olas >> /tmp/s/fin.txt; rm /tmp/s/log.txt
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+      - run: |
+          cd /tmp/s && git init -q -b datos-prueba-reentreno && git config user.name o && git config user.email a@users.noreply.github.com && git add . && git commit -qm p
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos-prueba-reentreno
