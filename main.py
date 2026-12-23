@@ -37,6 +37,7 @@ import asyncio
 from igp_stream import start_igp_stream
 from telegram_igp import fetch_telegram_igp
 from igp_web import fetch_igp_web
+from olas_comparacion import actualizar_comparacion
 from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
@@ -1003,6 +1004,7 @@ async def lifespan(app: FastAPI):
     en_un_minuto = datetime.now(timezone.utc) + timedelta(minutes=1)
     scheduler.add_job(fetch_dhn_avisos, "interval", minutes=30, id="dhn_avisos", args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_waves,      "interval", hours=6,    id="ww3_olas",   args=[supabase, log_fetch], next_run_time=en_un_minuto)
+    scheduler.add_job(actualizar_comparacion, "interval", hours=12, id="olas_comparacion", args=[supabase], next_run_time=en_un_minuto + timedelta(minutes=2))
     scheduler.start()
     logger.info("Scheduler: fetch/5min | sea_level/30min | mareografos_peru/5min (+48h a 06:30UTC) | resumen_diario/06:00UTC")
 
@@ -1024,7 +1026,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.5.2",  # [FASE 3] IGP Twitter Stream
+    version="2.6.0",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1051,7 +1053,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.5.2",
+        "version":  "2.6.0",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 

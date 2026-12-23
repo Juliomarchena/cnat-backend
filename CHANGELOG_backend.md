@@ -5,6 +5,16 @@
 
 ---
 
+## [v2.6.0] — 22/12/2026 · Comparación del oleaje: DHN y modelos (sin publicar)
+
+### Agregado
+- `olas_comparacion.py` (v1.0) — cada 12 horas guarda en `wave_model_zone_day` la altura de WAVEWATCH III por zona y tramo de 6 horas, dividida entre lo normal del mes (`wave_model_normal`, 2022-2025).
+- MFWAM (Copernicus Marine, por Open-Meteo) queda apagado: el acceso gratuito es solo no comercial. Se enciende con `OPEN_METEO_KEY` o `OLAS_MFWAM=gratis_no_comercial`.
+- Descarta los reinicios del archivo de WW3 (el modelo arranca con el mar en calma): ese dato y los 14 días siguientes. Hubo cinco en 2026.
+- Requiere la migración `mar_v2_0_comparacion_oleaje`.
+
+---
+
 ## [v2.5.2] — 22/12/2026 · Reportes del IGP de la semana
 
 ### Agregado
