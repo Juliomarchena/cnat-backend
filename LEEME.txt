@@ -1,0 +1,1 @@
+Datos del reentrenamiento semanal del oleaje. Los escribe el trabajo olas_reentreno.yml; no editar a mano.
