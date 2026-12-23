@@ -4,16 +4,17 @@ permissions: {contents: write}
 jobs:
   leer:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
+    strategy: {fail-fast: false, matrix: {s: [al, c2, cfo, h2b, h2c, s3a, s3b, s6a, s6b, swon]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q copernicusmarine xarray netCDF4 h5netcdf
-      - run: python sat.py
+      - run: python sat.py ${{ matrix.s }}
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
       - run: |
           git config user.name oceanwatch; git config user.email bot@users.noreply.github.com
-          git checkout --orphan datos-prueba-satelite; git rm -rq --cached .; git add -f datos; git commit -qm "datos de prueba"; git push -f origin datos-prueba-satelite
+          git checkout --orphan datos-sat-${{ matrix.s }}; git rm -rq --cached .; git add -f datos; git commit -qm "datos de prueba"; git push -f origin datos-sat-${{ matrix.s }}
