@@ -111,9 +111,9 @@ def armar(horas, m, corrida, ahora):
         zonas[z] = fila
         costa[z] = []                # el puerto que más se agitará en cada tramo
         for i in range(4 * (DIAS + 1)):
-            a = [(agitacion(_modelo["costa"], p, larga[i + 3][p]), p) for p in puertos if p in PUERTOS_COSTA and larga[i + 3].get(p) and larga[i + 3][p][0]]
+            a = [(round(agitacion(_modelo["costa"], p, larga[i + 3][p]), 1), p) for p in puertos if p in PUERTOS_COSTA and larga[i + 3].get(p) and larga[i + 3][p][0]]
             a = max(a) if a else None
-            costa[z].append(a and [round(a[0], 1), sum(a[0] >= x for x in LIM_COSTA), a[1]])
+            costa[z].append(a and [a[0], sum(a[0] >= x for x in LIM_COSTA), a[1]])
     return {"corrida": corrida.isoformat(), "calculado": ahora.isoformat(), "desde": hoy.isoformat(),
             "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas, "costa": costa}
 
