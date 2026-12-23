@@ -1,5 +1,5 @@
 """
-mar.py — v1.0
+mar.py — v1.1
 CNAT - Centro Nacional de Alerta de Tsunamis
 Estado del mar: avisos de oleaje de la DHN, olas (NOAA) y nivel del mar de referencia
 MICROHELP © 2026
@@ -9,6 +9,7 @@ MICROHELP © 2026
                       (WAVEWATCH III de NOAA/NCEP, servido por PacIOOS, malla de 0.5°)
 - backfill_reference: resumen horario del nivel del mar de 2025 a abril de 2026 (IOC),
                       para conocer lo normal sin El Niño. Se reanuda solo tras un reinicio.
+- evaluar_nivel_mar / resumen_mar: alerta del nivel del mar y datos para el tablero
 """
 
 import re
@@ -225,3 +226,71 @@ async def backfill_reference(supabase, estaciones):
         logger.info("🌊 Referencia: completa")
     except Exception as e:
         logger.error(f"🌊 Referencia error: {e!r}")
+
+
+# ─── Alerta del nivel del mar y resumen para el tablero ───
+
+async def evaluar_nivel_mar(supabase):
+    """Abre, actualiza o cierra alertas en sea_level_alerts (la regla vive en Supabase)."""
+    try:
+        r = await asyncio.to_thread(lambda: supabase.rpc("evaluar_nivel_mar", {}).execute())
+        if r.data:
+            logger.warning(f"🌊 ALERTA NIVEL DEL MAR: {r.data} puerto(s) nuevo(s) sobre el límite")
+    except Exception as e:
+        logger.error(f"🌊 Evaluación del nivel del mar error: {e!r}")
+
+
+def subida_stockdon(h0, periodo, pendiente):
+    """Subida del agua por la playa que solo supera el 2 % de las olas, en metros verticales (Stockdon et al., 2006)."""
+    l0 = 9.81 * periodo ** 2 / (2 * math.pi)
+    if h0 <= 0 or l0 <= 0:
+        return 0.0
+    raiz = math.sqrt(h0 * l0)
+    if pendiente / math.sqrt(h0 / l0) < 0.3:   # playa disipativa
+        return 0.043 * raiz
+    return 1.1 * (0.35 * pendiente * raiz + 0.5 * raiz * math.sqrt(0.563 * pendiente ** 2 + 0.004))
+
+
+def zonas_del_aviso(texto):
+    """Extrae los tramos 'a) Litoral Norte (...): ...' del aviso de la DHN."""
+    zonas = []
+    for m in re.finditer(r"[a-c]\)\s*(Litoral\s+\w+)\s*(\([^)]*\))?\s*:?\s*(.*?)(?=\s[a-c]\)\s*Litoral|\s\d\.\s|$)", texto or ""):
+        zonas.append({"zona": m.group(1), "tramo": (m.group(2) or "").strip("()"), "detalle": m.group(3).strip()[:400]})
+    return zonas
+
+
+_cache = {"t": None, "v": None}
+
+
+def resumen_mar(supabase):
+    """Lo que el tablero necesita: puertos, alertas recientes, aviso vigente de la DHN y olas. Se calcula una vez por minuto."""
+    ahora = datetime.now(timezone.utc)
+    if _cache["t"] and (ahora - _cache["t"]).total_seconds() < 60:
+        return _cache["v"]
+    hoy = (ahora - timedelta(hours=5)).date()   # fecha de Lima
+    puertos = supabase.rpc("estado_mar_puertos", {}).execute().data or []
+    alertas = (supabase.table("sea_level_alerts").select("*")
+               .gte("ultima_superacion", (ahora - timedelta(hours=24)).isoformat())
+               .order("inicio", desc=True).limit(20).execute()).data or []
+    avisos  = (supabase.table("dhn_avisos").select("*").eq("tipo", "oleaje")
+               .gte("valido_hasta", hoy.isoformat()).lte("valido_desde", (hoy + timedelta(days=3)).isoformat())
+               .order("valido_desde", desc=True).limit(3).execute()).data or []
+    for a in avisos:
+        a["zonas"] = zonas_del_aviso(a.get("texto"))
+        a.pop("texto", None)
+    filas = (supabase.table("wave_forecast").select("station_code,valid_time,height_m,peak_period_s,direction_deg")
+             .gte("valid_time", (ahora - timedelta(hours=3)).isoformat())
+             .order("valid_time").limit(1000).execute()).data or []
+    olas = {}
+    for f in filas:
+        olas.setdefault(f["station_code"], []).append(f)
+    resumen = {}
+    for c, fs in olas.items():
+        # máximo por energía (altura² × período): la ola larga pesa aunque no sea la más alta
+        m = max(fs, key=lambda f: f["height_m"] ** 2 * f["peak_period_s"])
+        resumen[c] = {
+            "ahora": fs[0], "maximo": m,
+            "subida_playa_m": [round(subida_stockdon(m["height_m"], m["peak_period_s"], p), 1) for p in (0.05, 0.10)],
+        }
+    _cache.update(t=ahora, v={"puertos": puertos, "alertas": alertas, "avisos_dhn": avisos, "olas": resumen})
+    return _cache["v"]

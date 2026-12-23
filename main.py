@@ -37,7 +37,7 @@ import asyncio
 from igp_stream import start_igp_stream
 from telegram_igp import fetch_telegram_igp
 from igp_web import fetch_igp_web
-from mar import fetch_dhn_avisos, fetch_waves, backfill_reference
+from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
 import feedparser
@@ -914,6 +914,7 @@ async def capture_peru_sea_level(hours: int = 3):
     await log_fetch(TIDE_SOURCE_ID, status, total,
                     error=f"fallaron: {', '.join(failed)}" if failed else None, duration_ms=duration)
     logger.info(f"🌊 Mareógrafos Perú: {total} horas nuevas o completadas, {len(failed)} estaciones con error")
+    await evaluar_nivel_mar(supabase)
 
 
 # ═══════════════════════════════════════════
@@ -1023,7 +1024,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.4.0",  # [FASE 3] IGP Twitter Stream
+    version="2.5.0",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1050,7 +1051,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.4.0",
+        "version":  "2.5.0",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 
@@ -1311,6 +1312,13 @@ async def get_dashboard(user: dict = Depends(get_current_user)):
     except Exception:
         igp_tweets = []
 
+    # [MAR] Nivel del mar por puerto, alertas, aviso vigente de la DHN y olas
+    try:
+        mar = await asyncio.to_thread(resumen_mar, supabase)
+    except Exception as e:
+        logger.error(f"Resumen del mar error: {e!r}")
+        mar = None
+
     try:
         sl_stations = supabase.table("sea_level_stations").select("code,status", count="exact").execute()
         sl_count    = sl_stations.count or 0
@@ -1393,5 +1401,6 @@ async def get_dashboard(user: dict = Depends(get_current_user)):
         "news":         news,
         "news_summary": latest_summary,
         "igp_tweets":   igp_tweets,        # [FASE 3]
+        "mar":          mar,               # [MAR v1.1]
         "last_update":  datetime.now(timezone.utc).isoformat(),
     }

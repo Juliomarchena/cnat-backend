@@ -5,6 +5,15 @@
 
 ---
 
+## [v2.5.0] — 22/12/2026 · Alerta del nivel del mar
+
+### Agregado
+- `mar.py` (v1.1): evalúa cada 5 minutos el nivel del mar de 10 puertos y guarda cada alerta en `sea_level_alerts`. Límite: 45 cm sobre el máximo habitual de cada puerto (percentil 99, agosto 2025 – febrero 2026). Talara e Isla Hormiga quedan fuera por calidad del sensor.
+- `/api/dashboard` incluye `mar`: puertos, alertas, aviso vigente de la DHN y olas de la NOAA.
+- Validación: Callao, 24/11/2026: 54 cm sobre lo normal en CNAT frente a 51,1 cm informados por la DHN.
+
+---
+
 ## [v2.4.0] — 22/12/2026 · Estado del mar
 
 ### Agregado
