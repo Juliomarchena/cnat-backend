@@ -1,0 +1,27 @@
+# Prueba única de lectura de Copernicus Marine. Solo corre en esta rama; no escribe en Supabase.
+name: Prueba Copernicus
+on:
+  push:
+    branches: [prueba-copernicus]
+permissions:
+  contents: write
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q -r requirements-copernicus.txt
+      - name: Leer
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python prueba_copernicus.py
+      - name: Guardar en la rama de datos
+        run: |
+          mkdir /tmp/d && cp salida/* /tmp/d/ && cd /tmp/d && git init -q -b datos-prueba-copernicus
+          git config user.name "OceanWatch" && git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Prueba Copernicus"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos-prueba-copernicus
