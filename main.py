@@ -61,6 +61,7 @@ SUPABASE_URL      = os.getenv("SUPABASE_URL")
 SUPABASE_KEY      = os.getenv("SUPABASE_KEY") or os.getenv("SUPABASE_SERVICE_KEY")  # nombre antiguo de render.yaml
 IOC_API_KEY       = os.getenv("IOC_API_KEY", "")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+MODELO_RESUMEN    = os.getenv("MODELO_RESUMEN", "claude-sonnet-5-6")  # resumen diario VIGÍA
 supabase: Client  = None
 
 HTTP_TIMEOUT = 30
@@ -540,6 +541,19 @@ async def fetch_news_rss():
 #  [FASE 2] RESUMEN DIARIO INTELIGENTE
 # ═══════════════════════════════════════════
 
+def texto_de_respuesta(data: dict) -> str:
+    """Junta el texto de la respuesta de Claude.
+    Los modelos nuevos pueden devolver primero un bloque de razonamiento
+    ("thinking") sin campo "text"; por eso no se lee content[0]["text"]."""
+    motivo = data.get("stop_reason")
+    if motivo in ("refusal", "max_tokens"):
+        raise ValueError(f"Respuesta de Claude incompleta (stop_reason={motivo})")
+    texto = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text").strip()
+    if not texto:
+        raise ValueError("Claude no devolvió texto")
+    return texto
+
+
 async def generate_daily_news_summary():
     logger.info("📰 Generando resumen diario de noticias con Claude...")
     start        = time.time()
@@ -606,7 +620,7 @@ Formato de respuesta (JSON estricto, sin texto fuera del JSON):
   "conclusion_operativa": "una sola frase para el oficial de guardia"
 }}"""
 
-        async with httpx.AsyncClient(timeout=60) as client:
+        async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
                 "https://api.anthropic.com/v1/messages",
                 headers={
@@ -615,15 +629,17 @@ Formato de respuesta (JSON estricto, sin texto fuera del JSON):
                     "content-type":      "application/json",
                 },
                 json={
-                    "model":      "claude-sonnet-4-20250514",
-                    "max_tokens": 1500,
+                    "model":      MODELO_RESUMEN,
+                    "max_tokens": 8000,  # incluye el razonamiento del modelo
+                    "output_config": {"effort": "low"},
                     "messages":   [{"role": "user", "content": prompt}],
                 }
             )
-            response.raise_for_status()
+            if response.status_code >= 400:
+                raise RuntimeError(f"Claude API {response.status_code}: {response.text[:300]}")
             claude_data = response.json()
 
-        raw_text = claude_data["content"][0]["text"].strip()
+        raw_text = texto_de_respuesta(claude_data)
 
         try:
             parsed = json.loads(raw_text)
@@ -1002,7 +1018,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.3.0",  # [FASE 3] IGP Twitter Stream
+    version="2.3.1",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1029,7 +1045,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.3.0",
+        "version":  "2.3.1",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 

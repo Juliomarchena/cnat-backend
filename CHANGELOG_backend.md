@@ -5,6 +5,15 @@
 
 ---
 
+## [v2.3.1] — 22/12/2026
+
+### Corregido
+- Resumen diario de noticias VIGÍA: el código usaba `claude-sonnet-4-20250514`, retirado por Anthropic el 15/06/2026. Pasa a `claude-sonnet-5-6` (configurable con la variable opcional `MODELO_RESUMEN`).
+- La respuesta se lee por tipo de bloque, no por posición; una respuesta cortada o vacía ya no se guarda como resumen.
+- El registro de errores incluye ahora el mensaje que devuelve la API de Claude.
+
+---
+
 ## [v2.3.0] — 27/05/2026
 
 ### Agregado
