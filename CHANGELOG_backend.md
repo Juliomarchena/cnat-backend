@@ -5,6 +5,14 @@
 
 ---
 
+## [v2.4.0] — 22/12/2026 · Estado del mar
+
+### Agregado
+- `mar.py` (v1.0): lectura cada 30 minutos de los avisos especiales de la DHN (`dhn_avisos`), cada 6 horas de las olas del modelo WAVEWATCH III de la NOAA (`wave_forecast`) y descarga única del nivel del mar de enero de 2025 a abril de 2026 (`sea_level_reference`), para conocer lo normal sin El Niño.
+- Tablas nuevas con lectura solo para usuarios autenticados. Ninguna tabla existente cambia.
+
+---
+
 ## [v2.3.2] — 22/12/2026
 
 ### Modificado
