@@ -1,0 +1,905 @@
+{
+"features": [
+{
+"geometry": {
+"coordinates": [
+154.30493164,
+48.37735748
+]
+},
+"properties": {
+"event_id": "ga2026yvjfer",
+"description": "Kuril Islands",
+"origin_time": "2026-12-16T09:47:07.376Z",
+"depth": 89.4776382446289,
+"preferred_magnitude": 5.09478460741538,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-93.89953613,
+14.99769211
+]
+},
+"properties": {
+"event_id": "ga2026yvbqit",
+"description": "Off West Coast of Mexico",
+"origin_time": "2026-12-16T05:59:53.114Z",
+"depth": 75.3254165649414,
+"preferred_magnitude": 5.34666921258899,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+126.57781219,
+8.87325764
+]
+},
+"properties": {
+"event_id": "ga2026yvnjim",
+"description": "South Philippine Sea",
+"origin_time": "2026-12-16T11:51:46.467Z",
+"depth": 87.2348556518555,
+"preferred_magnitude": 5.03244276045287,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+154.88807678,
+48.28674698
+]
+},
+"properties": {
+"event_id": "ga2026yvyokf",
+"description": "Kuril Islands",
+"origin_time": "2026-12-16T17:27:24.044Z",
+"depth": 38.8979759216309,
+"preferred_magnitude": 4.99569347688714,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+145.87985229,
+-38.39241409
+]
+},
+"properties": {
+"event_id": "ga2026yyikal",
+"description": "10 km NW of Leongatha, VIC",
+"origin_time": "2026-12-18T00:21:23.051Z",
+"depth": 2.68741631507874,
+"preferred_magnitude": 2.00197753848866,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+164.0211792,
+59.28858948
+]
+},
+"properties": {
+"event_id": "ga2026yypfay",
+"description": "Offshore Eastern Kamchatka, Russia",
+"origin_time": "2026-12-18T03:45:24.525Z",
+"depth": 14.9242763519287,
+"preferred_magnitude": 4.92426525922198,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-26.3703022,
+0.95938325
+]
+},
+"properties": {
+"event_id": "ga2026zabstn",
+"description": "Central Mid Atlantic Ridge",
+"origin_time": "2026-12-18T23:00:13.833Z",
+"depth": 10.0,
+"preferred_magnitude": 4.98116541129443,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+147.71856689,
+-2.79464555
+]
+},
+"properties": {
+"event_id": "ga2026yzimmf",
+"description": "Bismarck Sea",
+"origin_time": "2026-12-18T13:23:52.357Z",
+"depth": 6.27579832077026,
+"preferred_magnitude": 5.12834224237305,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+43.75183868,
+38.87963486
+]
+},
+"properties": {
+"event_id": "ga2026zbuyda",
+"description": "Türkiye, 52 km NE of Van",
+"origin_time": "2026-12-19T21:36:23.015Z",
+"depth": 10.0,
+"preferred_magnitude": 5.60218726990824,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+147.52348328,
+44.0019722
+]
+},
+"properties": {
+"event_id": "ga2026yzhncs",
+"description": "Kuril Islands",
+"origin_time": "2026-12-18T12:54:42.667Z",
+"depth": 47.8353652954102,
+"preferred_magnitude": 7.14587758326888,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+130.36555481,
+-5.06485844
+]
+},
+"properties": {
+"event_id": "ga2026zapuvv",
+"description": "Banda Sea",
+"origin_time": "2026-12-19T06:03:02.248Z",
+"depth": 10.0,
+"preferred_magnitude": 5.68498226155552,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-102.89130402,
+-35.93014145
+]
+},
+"properties": {
+"event_id": "ga2026zcptoh",
+"description": "Southeast of Easter Island",
+"origin_time": "2026-12-20T08:00:55.767Z",
+"depth": 10.0,
+"preferred_magnitude": 5.06622401465399,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+145.86599731,
+-38.4078064
+]
+},
+"properties": {
+"event_id": "ga2026zauiva",
+"description": "10 km NW of Leongatha, VIC",
+"origin_time": "2026-12-19T08:19:44.078Z",
+"depth": 4.65843915939331,
+"preferred_magnitude": 1.81804364017443,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+134.07110596,
+-19.79440498
+]
+},
+"properties": {
+"event_id": "ga2026zboesd",
+"description": "20 km SW of Tennant Creek, NT",
+"origin_time": "2026-12-19T18:14:05.089Z",
+"depth": 8.44036674499512,
+"preferred_magnitude": 2.38728124423093,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-17.53826332,
+64.65111542
+]
+},
+"properties": {
+"event_id": "ga2026zhbfxt",
+"description": "Iceland, 218 km E of Reykjavik",
+"origin_time": "2026-12-22T17:43:36.256Z",
+"depth": 32.0536003112793,
+"preferred_magnitude": 5.43603914392686,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-172.18911743,
+-17.17874908
+]
+},
+"properties": {
+"event_id": "ga2026zhgmqd",
+"description": "Offshore Tonga",
+"origin_time": "2026-12-22T20:21:11.593Z",
+"depth": 26.1719837188721,
+"preferred_magnitude": 5.54022492220574,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+123.95996857,
+-16.87795067
+]
+},
+"properties": {
+"event_id": "ga2026zgtqom",
+"description": "Coastal, 58 km NE of Derby, WA",
+"origin_time": "2026-12-22T13:55:55.082Z",
+"depth": 8.8158016204834,
+"preferred_magnitude": 2.74722943610748,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+147.91046143,
+-35.80536652
+]
+},
+"properties": {
+"event_id": "ga2026zgulod",
+"description": "9 km W of Tumbarumba, NSW",
+"origin_time": "2026-12-22T14:20:09.908Z",
+"depth": 10.0,
+"preferred_magnitude": 2.15729832935043,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+145.8894043,
+-38.35872269
+]
+},
+"properties": {
+"event_id": "ga2026zhgzpr",
+"description": "13 km N of Leongatha, VIC",
+"origin_time": "2026-12-22T20:36:11.473Z",
+"depth": 3.27134609222412,
+"preferred_magnitude": 2.58742468578693,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+25.5,
+35.5
+]
+},
+"properties": {
+"event_id": null,
+"description": "Greece: Crete 10 0 0 230",
+"origin_time": "2100-01-01T00:00:00Z",
+"depth": 0.0,
+"preferred_magnitude": 0.0,
+"evaluation_status": "FINL",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-92.80075836,
+14.37815762
+]
+},
+"properties": {
+"event_id": "ga2026zaabtm",
+"description": "Off West Coast of Mexico",
+"origin_time": "2026-12-18T22:11:21.235Z",
+"depth": 72.2599411010742,
+"preferred_magnitude": 4.99570838030766,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-23.29343796,
+-61.06959152
+]
+},
+"properties": {
+"event_id": "ga2026zcbsxr",
+"description": "South Sandwich Islands Region",
+"origin_time": "2026-12-20T01:00:23.651Z",
+"depth": 42.938060760498,
+"preferred_magnitude": 5.76013253346994,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+116.25426483,
+-33.3299942
+]
+},
+"properties": {
+"event_id": "ga2026yzfyys",
+"description": "9 km E of Collie, WA",
+"origin_time": "2026-12-18T12:08:17.324Z",
+"depth": 3.06364059448242,
+"preferred_magnitude": 2.7798708482129,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+165.71037292,
+-12.29557133
+]
+},
+"properties": {
+"event_id": "ga2026yyzpyq",
+"description": "Santa Cruz Islands",
+"origin_time": "2026-12-18T08:57:59.181Z",
+"depth": 10.0,
+"preferred_magnitude": 4.97981787815505,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+120.09311676,
+-18.21054649
+]
+},
+"properties": {
+"event_id": "ga2026zbdcyy",
+"description": "Offshore Broome, WA",
+"origin_time": "2026-12-19T12:42:09.368Z",
+"depth": 10.0,
+"preferred_magnitude": 2.07143743766135,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+139.20887756,
+-28.38879013
+]
+},
+"properties": {
+"event_id": "ga2026zbdtip",
+"description": "Strzelecki Desert, SA",
+"origin_time": "2026-12-19T13:01:07.712Z",
+"depth": 8.68923854827881,
+"preferred_magnitude": 2.12034106815456,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+123.96424103,
+-16.86024284
+]
+},
+"properties": {
+"event_id": "ga2026zfojxt",
+"description": "Coastal, 60 km NE of Derby, WA",
+"origin_time": "2026-12-21T22:18:40.611Z",
+"depth": 11.9181957244873,
+"preferred_magnitude": 3.1842622716727,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-175.12796021,
+52.42048264
+]
+},
+"properties": {
+"event_id": "ga2026zflinb",
+"description": "Aleutian Islands",
+"origin_time": "2026-12-21T20:47:04.844Z",
+"depth": 119.403762817383,
+"preferred_magnitude": 5.03281806278789,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+123.95742798,
+-16.90269661
+]
+},
+"properties": {
+"event_id": "ga2026zfrvmv",
+"description": "Coastal, 56 km NE of Derby, WA",
+"origin_time": "2026-12-22T00:01:59.393Z",
+"depth": 10.9921197891235,
+"preferred_magnitude": 3.51277099522573,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-172.96110535,
+-18.85940742
+]
+},
+"properties": {
+"event_id": "ga2026zfzihu",
+"description": "Offshore Tonga",
+"origin_time": "2026-12-22T03:46:50.725Z",
+"depth": 32.1878776550293,
+"preferred_magnitude": 5.08070521604635,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+104.31192017,
+-6.06811333
+]
+},
+"properties": {
+"event_id": "ga2026zgkuen",
+"description": "Off West Coast of Sumatra, Indonesia",
+"origin_time": "2026-12-22T09:30:18.878Z",
+"depth": 74.2610855102539,
+"preferred_magnitude": 4.98354914848891,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+144.95669556,
+-38.08714294
+]
+},
+"properties": {
+"event_id": "ga2026zgzava",
+"description": "Port Phillip Bay, VIC",
+"origin_time": "2026-12-22T16:37:41.189Z",
+"depth": 12.0411558151245,
+"preferred_magnitude": 2.19935226492423,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+25.5,
+35.5
+]
+},
+"properties": {
+"event_id": null,
+"description": "Greece: Crete 10 0 0 230",
+"origin_time": "2100-01-01T00:00:00Z",
+"depth": 0.0,
+"preferred_magnitude": 0.0,
+"evaluation_status": "FINL",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+163.86901855,
+59.44200516
+]
+},
+"properties": {
+"event_id": "ga2026ywfhpm",
+"description": "Kamchatka Peninsula, Russia",
+"origin_time": "2026-12-16T20:49:28.345Z",
+"depth": 10.0,
+"preferred_magnitude": 4.93030493565377,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-26.56188202,
+0.96228206
+]
+},
+"properties": {
+"event_id": "ga2026yzvddy",
+"description": "Central Mid Atlantic Ridge",
+"origin_time": "2026-12-18T19:42:56.084Z",
+"depth": 10.0,
+"preferred_magnitude": 5.41924295746776,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+117.6618576,
+-31.27563667
+]
+},
+"properties": {
+"event_id": "ga2026zftdoh",
+"description": "21 km SW of Trayning, WA",
+"origin_time": "2026-12-22T00:41:17.150Z",
+"depth": 5.45662927627563,
+"preferred_magnitude": 2.86907574671359,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+160.00144958,
+52.08453369
+]
+},
+"properties": {
+"event_id": "ga2026zfuhxz",
+"description": "Offshore Eastern Kamchatka, Russia",
+"origin_time": "2026-12-22T01:16:19.172Z",
+"depth": 10.0,
+"preferred_magnitude": 5.1133197191798,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+117.58409119,
+-31.28032494
+]
+},
+"properties": {
+"event_id": "ga2026zgbnki",
+"description": "22 km SE of Wyalkatchem, WA",
+"origin_time": "2026-12-22T04:52:31.924Z",
+"depth": 2.04274606704712,
+"preferred_magnitude": 2.20426857283263,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+178.22390747,
+52.2854805
+]
+},
+"properties": {
+"event_id": "ga2026ywgcfa",
+"description": "Aleutian Islands",
+"origin_time": "2026-12-16T21:13:03.262Z",
+"depth": 152.618011474609,
+"preferred_magnitude": 5.6323776501264,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+25.8702774,
+-52.67848969
+]
+},
+"properties": {
+"event_id": "ga2026yxchkf",
+"description": "South of Africa",
+"origin_time": "2026-12-17T08:18:47.669Z",
+"depth": 10.0,
+"preferred_magnitude": 4.9769694555895,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+163.9239502,
+59.32676697
+]
+},
+"properties": {
+"event_id": "ga2026yyobue",
+"description": "Offshore Eastern Kamchatka, Russia",
+"origin_time": "2026-12-18T03:11:22.003Z",
+"depth": 13.7372941970825,
+"preferred_magnitude": 5.14643573609172,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+121.3380661,
+-9.61324501
+]
+},
+"properties": {
+"event_id": "ga2026yyvyzn",
+"description": "Savu Sea",
+"origin_time": "2026-12-18T07:06:46.608Z",
+"depth": 82.3954391479492,
+"preferred_magnitude": 5.892379883027,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+120.26608276,
+-7.89571905
+]
+},
+"properties": {
+"event_id": "ga2026yxoxik",
+"description": "Flores Sea",
+"origin_time": "2026-12-17T14:36:57.858Z",
+"depth": 6.82501268386841,
+"preferred_magnitude": 5.14857568890559,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+69.33857727,
+35.18554688
+]
+},
+"properties": {
+"event_id": "ga2026zackus",
+"description": "Afghanistan, 74 km N of Kabul",
+"origin_time": "2026-12-18T23:21:40.407Z",
+"depth": 65.044921875,
+"preferred_magnitude": 5.02955479561537,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+145.97975159,
+17.37843323
+]
+},
+"properties": {
+"event_id": "ga2026zaaqjd",
+"description": "Northern Mariana Islands",
+"origin_time": "2026-12-18T22:28:13.022Z",
+"depth": 114.120330810547,
+"preferred_magnitude": 5.26339305196779,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-91.52792358,
+14.17574692
+]
+},
+"properties": {
+"event_id": "ga2026zamdah",
+"description": "Guatemala, 74 km S of Quetzaltenango",
+"origin_time": "2026-12-19T04:12:38.374Z",
+"depth": 86.9087982177734,
+"preferred_magnitude": 5.12067109974364,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-91.65142822,
+14.02441216
+]
+},
+"properties": {
+"event_id": "ga2026zanpkr",
+"description": "Coastal Guatemala, 92 km S of Quetzaltenango",
+"origin_time": "2026-12-19T04:56:53.173Z",
+"depth": 82.2548904418945,
+"preferred_magnitude": 5.29743994066077,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-27.52246475,
+45.92603683
+]
+},
+"properties": {
+"event_id": "ga2026zcrqad",
+"description": "Northern Mid Atlantic Ridge",
+"origin_time": "2026-12-20T08:56:45.989Z",
+"depth": 10.0,
+"preferred_magnitude": 5.42322620127812,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+128.67915344,
+-16.51494408
+]
+},
+"properties": {
+"event_id": "ga2026zcfagq",
+"description": "75 km NE of Warmun, WA",
+"origin_time": "2026-12-20T02:38:44.033Z",
+"depth": 12.2813034057617,
+"preferred_magnitude": 3.05327027378829,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+138.30387878,
+-33.20099258
+]
+},
+"properties": {
+"event_id": "ga2026yyvffb",
+"description": "1 km S of Laura, SA",
+"origin_time": "2026-12-18T06:45:38.642Z",
+"depth": 2.77308368682861,
+"preferred_magnitude": 1.36646195584764,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+},
+{
+"geometry": {
+"coordinates": [
+-172.70404053,
+-17.56588936
+]
+},
+"properties": {
+"event_id": "ga2026zdabcl",
+"description": "Offshore Tonga",
+"origin_time": "2026-12-20T13:09:26.680Z",
+"depth": 10.0,
+"preferred_magnitude": 4.96573293148771,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+43.68238449,
+38.8719368
+]
+},
+"properties": {
+"event_id": "ga2026zevctb",
+"description": "Türkiye, 48 km NE of Van",
+"origin_time": "2026-12-21T12:40:37.771Z",
+"depth": 7.55837249755859,
+"preferred_magnitude": 5.285114801119,
+"evaluation_status": "reviewed",
+"located_in_australia": "N"
+}
+},
+{
+"geometry": {
+"coordinates": [
+145.88800049,
+-38.39403152
+]
+},
+"properties": {
+"event_id": "ga2026zhgygu",
+"description": "10 km NW of Leongatha, VIC",
+"origin_time": "2026-12-22T20:34:38.232Z",
+"depth": 4.18608999252319,
+"preferred_magnitude": 2.81967632178697,
+"evaluation_status": "reviewed",
+"located_in_australia": "Y"
+}
+}
+]
+}

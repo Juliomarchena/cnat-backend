@@ -15,12 +15,15 @@ USO EN main.py (sin cambios necesarios):
 
 import re
 import os
+import time
 import asyncio
 import hashlib
 import logging
 from datetime import datetime, timezone
 
 import httpx
+
+from fuentes_pacifico import marcar_fuente
 
 logger = logging.getLogger("cnat.igp")
 
@@ -92,6 +95,16 @@ def parse_igp_tweet(text: str) -> dict:
     return result
 
 
+_letrero = {"ok": None, "t": 0.0}
+
+
+def _marcar_igp(supabase, ok):
+    """Letrero de la fuente IGP: al cambiar de estado o cada 5 minutos."""
+    if ok != _letrero["ok"] or time.time() - _letrero["t"] > 290:
+        _letrero.update(ok=ok, t=time.time())
+        marcar_fuente(supabase, "igp", ok)
+
+
 async def _fetch_recent_tweets(supabase) -> int:
     """
     Hace un GET /2/tweets/search/recent y guarda nuevos tweets.
@@ -124,6 +137,8 @@ async def _fetch_recent_tweets(supabase) -> int:
         if r.status_code == 429:
             logger.warning("🐦 IGP: rate limit — esperando próximo ciclo")
             return 0
+
+        _marcar_igp(supabase, r.status_code == 200)
 
         if r.status_code != 200:
             logger.error(f"🐦 IGP: HTTP {r.status_code} — {r.text[:200]}")

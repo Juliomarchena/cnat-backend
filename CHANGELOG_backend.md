@@ -5,6 +5,28 @@
 
 ---
 
+## [v2.6.0] — 23/12/2026 · Más fuentes oficiales del Pacífico
+
+### Agregado
+- `fuentes_pacifico.py` (v1.0), cada 10 minutos. Sismos: Japón (JMA, M4 o más), Indonesia (BMKG, M5 o más) y Australia (Geoscience Australia, M4 o más en el Pacífico). Avisos de tsunami: Japón (JMA), Ecuador (INOCAR) y Colombia (DIMAR).
+- De INOCAR y DIMAR se guardan los avisos con nivel de alerta y, de INOCAR, los informativos desde M5.5. Se descarta el cálculo automático del IGEPN lejos de Ecuador: el 20/11/2026 dio M7.5 en Ica cuando fue M6.7 en Junín.
+- `tests/test_fuentes_pacifico.py`: prueba los lectores con respuestas reales del 23/12/2026.
+- `sql/2026-12-23_fuentes.sql`: cambios de datos de la tabla `sources`.
+
+### Modificado
+- `/api/dashboard`: un solo registro por sismo aunque lo informen varias agencias (USGS, luego EMSC, luego las demás).
+- `/api/dashboard`: `alerts` trae `vigente`; `active_alerts` cuenta solo avisos vigentes, no boletines informativos ni avisos ya cancelados.
+- `/api/dashboard`: `sources` trae `en_linea`; `sources_online` cuenta solo las fuentes que trajeron datos dentro de su propio ritmo.
+- Avisos de la DHN, mareógrafos, lista de IOC, olas de la NOAA e IGP actualizan su estado en `sources`.
+
+### Corregido
+- El nivel de los boletines del PTWC/NTWC se leía del título, que solo trae el lugar: todos quedaban como informativos. Ahora se lee de su categoría (Warning, Watch, Advisory, Threat).
+
+### Descartado
+- SNAM (Chile) e IGEPN (Ecuador) piden comprobar que el visitante es humano; KF FRC EGS (Rusia) no entrega sus datos fuera de su página; NASA NEO trata de asteroides.
+
+---
+
 ## [v2.5.2] — 22/12/2026 · Reportes del IGP de la semana
 
 ### Agregado

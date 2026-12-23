@@ -37,6 +37,8 @@ import asyncio
 from igp_stream import start_igp_stream
 from telegram_igp import fetch_telegram_igp
 from igp_web import fetch_igp_web
+from fuentes_pacifico import (fetch_pacifico, sin_duplicados, marcar_vigentes, fuente_en_linea,
+                              marcar_fuente, clasificar_boletin_noaa)
 from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
@@ -149,6 +151,10 @@ def build_earthquake_record(eq_id, source_id, magnitude, depth_km, latitude, lon
     return record
 
 
+# Fuentes cuyo lector solo escribía en el registro: su letrero se actualiza aquí
+LETRERO_DESDE_LOG = {"dhn_avisos", "ww3_olas", "ioc_peru_tide", "ioc_v2"}
+
+
 async def log_fetch(source_id, status, records=0, error=None, duration_ms=0):
     try:
         supabase.table("fetch_log").insert({
@@ -160,6 +166,8 @@ async def log_fetch(source_id, status, records=0, error=None, duration_ms=0):
         }).execute()
     except Exception as e:
         logger.error(f"Error logging fetch for {source_id}: {e}")
+    if source_id in LETRERO_DESDE_LOG:
+        marcar_fuente(supabase, source_id, ok=status == "success")
 
 
 async def update_source_status(source_id, status="active"):
@@ -238,14 +246,7 @@ async def fetch_ptwc():
             title       = entry.get("title", "")
             summary     = entry.get("summary", "")
             updated     = entry.get("updated", "")
-            severity    = "info"
-            alert_type  = "INFORMACION"
-            title_upper = title.upper()
-
-            if "WARNING" in title_upper or "ALARMA" in title_upper:
-                severity = "critical"; alert_type = "ALARMA"
-            elif "WATCH" in title_upper or "ADVISORY" in title_upper or "ALERTA" in title_upper:
-                severity = "warning"; alert_type = "ALERTA"
+            severity, alert_type = clasificar_boletin_noaa(title, summary)
 
             records.append({
                 "id":         alert_id,
@@ -266,12 +267,7 @@ async def fetch_ptwc():
                     alert_id    = make_id("ntwc", entry.get("id", entry.get("title", "")))
                     title       = entry.get("title", "")
                     summary     = entry.get("summary", "")
-                    severity    = "info"; alert_type = "INFORMACION"
-                    title_upper = title.upper()
-                    if "WARNING" in title_upper:
-                        severity = "critical"; alert_type = "ALARMA"
-                    elif "WATCH" in title_upper or "ADVISORY" in title_upper:
-                        severity = "warning"; alert_type = "ALERTA"
+                    severity, alert_type = clasificar_boletin_noaa(title, summary)
 
                     records.append({
                         "id":         alert_id,
@@ -1003,6 +999,7 @@ async def lifespan(app: FastAPI):
     en_un_minuto = datetime.now(timezone.utc) + timedelta(minutes=1)
     scheduler.add_job(fetch_dhn_avisos, "interval", minutes=30, id="dhn_avisos", args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_waves,      "interval", hours=6,    id="ww3_olas",   args=[supabase, log_fetch], next_run_time=en_un_minuto)
+    scheduler.add_job(fetch_pacifico,   "interval", minutes=10, id="pacifico",   args=[supabase, log_fetch, build_earthquake_record, is_in_pacific], next_run_time=en_un_minuto)
     scheduler.start()
     logger.info("Scheduler: fetch/5min | sea_level/30min | mareografos_peru/5min (+48h a 06:30UTC) | resumen_diario/06:00UTC")
 
@@ -1024,7 +1021,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.5.2",  # [FASE 3] IGP Twitter Stream
+    version="2.6.0",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1051,7 +1048,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.5.2",
+        "version":  "2.6.0",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 
@@ -1279,11 +1276,15 @@ async def trigger_telegram_igp(user: dict = Depends(get_current_user)):
 @app.get("/api/dashboard")
 async def get_dashboard(user: dict = Depends(get_current_user)):
     """Consolidated endpoint for the frontend dashboard"""
-    earthquakes = (supabase.table("earthquakes")
-                   .select("*").order("event_time", desc=True).limit(500).execute()).data
+    # Se piden más de 500 porque el mismo sismo puede venir de varias agencias: queda uno solo por sismo
+    earthquakes = sin_duplicados((supabase.table("earthquakes")
+                   .select("*").order("event_time", desc=True).limit(900).execute()).data)[:500]
 
-    alerts = (supabase.table("tsunami_alerts")
-              .select("*").order("issued_at", desc=True).limit(10).execute()).data
+    # Boletines de tsunami: los 10 últimos, más todo aviso vigente aunque ya haya boletines posteriores
+    alerts = marcar_vigentes((supabase.table("tsunami_alerts")
+              .select("*").order("issued_at", desc=True).limit(100).execute()).data)
+    alerts = [a for i, a in enumerate(alerts) if i < 10 or a["vigente"]]
+    alerts.sort(key=lambda a: not a["vigente"])     # primero los vigentes; dentro de cada grupo, el más reciente
 
     buoys   = supabase.table("buoy_stations").select("*").execute().data
     sources = supabase.table("sources").select("*").execute().data
@@ -1348,12 +1349,14 @@ async def get_dashboard(user: dict = Depends(get_current_user)):
             return False
 
     recent_eq     = [e for e in earthquakes if _reciente(e)]
-    recent_alerts = [a for a in alerts if _reciente(a, "issued_at")]
+    recent_alerts = [a for a in alerts if a["vigente"]]   # un boletín informativo no es una alerta
 
     critical_count = sum(1 for e in recent_eq if e.get("severity") == "critical")
     warning_count  = sum(1 for e in recent_eq if e.get("severity") == "warning")
     alert_buoys    = sum(1 for b in buoys if b.get("status") in ("alert", "warning"))
-    sources_online = sum(1 for s in sources if s.get("status") == "active")
+    for s in sources:
+        s["en_linea"] = fuente_en_linea(s)                # trae datos dentro de su propio ritmo
+    sources_online = sum(1 for s in sources if s["en_linea"])
     live_sources   = [s for s in sources if s.get("status") != "inactive"]  # status inactive = fuente retirada a propósito no es un error
 
     # Boya DART en línea = última lectura con menos de 8 h (en modo normal la DART transmite cada 6 h)
