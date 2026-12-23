@@ -1,5 +1,5 @@
 """
-avisos_telegram.py — v1.0
+avisos_telegram.py — v1.1
 CNAT - Centro Nacional de Alerta de Tsunamis
 Avisos de lo más importante al celular, por un bot privado de Telegram
 MICROHELP © 2026
@@ -31,8 +31,8 @@ logger = logging.getLogger("cnat.telegram")
 TOKEN  = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CODIGO = os.getenv("TELEGRAM_CODIGO", "").strip()
 WEB    = "https://cnat-frontend.vercel.app"
-PIE    = ("Aviso automático de CNAT. No reemplaza al aviso oficial de la Marina de Guerra del Perú (DHN).\n"
-          f'<a href="{WEB}">Abrir CNAT</a>')
+PIE    = ("Aviso automático de OceanWatch. No reemplaza al aviso oficial de la Marina de Guerra del Perú (DHN).\n"
+          f'<a href="{WEB}">Abrir OceanWatch</a>')
 
 MIN_PERU, MIN_PACIFICO, MIN_MUNDO = 5.5, 7.0, 7.5     # iguales a criterioSirena.js del frontend
 LARGO_CODIGO  = 8                                     # un código más corto se adivina: no se acepta
@@ -221,7 +221,7 @@ def caidas(sanas, previos, ahora):
         caida, estaba = ahora - desde > timedelta(hours=HORAS_CAIDA), previos.get(sid) == "caida"
         if caida and not estaba:
             salen.append((f"fuente|{sid}|caida|{desde:%Y%m%d%H%M}", f"⚠️ <b>FUENTE SIN DATOS</b>\n{nombre}\nNo llegan datos desde: {hora_lima(desde)} (hora de Lima).\n\n"
-                          "Mientras dure, CNAT no recibe lo que publica esa fuente.", {"fuente": sid, "estado": "caida"}))
+                          "Mientras dure, OceanWatch no recibe lo que publica esa fuente.", {"fuente": sid, "estado": "caida"}))
         elif estaba and ahora - desde <= timedelta(minutes=20) and v is not False:
             salen.append((f"fuente|{sid}|ok|{ahora:%Y%m%d%H%M}", f"✅ <b>FUENTE RECUPERADA</b>\n{nombre} vuelve a entregar datos.", {"fuente": sid, "estado": "ok"}))
     return salen
@@ -360,7 +360,7 @@ async def entregar(sb, cliente, aviso):
 #  MENSAJES QUE LLEGAN AL BOT
 # ═══════════════════════════════════════════
 
-AYUDA = ("📱 <b>Bot de CNAT</b>\nTe aviso de sismos fuertes (5.5 o más en el Perú, 7 o más en el Pacífico, 7.5 o más en el mundo), avisos de tsunami, "
+AYUDA = ("📱 <b>OceanWatch</b>\nTe aviso de sismos fuertes (5.5 o más en el Perú, 7 o más en el Pacífico, 7.5 o más en el mundo), avisos de tsunami, "
          "oleaje anunciado por la Marina, nivel del mar sobre el límite y fuentes importantes sin datos.\n\n"
          "/estado: cómo está todo ahora\n/silenciar: sin avisos por 8 horas (o /silenciar 3 para 3 horas)\n/activar: vuelve a avisar\n/salir: deja de recibir avisos\n/ayuda: este mensaje\n\n"
          "Los avisos de tsunami llegan aunque esté en silencio.")
@@ -377,7 +377,7 @@ def estado(sb, ahora):
     mar = (sb.table("sea_level_alerts").select("nombre,station_code").is_("fin", "null").execute()).data or []
     s   = de_igp(igp[0]) if igp else None
     return "\n".join([
-        f"📊 <b>CNAT, {hora_lima(ahora)}</b>",
+        f"📊 <b>OceanWatch, {hora_lima(ahora)}</b>",
         "🌊 Avisos de tsunami vigentes: " + ("; ".join(_e(a["title"]) for a in vig[:5]) if vig else "ninguno"),
         f"🇵🇪 Último sismo del IGP: M{float(s['magnitude']):.1f}, {_e(s['place'])}, {hora_lima(s['event_time'])}" if s else "🇵🇪 Último sismo del IGP: sin dato",
         "🌊 Oleaje de la Marina: " + (", ".join(f"aviso N.° {_e(a['numero'])}, hasta el {_fecha(a['valido_hasta'])}" for a in ola) if ola else "sin aviso vigente"),
@@ -408,7 +408,7 @@ def responder(sb, m, ahora=None):
             nombre = " ".join(filter(None, (chat.get("first_name"), chat.get("last_name"))))[:80]
             sb.table("telegram_suscriptores").upsert({"chat_id": cid, "nombre": nombre, "activo": True, "silenciado_hasta": None}, on_conflict="chat_id").execute()
             logger.info("📱 Telegram: un celular vinculado")
-            return "✅ <b>Listo, este celular ya recibe los avisos de CNAT.</b>\nBorra tu mensaje con el código.\n\n" + AYUDA
+            return "✅ <b>Listo, este celular ya recibe los avisos de OceanWatch.</b>\nBorra tu mensaje con el código.\n\n" + AYUDA
         if intento:
             if len(_fallos) > 500:
                 _fallos.clear()
