@@ -5,6 +5,15 @@
 
 ---
 
+## [v2.8.0] — 23/12/2026 · La ola larga y su efecto en la costa
+
+### Agregado
+- `olas_costa.py`: cuánto se agitará el agua en la costa frente a lo habitual, a 5 días, según los trenes de olas de la NOAA. Aprendió de ocho meses de mareógrafos por minuto en nueve puertos.
+- El reentrenamiento semanal (v1.1) también aprende de los mareógrafos; los pide a `/api/olas/costa` con el pase firmado.
+- `sql/2026-12-23_ola_larga.sql`: dos columnas nuevas y la función `agitacion_costa`. Va antes que el código.
+
+---
+
 ## [v2.7.0] — 23/12/2026 · Pronóstico de oleaje calibrado con satélites
 
 ### Agregado
