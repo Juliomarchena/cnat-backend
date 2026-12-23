@@ -1,5 +1,5 @@
 """
-fuentes_pacifico.py — v1.0
+fuentes_pacifico.py — v1.1
 CNAT - Centro Nacional de Alerta de Tsunamis
 Fuentes oficiales de otros países del Pacífico
 MICROHELP © 2026
@@ -93,7 +93,13 @@ def _raw(a):
             r = json.loads(r)
         except ValueError:
             r = None
-    return r if isinstance(r, dict) else {}
+    r = r if isinstance(r, dict) else {}
+    if a.get("source_id") == "ptwc" and not r.get("evento"):
+        # La NOAA solo dice a qué evento pertenece un boletín en su enlace: .../events/PHEB/2026/06/07/26158002/3/...
+        m = re.search(r"/events/(\w+/\d{4}/\d\d/\d\d/\w+)/(\d+)/", " ".join(map(str, r.get("links") or [])) + " " + (a.get("message") or ""))
+        if m:
+            r = {**r, "evento": m[1], "n": int(m[2])}
+    return r
 
 
 def marcar_vigentes(alertas, ahora=None, horas=48):

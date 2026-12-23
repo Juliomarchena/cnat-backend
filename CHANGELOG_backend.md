@@ -5,6 +5,20 @@
 
 ---
 
+## [v2.6.1] — 23/12/2026 · Avisos por Telegram
+
+### Agregado
+- `avisos_telegram.py` (v1.0): bot privado que avisa al celular de sismos fuertes (el criterio de la sirena), avisos de tsunami y su cancelación, avisos de oleaje de la DHN, nivel del mar sobre el límite y fuentes críticas (USGS, PTWC, IGP, mareógrafos) con más de una hora sin datos. Un aviso por evento, aunque el servidor se reinicie.
+- Órdenes: /estado, /silenciar, /activar, /salir y /ayuda. Solo responde a quien se vinculó con el código.
+- Variables nuevas: `TELEGRAM_BOT_TOKEN` (sin ella queda apagado) y `TELEGRAM_CODIGO` (8 caracteres o más).
+- `sql/2026-12-23_telegram.sql`: dos tablas nuevas, sin acceso público.
+- `tests/test_avisos_telegram.py`: pruebas con Telegram y base simulados.
+
+### Corregido
+- `fuentes_pacifico.py` (v1.1): los boletines del PTWC/NTWC se agrupan por evento. Antes una alarma ya cancelada por ellos podía seguir como vigente hasta 48 horas en ALERTAS.
+
+---
+
 ## [v2.6.0] — 23/12/2026 · Más fuentes oficiales del Pacífico
 
 ### Agregado
