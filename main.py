@@ -1024,7 +1024,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.5.1",  # [FASE 3] IGP Twitter Stream
+    version="2.5.2",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1051,7 +1051,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.5.1",
+        "version":  "2.5.2",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 
@@ -1312,6 +1312,17 @@ async def get_dashboard(user: dict = Depends(get_current_user)):
     except Exception:
         igp_tweets = []
 
+    # [IGP] Reportes de los últimos 7 días, para la lista de sismos y el mapa
+    try:
+        desde_igp  = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        igp_semana = (supabase.table("igp_tweets")
+                      .select("id,published_at,magnitude,depth_km,latitude,longitude,lugar,raw_text")
+                      .gte("published_at", desde_igp)
+                      .order("published_at", desc=True).limit(200).execute()).data
+    except Exception as e:
+        logger.error(f"IGP de la semana error: {e!r}")
+        igp_semana = igp_tweets
+
     # [MAR] Nivel del mar por puerto, alertas, aviso vigente de la DHN y olas
     try:
         mar = await asyncio.to_thread(resumen_mar, supabase)
@@ -1394,6 +1405,7 @@ async def get_dashboard(user: dict = Depends(get_current_user)):
             "local_earthquakes_count": local_count,
         },
         "earthquakes":  earthquakes,
+        "igp_semana":   igp_semana,
         "alerts":       alerts,
         "buoys":        buoys,
         "sources":      sources,

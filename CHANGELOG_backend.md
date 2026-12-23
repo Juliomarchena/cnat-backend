@@ -5,6 +5,13 @@
 
 ---
 
+## [v2.5.2] — 22/12/2026 · Reportes del IGP de la semana
+
+### Agregado
+- `/api/dashboard` devuelve `igp_semana`: los reportes del IGP de los últimos 7 días, para FEED SÍSMICO y el mapa. `igp_tweets` sigue igual.
+
+---
+
 ## [v2.5.1] — 22/12/2026 · Avisos de oleaje completos
 
 ### Modificado
