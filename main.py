@@ -40,7 +40,7 @@ from igp_web import fetch_igp_web
 from fuentes_pacifico import (fetch_pacifico, sin_duplicados, marcar_vigentes, fuente_en_linea,
                               marcar_fuente, clasificar_boletin_noaa)
 from avisos_telegram import ciclo_telegram, activo as telegram_activo
-from olas_estimacion import actualizar_estimacion
+from olas_estimacion import actualizar_estimacion, router as olas_router
 from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
@@ -976,6 +976,7 @@ async def cleanup_fetch_log():
 async def lifespan(app: FastAPI):
     global supabase
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    app.state.supabase = supabase     # para olas_estimacion.py
     logger.info("Supabase connected")
 
     await load_jwks()
@@ -1048,6 +1049,9 @@ app.add_middleware(
 # ═══════════════════════════════════════════
 #  ENDPOINTS
 # ═══════════════════════════════════════════
+
+app.include_router(olas_router)
+
 
 @app.get("/")
 async def root():

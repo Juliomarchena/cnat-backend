@@ -5,6 +5,17 @@
 
 ---
 
+## [v2.7.0] — 23/12/2026 · Pronóstico de oleaje calibrado con satélites
+
+### Agregado
+- `olas_modelo.py`, `olas_estimacion.py`: ola esperada por zona y tramo de 6 horas, hoy y 5 días. Parte de GFS-Wave (NOAA) y se corrige con olas medidas por diez satélites (Copernicus Marine).
+- `olas_reentreno.py` y su trabajo semanal en GitHub Actions: suma las olas medidas, reentrena y reemplaza el modelo solo si acierta al menos igual. Los datos viven en la rama `datos-olas`.
+- `pase_github.py`: el trabajo semanal se identifica con un pase firmado; no hay claves guardadas.
+- `sql/2026-12-23_estimacion_oleaje.sql`: tablas `wave_estimates` y `wave_models`, sin acceso público. Va antes que el código.
+- No toca la sirena ni Telegram. Si falla, la franja no se muestra y el resto sigue igual.
+
+---
+
 ## [v2.6.11] — 23/12/2026 · Bot propio para los avisos
 
 ### Corregido
