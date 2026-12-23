@@ -4,7 +4,7 @@ CNAT - Centro Nacional de Alerta de Tsunamis
 IGP/CENSIS — Twitter Polling (reemplaza Filtered Stream)
 MICROHELP © 2026
 
-Polling cada 5 minutos a GET /2/tweets/search/recent
+Polling cada 1 minuto a GET /2/tweets/search/recent
 Sin conexión persistente → sin 429 TooManyConnections.
 Guarda tweets sísmicos en tabla igp_tweets.
 
@@ -25,7 +25,7 @@ import httpx
 logger = logging.getLogger("cnat.igp")
 
 TWITTER_BEARER_TOKEN = os.getenv("TWITTER_BEARER_TOKEN", "")
-POLL_INTERVAL        = 300  # 5 minutos
+POLL_INTERVAL        = 60  # 1 minuto (X cobra por tweet entregado, no por consulta)
 QUERY                = "from:Sismos_Peru_IGP (Magnitud OR Profundidad OR REPORTE OR sismo)"
 MAX_RESULTS          = 10
 
@@ -180,7 +180,7 @@ async def _fetch_recent_tweets(supabase) -> int:
 
 async def start_igp_stream(supabase_client):
     """
-    Loop de polling cada 5 minutos.
+    Loop de polling cada 1 minuto.
     Reemplaza el Filtered Stream — sin conexión persistente.
     Compatible con el mismo import en main.py.
     """
@@ -188,12 +188,12 @@ async def start_igp_stream(supabase_client):
         logger.warning("🐦 IGP: TWITTER_BEARER_TOKEN no configurado — polling desactivado")
         return
 
-    logger.info("🐦 IGP: polling iniciado (@Sismos_Peru_IGP cada 5 min)")
+    logger.info("🐦 IGP: polling iniciado (@Sismos_Peru_IGP cada 1 min)")
 
     # Primera consulta inmediata al arrancar
     await _fetch_recent_tweets(supabase_client)
 
-    # Loop cada 5 minutos
+    # Loop cada 1 minuto
     while True:
         await asyncio.sleep(POLL_INTERVAL)
         await _fetch_recent_tweets(supabase_client)

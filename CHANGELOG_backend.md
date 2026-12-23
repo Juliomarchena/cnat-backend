@@ -5,6 +5,13 @@
 
 ---
 
+## [v2.3.2] — 22/12/2026
+
+### Modificado
+- `igp_stream.py`: la consulta de tweets de @Sismos_Peru_IGP pasa de cada 5 minutos a cada 1 minuto, para que el aviso de sismo llegue antes. Verificado en la consola de X: 8.650 consultas en 30 días costaron US$ 0,57; se cobra por tweet entregado, no por consulta. Límite de X: 450 consultas cada 15 minutos.
+
+---
+
 ## [v2.3.1] — 22/12/2026
 
 ### Corregido
