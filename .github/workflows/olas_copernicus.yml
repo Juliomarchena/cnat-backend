@@ -1,0 +1,27 @@
+# Oleaje MFWAM desde Copernicus Marine. El horario solo corre cuando este archivo está en main.
+# El backend exige este nombre de archivo y la rama main (olas_entrega.py): si se cambia aquí, se cambia allá.
+name: Oleaje de Copernicus
+on:
+  schedule:
+    - cron: "40 2,14 * * *"   # Copernicus publica a las 0 y 12 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write             # pase firmado para identificarse ante el backend
+concurrency: olas-copernicus
+jobs:
+  olas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements-copernicus.txt
+      - run: python olas_trabajo.py
+        env:
+          BACKEND_URL: https://cnat-backend-1.onrender.com
+          COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}

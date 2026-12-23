@@ -5,6 +5,17 @@
 
 ---
 
+## [v2.7.0] — 23/12/2026 · Comparación del oleaje: DHN y modelos (sin publicar)
+
+### Agregado
+- `olas_comparacion.py` v1.2 — cada 12 horas guarda en `wave_model_zone_day` la altura de WAVEWATCH III por zona y tramo de 6 horas, dividida entre lo normal del mes (`wave_model_normal`). Descarta los reinicios del archivo de WW3 y los 14 días siguientes.
+- MFWAM directo de Copernicus Marine, dos veces al día en GitHub Actions: `olas_copernicus.yml`, `olas_trabajo.py` y `olas_copernicus.py`. En Render no cabe: usa hasta 1.8 GB.
+- `olas_entrega.py` v1.0 — `/api/olas/entrega` recibe esas filas. Solo acepta el pase firmado por GitHub (OIDC) de ese trabajo en `main`; GitHub no guarda ninguna llave de Supabase.
+- `sql/mar_v2_1_periodo_oleaje.sql` (columna `periodos`) y `sql/mar_v2_2_carga_mfwam_cmems.sql` (primera carga, opcional). PENDIENTES de aplicar, en ese orden.
+- `tests/test_olas_entrega.py`.
+
+---
+
 ## [v2.6.0] — 23/12/2026 · Más fuentes oficiales del Pacífico
 
 ### Agregado

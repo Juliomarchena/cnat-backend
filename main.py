@@ -34,6 +34,8 @@ import logging
 from datetime import datetime, timezone, timedelta
 from contextlib import asynccontextmanager
 import asyncio
+from olas_comparacion import actualizar_comparacion
+from olas_entrega import router as olas_router
 from igp_stream import start_igp_stream
 from telegram_igp import fetch_telegram_igp
 from igp_web import fetch_igp_web
@@ -997,6 +999,8 @@ async def lifespan(app: FastAPI):
     scheduler.add_job(capture_peru_sea_level, "cron", hour=6, minute=30, id="sea_level_peru_48h", kwargs={"hours": 48})
     scheduler.add_job(cleanup_fetch_log, "cron", hour=3, minute=15, id="fetch_log_retention")
     en_un_minuto = datetime.now(timezone.utc) + timedelta(minutes=1)
+    app.state.supabase = supabase     # para olas_entrega.py
+    scheduler.add_job(actualizar_comparacion, "interval", hours=12, id="olas_comparacion", args=[supabase], next_run_time=en_un_minuto + timedelta(minutes=2))
     scheduler.add_job(fetch_dhn_avisos, "interval", minutes=30, id="dhn_avisos", args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_waves,      "interval", hours=6,    id="ww3_olas",   args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_pacifico,   "interval", minutes=10, id="pacifico",   args=[supabase, log_fetch, build_earthquake_record, is_in_pacific], next_run_time=en_un_minuto)
@@ -1021,7 +1025,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.6.0",  # [FASE 3] IGP Twitter Stream
+    version="2.7.0",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1042,13 +1046,15 @@ app.add_middleware(
 #  ENDPOINTS
 # ═══════════════════════════════════════════
 
+app.include_router(olas_router)
+
 @app.get("/")
 async def root():
     return {
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.6.0",
+        "version":  "2.7.0",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 
