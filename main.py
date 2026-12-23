@@ -40,7 +40,7 @@ from igp_web import fetch_igp_web
 from fuentes_pacifico import (fetch_pacifico, sin_duplicados, marcar_vigentes, fuente_en_linea,
                               marcar_fuente, clasificar_boletin_noaa)
 from avisos_telegram import ciclo_telegram, activo as telegram_activo
-from olas_estimacion import actualizar_estimacion, router as olas_router
+from olas_estimacion import actualizar_estimacion, actualizar_medida, router as olas_router
 from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
@@ -1004,6 +1004,7 @@ async def lifespan(app: FastAPI):
     scheduler.add_job(fetch_waves,      "interval", hours=6,    id="ww3_olas",   args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_pacifico,   "interval", minutes=10, id="pacifico",   args=[supabase, log_fetch, build_earthquake_record, is_in_pacific], next_run_time=en_un_minuto)
     scheduler.add_job(actualizar_estimacion, "interval", hours=1, id="olas_estimacion", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=2))
+    scheduler.add_job(actualizar_medida, "interval", minutes=10, id="olas_medida", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=1))
     if telegram_activo():
         scheduler.add_job(ciclo_telegram, "interval", minutes=1, id="telegram_avisos", args=[supabase], max_instances=1, coalesce=True,
                           next_run_time=datetime.now(timezone.utc) + timedelta(seconds=90))

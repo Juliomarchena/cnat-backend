@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import olas_estimacion as oe
 from olas_modelo import CELDAS, predecir, revisar
-from olas_costa import PUERTOS as PC, agitacion, rasgos, revisar_costa
+from olas_costa import agitacion, rasgos, revisar_costa, trenes
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -33,18 +33,21 @@ v = oe.armar(horas, M, c0, ahora)
 ok("seis días de cuatro tramos", all(len(x) == 24 and None not in x for x in v["zonas"].values()) and v["desde"] == "2026-12-23")
 ok("agitación en seis días por zona", all(len(x) == 24 and None not in x and x[0][1] in (0, 1, 2) for x in v["costa"].values()))
 C = oe._modelo["costa"]
-corta, larga = (agitacion(C, "paita", rasgos({"SWELL1": 0.8, "SWPER1": 9, "SWDIR1": 200, "SWELL2": h, "SWPER2": 20, "SWDIR2": 308})) for h in (0, 0.55))
-ok(f"una ola larga de medio metro del noroeste agita Paita ({corta:.1f} → {larga:.1f})", larga > 3 * corta)
-ok("tren sin período no rompe", rasgos({"SWELL1": 1.0, "SWPER1": None, "SWDIR1": 200})["S0"] == 0)
+mar = lambda h: {p: {"SWELL1": 0.8, "SWPER1": 9, "SWDIR1": 200, **({"SWELL2": h, "SWPER2": 20, "SWDIR2": 308} if p == "paita" else {})} for p in CELDAS}
+s0, s1 = rasgos([mar(0)] * 6), rasgos([mar(0)] * 2 + [mar(0.55)] + [mar(0)] * 5)
+ef = {p: agitacion(C, p, s1[3][p]) / agitacion(C, p, s0[3][p]) for p in ("paita", "call", "salav")}
+ok(f"la ola larga vista en Paita llega al Callao y casi no a Salaverry {({k: round(v, 1) for k, v in ef.items()})}", ef["call"] > 1.5 and ef["paita"] > 1.5 and ef["salav"] < ef["call"])
+ok("24 horas después ya pasó", s1[6]["call"] == s0[3]["call"])
+ok("tren sin período no rompe", trenes({"SWELL1": 1.0, "SWPER1": None, "SWDIR1": 200})[0] == 0)
 def rechaza_c(f):
     m = copy.deepcopy(C); f(m)
     try: revisar_costa(m); return False
     except (ValueError, KeyError, TypeError): return True
-ok("rechaza costa absurda", rechaza_c(lambda m: m["puertos"]["call"]["sin_rumbo"].__setitem__(1, -3)) and rechaza_c(lambda m: m.update(escala=9)) and rechaza_c(lambda m: m["puertos"].pop("mata")))
+ok("rechaza costa absurda", rechaza_c(lambda m: m["puertos"]["call"]["base"].__setitem__(1, -3)) and rechaza_c(lambda m: m.update(escala_base=9)) and rechaza_c(lambda m: m["puertos"].pop("mata")))
 try: oe.armar({k: x for k, x in horas.items() if k < c0 + timedelta(hours=60)}, M, c0, ahora); ok("pronóstico incompleto no se muestra", False)
 except ValueError: ok("pronóstico incompleto no se muestra", True)
 oe._ultima.update(v=v)
-ok("vigente a las 14 h", oe.vigente(ahora) is v); ok("vencido a las 37 h", oe.vigente(c0 + timedelta(hours=37)) is None)
+ok("vigente a las 14 h", oe.vigente(ahora)["zonas"] is v["zonas"] and oe.vigente(ahora)["medido"] == []); ok("vencido a las 37 h", oe.vigente(c0 + timedelta(hours=37)) is None)
 app = FastAPI(); app.include_router(oe.router); c = TestClient(app)
 ok("sin pase no entra", c.post("/api/olas/modelo", json={}).status_code == 401)
 ok("con pase falso no entra", c.post("/api/olas/modelo", json={}, headers={"Authorization": "Bearer a.b.c"}).status_code == 401)

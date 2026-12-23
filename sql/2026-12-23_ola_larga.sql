@@ -16,3 +16,18 @@ language sql stable set search_path = '' as $$
 $$;
 revoke execute on function public.agitacion_costa(date) from public, anon, authenticated;
 grant  execute on function public.agitacion_costa(date) to service_role;
+
+-- Lo que se agita ahora: mediana de las últimas 3 horas con datos, por puerto → [[puerto, cm, última hora]]
+create or replace function public.agitacion_ahora() returns jsonb
+language sql stable set search_path = '' as $$
+  with u as (
+    select h.station_code c, h.hour_start hs, x.v - avg(x.v) over (partition by h.station_code, h.hour_start order by x.i rows between 5 preceding and 5 following) r
+    from public.sea_level_hourly h, unnest(h.values_m) with ordinality x(v, i)
+    where h.hour_start >= now() - interval '4 hours' and h.sensor = 'rad' and x.v is not null
+      and h.station_code in ('call','chan','chimb','lobos','mata','paita','pisco','salav','sjuan')),
+  s as (select c, hs, stddev(r) hf from u group by c, hs having count(*) >= 30),
+  q as (select c, round((percentile_cont(0.5) within group (order by hf) * 100)::numeric, 2) hf, max(hs) hs from s group by c having count(*) >= 2)
+  select coalesce(jsonb_agg(jsonb_build_array(c, hf, hs)), '[]') from q;
+$$;
+revoke execute on function public.agitacion_ahora() from public, anon, authenticated;
+grant  execute on function public.agitacion_ahora() to service_role;

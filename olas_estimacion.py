@@ -32,6 +32,7 @@ OTROS  = tuple(c for t in TRENES for c in t)          # trenes de olas: SWELL1, 
 leer_json = lambda n: json.loads((Path(__file__).parent / n).read_text(encoding="utf-8"))
 _modelo = {"m": revisar(leer_json("modelo_oleaje.json")), "costa": revisar_costa(leer_json("modelo_costa.json")), "medidas": None}
 _ultima = {"clave": None, "v": None}
+_medido = {"t": None, "v": []}
 
 
 # ─── Lectura de la NOAA ───
@@ -93,6 +94,7 @@ def armar(horas, m, corrida, ahora):
     hoy  = (ahora - timedelta(hours=5)).date()
     hora = lambda i: datetime(hoy.year, hoy.month, hoy.day, 6, tzinfo=timezone.utc) + i * PASO      # 01, 07, 13 y 19 h de Lima
     zonas, costa = {}, {}
+    larga = rasgos([horas.get(hora(i)) for i in range(-3, 4 * (DIAS + 1))])       # tres tramos antes: la ola del norte tarda en bajar
     for z, puertos in ZONAS.items():
         fila = []
         for i in range(4 * (DIAS + 1)):
@@ -107,12 +109,11 @@ def armar(horas, m, corrida, ahora):
         if sum(x is None for x in fila) > 4:
             raise ValueError("pronóstico incompleto")
         zonas[z] = fila
-        costa[z] = []
+        costa[z] = []                # el puerto que más se agitará en cada tramo
         for i in range(4 * (DIAS + 1)):
-            v = horas.get(hora(i), {})
-            r = [agitacion(_modelo["costa"], p, rasgos(v[p])) for p in puertos if p in PUERTOS_COSTA and v.get(p) and any(v[p].get(h) for h, _, _ in TRENES)]
-            a = statistics.median(r) if r else None
-            costa[z].append(None if a is None else [round(a, 1), sum(a >= x for x in LIM_COSTA)])
+            a = [(agitacion(_modelo["costa"], p, larga[i + 3][p]), p) for p in puertos if p in PUERTOS_COSTA and larga[i + 3].get(p) and larga[i + 3][p][0]]
+            a = max(a) if a else None
+            costa[z].append(a and [round(a[0], 1), sum(a[0] >= x for x in LIM_COSTA), a[1]])
     return {"corrida": corrida.isoformat(), "calculado": ahora.isoformat(), "desde": hoy.isoformat(),
             "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas, "costa": costa}
 
@@ -131,7 +132,7 @@ async def calcular(ahora=None):
         else:
             raise RuntimeError("la NOAA no tiene un pronóstico completo de las últimas 36 horas")
         # la madrugada de hoy puede ser anterior a la corrida: se toma de las dos de antes
-        pedidos = [(corrida - timedelta(hours=h), f) for h in (24, 12) for f in (0, 6)] + [(corrida, f) for f in range(0, 24 * (DIAS + 1) + 7, 6)]
+        pedidos = [(corrida - timedelta(hours=h), f) for h in (36, 24, 12) for f in (0, 6)] + [(corrida, f) for f in range(0, 24 * (DIAS + 1) + 7, 6)]
         sem = asyncio.Semaphore(4)
 
         async def uno(p):
@@ -170,12 +171,27 @@ async def actualizar_estimacion(supabase):
         logger.error(f"🌊 Pronóstico de oleaje: {e!r}")
 
 
+async def medir_ahora(supabase):
+    """Agitación que miden los mareógrafos en las últimas 3 horas, en veces lo habitual de cada puerto"""
+    r = (await asyncio.to_thread(lambda: supabase.rpc("agitacion_ahora", {}).execute())).data or []
+    hab = _modelo["costa"]["puertos"]
+    _medido.update(t=datetime.now(timezone.utc), v=sorted(([p, round(cm / hab[p]["habitual_cm"], 1), h] for p, cm, h in r if p in hab), key=lambda x: -x[1]))
+
+
+async def actualizar_medida(supabase):
+    try:
+        await medir_ahora(supabase)
+    except Exception as e:
+        logger.error(f"🌊 Agitación medida: {e!r}")
+
+
 def vigente(ahora=None):
     """El último pronóstico, o None si tiene más de 36 horas: uno viejo no se muestra."""
     v = _ultima["v"]
     if not v or (ahora or datetime.now(timezone.utc)) - datetime.fromisoformat(v["corrida"]) > timedelta(hours=36):
         return None
-    return v
+    fresco = _medido["t"] and (ahora or datetime.now(timezone.utc)) - _medido["t"] < timedelta(hours=1)
+    return {**v, "medido": _medido["v"] if fresco else []}
 
 
 # ─── Entrega semanal desde GitHub Actions ───

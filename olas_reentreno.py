@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from olas_costa import LIMITES as LIM_COSTA, PUERTOS as PUERTOS_COSTA, RASGOS, agitacion, rasgos, revisar_costa
+from olas_costa import LIMITES as LIM_COSTA, NORTE, PUERTOS as PUERTOS_COSTA, RASGOS, agitacion, revisar_costa, trenes
 from olas_modelo import CELDAS, ZONAS, predecir, revisar
 
 PUERTOS, PLAZOS, COLS = list(CELDAS), (0, 1, 3, 5), ["sat", "p", "v", "t", "l", "H", "G", "T", "A"]
@@ -93,8 +93,15 @@ async def bajar_noaa(desde, hasta):
         for l, r in await asyncio.gather(*tareas):
             if r:
                 t = (pd.Timestamp(r[0]).tz_localize(None) - pd.Timedelta(hours=5)).floor("6h")
-                filas += [(l, p, t, *(v.get(c) for c in ("HTSGW", "PERPW", "DIRPW")), *rasgos(v).values()) for p, v in r[1].items()]
-    return pd.DataFrame(filas, columns=["l", "p", "t", "G", "T", "A", *RASGOS]).drop_duplicates(["l", "p", "t"])
+                filas += [(l, p, t, *(v.get(c) for c in ("HTSGW", "PERPW", "DIRPW")), *trenes(v)) for p, v in r[1].items()]
+    return con_larga(pd.DataFrame(filas, columns=["l", "p", "t", "G", "T", "A", "H0", "H2", "H4", "N4"]).drop_duplicates(["l", "p", "t"]))
+
+
+def con_larga(d):
+    """W4: la ola larga del noroeste vista en el norte, la mayor de las últimas 24 horas (la misma cuenta que olas_costa.rasgos)"""
+    n = d[d.p.isin(NORTE)].groupby(["l", "t"]).N4.max().unstack("l").asfreq("6h").rolling(4, min_periods=1).max()
+    n = n.stack().rename("W4").reset_index()
+    return d.merge(n, on=["l", "t"], how="left").fillna({"W4": 0}).drop(columns="N4")
 
 
 # ─── Entrenamiento ───
@@ -144,49 +151,46 @@ def decidir(pares, vigente, normal_noaa, hoy):
 # ─── Agitación en la costa ───
 
 def _ajuste(q, cols, freno=.03):
-    """agitación² = base + Σ c·rasgo, con c ≥ 0 y error relativo"""
+    """agitación² = base + Σ c·rasgo, con c ≥ 0 y error relativo → (coeficientes, 0.5·log de lo estimado)"""
     from scipy.optimize import nnls
     y = (q.hf / q.habitual).values ** 2
-    a = np.column_stack([np.ones(len(q))] + [sum(q[r] for r in c) for c in cols])
+    a = np.column_stack([np.ones(len(q)), q[list(cols)].values])
     s = np.abs(a).mean(0)
     s[s == 0] = 1
     n = np.sqrt(len(q))
-    b = nnls(np.vstack([(a / s) / y[:, None] / n, np.eye(a.shape[1]) * freno]), np.r_[np.ones(len(q)) / n, np.zeros(a.shape[1])])[0]
-    return b / s
+    b = nnls(np.vstack([(a / s) / y[:, None] / n, np.eye(a.shape[1]) * freno]), np.r_[np.ones(len(q)) / n, np.zeros(a.shape[1])])[0] / s
+    b = [round(float(c), 5) for c in b]
+    return b, .5 * np.log(np.maximum(1e-6, a @ np.array(b)))
 
 
 def entrenar_costa(d, version):
     d = d.copy()
     habitual = d[d.l == 0].groupby("p").hf.median()
     d["habitual"] = d.p.map(habitual)
-    puertos, partes = {}, []
+    puertos, x, y = {}, {"base": [], "larga": []}, []
     for p, q in d.groupby("p"):
-        x = np.column_stack([np.ones(len(q))] + [q[r] for r in RASGOS])
-        re, vs, cs = (q.hf / q.habitual).values, [], []
-        for cols in ([("S0", "N0"), ("S2", "N2"), ("S4", "N4")], [(r,) for r in RASGOS]):
-            b = _ajuste(q, cols)
-            b = np.r_[b, b[1:]] if len(b) == 4 else b
-            k = np.median(re / np.sqrt(x @ b))
-            cs.append([round(float(c), 5) for c in b * k * k])
-            vs.append(np.log(np.sqrt(np.maximum(1e-6, x @ np.array(cs[-1])))))
-        v, y = np.mean(vs, 0), np.log(re)
-        puertos[p] = {"sin_rumbo": cs[0], "con_rumbo": cs[1], "media": round(float(v.mean()), 4), "centro": round(float(y.mean()), 4)}
-        partes.append((v - v.mean(), y - y.mean()))
-    v, y = (np.concatenate(z) for z in zip(*partes))
-    return revisar_costa({"version": version, "hasta": str(d.t.max().date()), "tramos": int((d.l == 0).sum()), "escala": round(float(y.std() / v.std()), 4), "puertos": puertos}), habitual
+        re = np.log((q.hf / q.habitual).values)
+        puertos[p] = {"centro": round(float(re.mean()), 4), "habitual_cm": round(float(habitual[p]), 2)}
+        y.append(re - re.mean())
+        for a, cols in (("base", RASGOS[:3]), ("larga", RASGOS)):
+            b, v = _ajuste(q, cols)
+            puertos[p].update({a: b, "media_" + a: round(float(v.mean()), 4)})
+            x[a].append(v - v.mean())
+    sd = np.concatenate(y).std()
+    return revisar_costa({"version": version, "hasta": str(d.t.max().date()), "tramos": int((d.l == 0).sum()), "puertos": puertos,
+                          **{"escala_" + a: round(float(sd / np.concatenate(v).std()), 4) for a, v in x.items()}}), habitual
 
 
 def medir_costa(m, d, habitual, plazo=5):
     x = d[d.l == plazo].copy()
     if not len(x):
         return None
-    x["pr"] = [agitacion(m, p, dict(zip(RASGOS, v))) for p, v in zip(x.p, x[list(RASGOS)].values.tolist())]
-    x["re"], x["z"] = x.hf / x.p.map(habitual), x.p.map({p: z for z, ps in ZONAS.items() for p in ps})
-    z = x.groupby(["z", "t"])[["pr", "re"]].median()
-    a, b = np.digitize(z.re, LIM_COSTA), np.digitize(z.pr, LIM_COSTA)
-    return {"error": round(float(np.abs(np.log(z.pr / z.re)).mean()), 3), "acierta": round(float((a == b).mean()), 3), "tramos": int(len(z)),
-            "agitados": int((a >= 1).sum()), "agitados_vistos": int(((a >= 1) & (b >= 1)).sum()), "marcados": int((b >= 1).sum()),
-            "muy_agitados": int((a == 2).sum()), "muy_agitados_vistos": int(((a == 2) & (b >= 1)).sum())}
+    x["pr"] = [agitacion(m, p, v) for p, v in zip(x.p, x[list(RASGOS)].values.tolist())]
+    x["re"] = x.hf / x.p.map(habitual)
+    cuenta  = lambda q: {"tramos": int(len(q)), "agitados": int((q.re >= 1.5).sum()), "agitados_vistos": int(((q.re >= 1.5) & (q.pr >= 1.3)).sum()),
+                         "marcados": int((q.pr >= 1.3).sum()), "marcados_ciertos": int(((q.pr >= 1.3) & (q.re >= 1.3)).sum())}
+    return {"error": round(float(np.abs(np.log(x.pr / x.re)).mean()), 3), **cuenta(x),
+            "ola_larga": cuenta(x[(x.W4 > .45) & x.p.isin(["paita", "call", "pisco"])])}
 
 
 def decidir_costa(d, vigente, hoy):
