@@ -5,6 +5,13 @@
 
 ---
 
+## [v2.5.1] — 22/12/2026 · Avisos de oleaje completos
+
+### Modificado
+- `mar.py` (v1.11) — el detalle de cada zona del aviso de la DHN pasa de 400 a 1200 caracteres, para que el gráfico de OLEAJE reciba completos los avisos largos.
+
+---
+
 ## [v2.5.0] — 22/12/2026 · Alerta del nivel del mar
 
 ### Agregado

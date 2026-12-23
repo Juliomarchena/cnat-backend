@@ -1,5 +1,5 @@
 """
-mar.py — v1.1
+mar.py — v1.11
 CNAT - Centro Nacional de Alerta de Tsunamis
 Estado del mar: avisos de oleaje de la DHN, olas (NOAA) y nivel del mar de referencia
 MICROHELP © 2026
@@ -255,7 +255,7 @@ def zonas_del_aviso(texto):
     """Extrae los tramos 'a) Litoral Norte (...): ...' del aviso de la DHN."""
     zonas = []
     for m in re.finditer(r"[a-c]\)\s*(Litoral\s+\w+)\s*(\([^)]*\))?\s*:?\s*(.*?)(?=\s[a-c]\)\s*Litoral|\s\d\.\s|$)", texto or ""):
-        zonas.append({"zona": m.group(1), "tramo": (m.group(2) or "").strip("()"), "detalle": m.group(3).strip()[:400]})
+        zonas.append({"zona": m.group(1), "tramo": (m.group(2) or "").strip("()"), "detalle": m.group(3).strip()[:1200]})
     return zonas
 
 
