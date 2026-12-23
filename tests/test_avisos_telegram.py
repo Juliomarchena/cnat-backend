@@ -1,7 +1,7 @@
 """Avisos por Telegram con base y Telegram simulados (sin red ni Supabase)."""
 import os, sys, io, json, asyncio, logging, functools
 from datetime import datetime, timedelta, timezone
-os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CODIGO"] = "123456:SECRETO-de_prueba", "mar-azul-2026"
+os.environ["OCEANWATCH_BOT_TOKEN"], os.environ["TELEGRAM_CODIGO"] = "123456:SECRETO-de_prueba", "mar-azul-2026"
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import httpx, avisos_telegram as at
 salida = io.StringIO(); logging.basicConfig(level=logging.DEBUG, stream=salida)
@@ -117,6 +117,6 @@ caidas.clear(); r = ciclo(115); ck("recuperada", len(r) == 1 and "RECUPERADA" in
 tg.escribe(7, "/estado"); r = ciclo(117); ck("estado", len(r) == 1 and "vigentes: OFF" in r[0] and "M6.1" in r[0] and "1 de 1" in r[0]); print("-----\n" + (r[0] if r else "") + "\n-----")
 tg.escribe(7, "/ayuda"); r = ciclo(118); ck("ayuda", len(r) == 1 and "/silenciar" in r[0])
 tg.modo = "403"; db.d["earthquakes"].append(eq("us6", "usgs", 7.8, 52, 160, "Kamchatka", 119)); ciclo(120); ck("si cierra el bot queda inactivo", not db.d["telegram_suscriptores"][0]["activo"]); tg.modo = "ok"
-at.TOKEN = ""; ck("sin token: apagado y sin tocar nada", not at.activo() and ciclo(121) == []); at.TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+at.TOKEN = ""; ck("sin token: apagado y sin tocar nada", not at.activo() and ciclo(121) == []); at.TOKEN = os.environ["OCEANWATCH_BOT_TOKEN"]
 s = salida.getvalue(); ck("el token y el código no salen en los registros", "SECRETO" not in s and "mar-azul" not in s and "Telegram" in s, len(s))
 print("FALLAS", malas); sys.exit(bool(malas))

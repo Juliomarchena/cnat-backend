@@ -1,5 +1,5 @@
 """
-avisos_telegram.py — v1.1
+avisos_telegram.py — v1.11
 CNAT - Centro Nacional de Alerta de Tsunamis
 Avisos de lo más importante al celular, por un bot privado de Telegram
 MICROHELP © 2026
@@ -7,7 +7,7 @@ MICROHELP © 2026
 Avisa: sismos fuertes (el criterio de la sirena), avisos de tsunami y su cancelación, avisos de oleaje
 de la Marina, nivel del mar sobre el límite y fuentes críticas sin datos por más de una hora.
 
-- Variables: TELEGRAM_BOT_TOKEN y TELEGRAM_CODIGO. Sin la primera queda apagado; sin la segunda nadie nuevo se vincula.
+- Variables: OCEANWATCH_BOT_TOKEN y TELEGRAM_CODIGO. Sin la primera queda apagado; sin la segunda nadie nuevo se vincula.
 - La dirección de Telegram lleva el token: nunca se escribe en los registros (ver _SinToken y _sin_token).
 - Cada aviso se reserva en `telegram_avisos` antes de enviarse: no se repite aunque el servidor se reinicie.
 - Un fallo de Telegram o de sus tablas se registra y no detiene la ingesta.
@@ -28,7 +28,7 @@ from fuentes_pacifico import _km, _raw, _t, fuente_en_linea, marcar_vigentes
 
 logger = logging.getLogger("cnat.telegram")
 
-TOKEN  = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TOKEN  = os.getenv("OCEANWATCH_BOT_TOKEN", "").strip()
 CODIGO = os.getenv("TELEGRAM_CODIGO", "").strip()
 WEB    = "https://cnat-frontend.vercel.app"
 PIE    = ("Aviso automático de OceanWatch. No reemplaza al aviso oficial de la Marina de Guerra del Perú (DHN).\n"

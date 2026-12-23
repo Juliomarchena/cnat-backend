@@ -1026,7 +1026,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.6.1",  # [FASE 3] IGP Twitter Stream
+    version="2.6.11",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1053,7 +1053,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.6.1",
+        "version":  "2.6.11",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 

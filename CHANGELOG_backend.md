@@ -5,6 +5,13 @@
 
 ---
 
+## [v2.6.11] — 23/12/2026 · Bot propio para los avisos
+
+### Corregido
+- Los avisos usan su propia clave, `OCEANWATCH_BOT_TOKEN`. `TELEGRAM_BOT_TOKEN` ya la usaba el lector del canal del IGP, y dos lectores con el mismo bot se quitan los mensajes.
+
+---
+
 ## [v2.6.1] — 23/12/2026 · Avisos por Telegram
 
 ### Agregado
