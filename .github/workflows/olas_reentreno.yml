@@ -30,4 +30,5 @@ jobs:
         run: |
           cd datos-olas
           git config user.name "OceanWatch" && git config user.email "actions@users.noreply.github.com"
-          git add -A && git commit -qm "Semana del $(date +%F)" && git push -q origin HEAD:datos-olas
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Semana del $(date +%F)" && git push -q origin HEAD:datos-olas; }

@@ -152,7 +152,8 @@ def main(carpeta):
     todo   = pd.concat([pares, nuevos]).drop_duplicates(["sat", "p", "v", "l"]).sort_values(["t", "sat", "p", "l"]).reset_index(drop=True)
     semana = medir(vig, todo[todo.v > ultimo])       # lo que el modelo vigente no había visto: su acierto real
     if len(todo) - len(pares) < 100:
-        sys.exit(f"Solo {len(todo) - len(pares)} pares nuevos: no alcanza para reentrenar")
+        print(f"Solo {len(todo) - len(pares)} pares nuevos: no alcanza para reentrenar; sigue el modelo vigente")
+        return entregar(vig, {"semana": semana}, True)
     m, gana, med = decidir(todo, vig, normal, hoy)
     med["semana"] = semana
     print(json.dumps({"nuevos": len(todo) - len(pares), "gana": gana, **med}, ensure_ascii=False))
