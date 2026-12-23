@@ -1,0 +1,62 @@
+{
+ "clave_presente": true,
+ "pasos": [
+  {
+   "paso": "corta",
+   "seg": 27,
+   "mb_max": 472,
+   "error": null,
+   "puertos": {
+    "tala2": 40,
+    "paita": 40,
+    "lobos": 40,
+    "salav": 40,
+    "chimb": 40,
+    "chan": 40,
+    "call": 40,
+    "pisco": 40,
+    "sjuan": 40,
+    "mata": 40,
+    "ilom2": 40
+   }
+  },
+  {
+   "paso": "serie",
+   "seg": 84,
+   "mb_max": 941,
+   "error": null,
+   "puertos": {
+    "tala2": 3280,
+    "paita": 3280,
+    "lobos": 3280,
+    "salav": 3280,
+    "chimb": 3280,
+    "chan": 3280,
+    "call": 3280,
+    "pisco": 3280,
+    "sjuan": 3280,
+    "mata": 3280,
+    "ilom2": 3280
+   }
+  },
+  {
+   "paso": "normal",
+   "seg": 109,
+   "mb_max": 1831,
+   "error": null,
+   "puertos": {
+    "tala2": 8776,
+    "paita": 8776,
+    "lobos": 8776,
+    "salav": 8776,
+    "chimb": 8776,
+    "chan": 8776,
+    "call": 8776,
+    "pisco": 8776,
+    "sjuan": 8776,
+    "mata": 8776,
+    "ilom2": 8776
+   }
+  }
+ ]
+}
