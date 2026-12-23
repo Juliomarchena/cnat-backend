@@ -1,0 +1,16 @@
+name: Prueba de pronostico
+on: {push: {branches: [prueba-pronostico]}}
+permissions: {contents: write}
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy eccodes
+      - run: python bajar.py
+      - run: |
+          git config user.name oceanwatch; git config user.email bot@users.noreply.github.com
+          git checkout --orphan datos-prueba-pronostico; git rm -rq --cached .; git add -f datos/gfs.json; git commit -qm "datos de prueba"; git push -f origin datos-prueba-pronostico
