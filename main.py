@@ -40,6 +40,7 @@ from igp_web import fetch_igp_web
 from fuentes_pacifico import (fetch_pacifico, sin_duplicados, marcar_vigentes, fuente_en_linea,
                               marcar_fuente, clasificar_boletin_noaa)
 from avisos_telegram import ciclo_telegram, activo as telegram_activo
+from olas_estimacion import actualizar_estimacion
 from mar import fetch_dhn_avisos, fetch_waves, backfill_reference, evaluar_nivel_mar, resumen_mar
 
 import httpx
@@ -1001,6 +1002,7 @@ async def lifespan(app: FastAPI):
     scheduler.add_job(fetch_dhn_avisos, "interval", minutes=30, id="dhn_avisos", args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_waves,      "interval", hours=6,    id="ww3_olas",   args=[supabase, log_fetch], next_run_time=en_un_minuto)
     scheduler.add_job(fetch_pacifico,   "interval", minutes=10, id="pacifico",   args=[supabase, log_fetch, build_earthquake_record, is_in_pacific], next_run_time=en_un_minuto)
+    scheduler.add_job(actualizar_estimacion, "interval", hours=1, id="olas_estimacion", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=2))
     if telegram_activo():
         scheduler.add_job(ciclo_telegram, "interval", minutes=1, id="telegram_avisos", args=[supabase], max_instances=1, coalesce=True,
                           next_run_time=datetime.now(timezone.utc) + timedelta(seconds=90))
@@ -1026,7 +1028,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.6.11",  # [FASE 3] IGP Twitter Stream
+    version="2.7.0",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1053,7 +1055,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.6.11",
+        "version":  "2.7.0",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 

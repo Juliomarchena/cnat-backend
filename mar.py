@@ -1,5 +1,5 @@
 """
-mar.py — v1.11
+mar.py — v1.12
 CNAT - Centro Nacional de Alerta de Tsunamis
 Estado del mar: avisos de oleaje de la DHN, olas (NOAA) y nivel del mar de referencia
 MICROHELP © 2026
@@ -24,6 +24,8 @@ from datetime import datetime, date, timedelta, timezone
 
 import httpx
 from bs4 import BeautifulSoup
+
+from olas_estimacion import vigente
 
 logger = logging.getLogger("cnat.mar")
 
@@ -292,5 +294,5 @@ def resumen_mar(supabase):
             "ahora": fs[0], "maximo": m,
             "subida_playa_m": [round(subida_stockdon(m["height_m"], m["peak_period_s"], p), 1) for p in (0.05, 0.10)],
         }
-    _cache.update(t=ahora, v={"puertos": puertos, "alertas": alertas, "avisos_dhn": avisos, "olas": resumen})
+    _cache.update(t=ahora, v={"puertos": puertos, "alertas": alertas, "avisos_dhn": avisos, "olas": resumen, "estimacion": vigente(ahora)})
     return _cache["v"]
