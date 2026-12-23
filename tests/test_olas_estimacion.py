@@ -34,7 +34,7 @@ ok("seis días de cuatro tramos", all(len(x) == 24 and None not in x for x in v[
 ok("agitación en seis días por zona", all(len(x) == 24 and None not in x and x[0][1] in (0, 1, 2) for x in v["costa"].values()))
 C = oe._modelo["costa"]
 corta, larga = (agitacion(C, "paita", rasgos({"SWELL1": 0.8, "SWPER1": 9, "SWDIR1": 200, "SWELL2": h, "SWPER2": 20, "SWDIR2": 308})) for h in (0, 0.55))
-ok(f"una ola larga de medio metro del noroeste agita Paita ({corta:.1f} → {larga:.1f})", larga > 1.3 > corta)
+ok(f"una ola larga de medio metro del noroeste agita Paita ({corta:.1f} → {larga:.1f})", larga > 3 * corta)
 ok("tren sin período no rompe", rasgos({"SWELL1": 1.0, "SWPER1": None, "SWDIR1": 200})["S0"] == 0)
 def rechaza_c(f):
     m = copy.deepcopy(C); f(m)
