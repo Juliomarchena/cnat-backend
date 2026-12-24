@@ -1,8 +1,17 @@
-import os,math,requests; os.makedirs('out/t',exist_ok=True); open('out/log.txt','w').write('x')
-def t(la,lo,z): n=2**z; return int((lo+180)/360*n),int((1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*n)
-for z in (10,11):
-    a,b=t(-11.6,-77.6,z); c,d=t(-12.45,-76.5,z)
-    for x in range(a,c+1):
-        for y in range(b,d+1):
-            r=requests.get(f'https://tile.openstreetmap.org/{z}/{x}/{y}.png',headers={'User-Agent':'mapa-vista-previa/1.0'})
-            if r.ok: open(f'out/t/{z}_{x}_{y}.png','wb').write(r.content)
+import os,requests,json; os.makedirs('out',exist_ok=True); L=open('out/log.txt','w')
+def log(*a): print(*a); print(*a,file=L,flush=True)
+r=requests.get('https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp000fjta&format=geojson',timeout=60); log(r.status_code); P=r.json()['properties']['products']; log(list(P))
+for k in P.get('finite-fault',[]):
+    log(k['properties'])
+    for n,c in k['contents'].items(): 
+        if n.endswith(('.param','.fsp','.inp','.geojson')): t=requests.get(c['url'],timeout=60).text; open('out/ff_'+n.replace('/','_'),'w').write(t); log(n,len(t))
+for y,m in ((1966,10),(1974,10),(2007,8)):
+    u=f'https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?minYear={y}&maxYear={y}&country=PERU'
+    r=requests.get(u,timeout=60); log(y,r.status_code)
+    if r.ok:
+        for e in r.json().get('items',[]):
+            log(e.get('id'),e.get('year'),e.get('month'),e.get('eqMagnitude'),e.get('locationName'))
+            q=requests.get(f"https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events/{e['id']}/runups?itemsPerPage=200",timeout=60)
+            if q.ok:
+                for x in q.json().get('items',[]):
+                    if x.get('country')=='PERU': log('  ',x.get('locationName'),x.get('runupHt'),x.get('typeMeasurementId'),x.get('firstMotion'),'viaje',x.get('travHours'),x.get('travMins'),'periodo',x.get('period'),'dist',x.get('runupHoriz'))
