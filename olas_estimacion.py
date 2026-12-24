@@ -175,6 +175,7 @@ async def actualizar_estimacion(supabase):
             logger.info(f"🌊 Pronóstico de oleaje: corrida {v['corrida'][:13]}, modelo {v['modelo']}, en {(datetime.now() - ini).total_seconds():.0f} s")
     except Exception as e:
         logger.error(f"🌊 Pronóstico de oleaje: {e!r}")
+    await actualizar_salida(supabase)      # enseguida, con las olas recién calculadas; después sigue cada 15 minutos
 
 
 async def medir_ahora(supabase):

@@ -5,6 +5,9 @@
 
 ---
 
+## [v2.9.1] — 23/12/2026
+- «¿Podría salirse el mar?» se calcula enseguida del pronóstico de olas; antes podía adelantarse tras un reinicio y quedar 15 minutos sin dato.
+
 ## [v2.9.0] — 23/12/2026 · ¿Podría salirse el mar?
 - `desborde.py` v1.0: junta la marea alta, lo que el mar está por encima de ella (El Niño) y la ola larga; por puerto y día dice a qué hora podría salirse el mar.
 - `modelo_marea.json`: marea de nueve puertos, ajustada con los mareógrafos de abril a diciembre de 2026.

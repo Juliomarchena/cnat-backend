@@ -1005,7 +1005,7 @@ async def lifespan(app: FastAPI):
     scheduler.add_job(fetch_pacifico,   "interval", minutes=10, id="pacifico",   args=[supabase, log_fetch, build_earthquake_record, is_in_pacific], next_run_time=en_un_minuto)
     scheduler.add_job(actualizar_estimacion, "interval", hours=1, id="olas_estimacion", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=2))
     scheduler.add_job(actualizar_medida, "interval", minutes=10, id="olas_medida", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=1))
-    scheduler.add_job(actualizar_salida, "interval", minutes=15, id="olas_salida", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=3))
+    scheduler.add_job(actualizar_salida, "interval", minutes=15, id="olas_salida", args=[supabase], max_instances=1, coalesce=True, next_run_time=en_un_minuto + timedelta(minutes=17))
     if telegram_activo():
         scheduler.add_job(ciclo_telegram, "interval", minutes=1, id="telegram_avisos", args=[supabase], max_instances=1, coalesce=True,
                           next_run_time=datetime.now(timezone.utc) + timedelta(seconds=90))
@@ -1031,7 +1031,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CNAT - Sistema de Alerta Temprana de Tsunamis",
     description="Backend de ingesta de datos -- DHN Marina de Guerra del Perú | MICROHELP © 2026",
-    version="2.9.0",  # [FASE 3] IGP Twitter Stream
+    version="2.9.1",  # [FASE 3] IGP Twitter Stream
     lifespan=lifespan,
 )
 
@@ -1061,7 +1061,7 @@ async def root():
         "system":   "CNAT - Centro Nacional de Alerta de Tsunamis",
         "provider": "MICROHELP",
         "status":   "operational",
-        "version":  "2.9.0",
+        "version":  "2.9.1",
         "phase":    "FASE 3 - IGP Twitter Stream",
     }
 
