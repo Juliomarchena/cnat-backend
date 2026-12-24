@@ -57,6 +57,6 @@ select * from (values
  ('paita', date '2026-12-13', date '2026-12-14', 'Balneario de Colán', 'https://m.panamericana.pe/buenosdiasperu/nacionales/478760-declaran-alerta-roja-fuerte-oleaje-arrasa-viviendas-balneario-colan'),
  ('chimb', date '2026-12-13', date '2026-12-14', 'Chimbote y Tortugas', 'https://diariodechimbote.com/2026/12/14/fuerte-oleaje-en-chimbote-y-tortugas/'),
  ('pisco', date '2026-12-13', date '2026-12-14', 'Carretera Pisco-Paracas', 'https://m.panamericana.pe/buenosdiasperu/nacionales/478824-pisco-oleaje-anomalo-afecta-carretera-conecta-pisco-paracas'),
- ('pisco', date '2026-12-23', date '2026-12-23', 'Puerto de San Andrés', 'Noticiero de televisión visto por Julio Marchena: el mar se llevó varias chalanas')
+ ('pisco', date '2026-12-23', date '2026-12-23', 'Puerto de San Andrés', 'Noticiero de televisión: el mar se llevó varias chalanas')
 ) v(puerto, desde, hasta, lugar, fuente)
 where not exists (select 1 from public.desbordes);
