@@ -1,0 +1,7311 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T05:36:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1847657668,
+  "lat": -12.0701831,
+  "lon": -77.1630691,
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "175",
+    "addr:street": "Jirón Comandante Fanning",
+    "contact:twitter": "https://twitter.com/MarAdentroPeru",
+    "name": "Agencia Mar Adentro Excursiones",
+    "phone": "+511 6566355",
+    "shop": "travel_agency",
+    "website": "https://maradentroperu.com"
+  }
+},
+{
+  "type": "node",
+  "id": 3962381556,
+  "lat": -12.0714922,
+  "lon": -77.1636653,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 3962383757,
+  "lat": -12.0720305,
+  "lon": -77.1643466,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 3962383758,
+  "lat": -12.0725290,
+  "lon": -77.1649595,
+  "tags": {
+    "addr:housenumber": "99",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198982,
+  "lat": -12.0719265,
+  "lon": -77.1642078,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198984,
+  "lat": -12.0724283,
+  "lon": -77.1648315,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198985,
+  "lat": -12.0730830,
+  "lon": -77.1656600,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198986,
+  "lat": -12.0713642,
+  "lon": -77.1635111,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198987,
+  "lat": -12.0709400,
+  "lon": -77.1629713,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039198988,
+  "lat": -12.0708011,
+  "lon": -77.1628061,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039200689,
+  "lat": -12.0703704,
+  "lon": -77.1622981,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039200690,
+  "lat": -12.0702534,
+  "lon": -77.1621392,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039200691,
+  "lat": -12.0697994,
+  "lon": -77.1615922,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039200692,
+  "lat": -12.0697284,
+  "lon": -77.1614618,
+  "tags": {
+    "addr:housenumber": "600",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4039200693,
+  "lat": -12.0692541,
+  "lon": -77.1608779,
+  "tags": {
+    "addr:housenumber": "699",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4245252493,
+  "lat": -12.0647802,
+  "lon": -77.1547711,
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "116",
+    "addr:street": "Santa Rosa",
+    "contact:facebook": "https://www.facebook.com/opihotelcallaoperu/",
+    "name": "Ocean Park Island",
+    "phone": "+511 5599124",
+    "toilets:wheelchair": "no",
+    "tourism": "hostel",
+    "wheelchair": "no",
+    "wheelchair:description": "Por telefono dicen que 2 gradas pequeñas a la entrada. 1 habitacón primer piso"
+  }
+},
+{
+  "type": "node",
+  "id": 4264031889,
+  "lat": -12.0658569,
+  "lon": -77.1500335,
+  "tags": {
+    "addr:housenumber": "146",
+    "addr:postcode": "Callao 01",
+    "addr:street": "Calle Magdalena",
+    "internet_access": "wlan",
+    "name": "Casa Píos",
+    "phone": "+51 1 4294116",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 4341867056,
+  "lat": -12.0708727,
+  "lon": -77.1614602,
+  "tags": {
+    "addr:housenumber": "515",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4341867057,
+  "lat": -12.0708516,
+  "lon": -77.1614340,
+  "tags": {
+    "addr:housenumber": "525",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300054,
+  "lat": -12.0738684,
+  "lon": -77.1648676,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Calle Moore"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300055,
+  "lat": -12.0732652,
+  "lon": -77.1641009,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300056,
+  "lat": -12.0738638,
+  "lon": -77.1636424,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300057,
+  "lat": -12.0731865,
+  "lon": -77.1620874,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300058,
+  "lat": -12.0742396,
+  "lon": -77.1633950,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300059,
+  "lat": -12.0737498,
+  "lon": -77.1627640,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300060,
+  "lat": -12.0728854,
+  "lon": -77.1636251,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300061,
+  "lat": -12.0734985,
+  "lon": -77.1631801,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300062,
+  "lat": -12.0729693,
+  "lon": -77.1622702,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300063,
+  "lat": -12.0740461,
+  "lon": -77.1635630,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300064,
+  "lat": -12.0735208,
+  "lon": -77.1629588,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300065,
+  "lat": -12.0727740,
+  "lon": -77.1634876,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300066,
+  "lat": -12.0733615,
+  "lon": -77.1630054,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300067,
+  "lat": -12.0728074,
+  "lon": -77.1624052,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300068,
+  "lat": -12.0738656,
+  "lon": -77.1637227,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300069,
+  "lat": -12.0733674,
+  "lon": -77.1630691,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300070,
+  "lat": -12.0723496,
+  "lon": -77.1629515,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300071,
+  "lat": -12.0729281,
+  "lon": -77.1624733,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300072,
+  "lat": -12.0722874,
+  "lon": -77.1628294,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300073,
+  "lat": -12.0733431,
+  "lon": -77.1641544,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300074,
+  "lat": -12.0728461,
+  "lon": -77.1635106,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300075,
+  "lat": -12.0722244,
+  "lon": -77.1628002,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300076,
+  "lat": -12.0728120,
+  "lon": -77.1623241,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300077,
+  "lat": -12.0719931,
+  "lon": -77.1629430,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300078,
+  "lat": -12.0732245,
+  "lon": -77.1643967,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300079,
+  "lat": -12.0726579,
+  "lon": -77.1636632,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300080,
+  "lat": -12.0718106,
+  "lon": -77.1622829,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300081,
+  "lat": -12.0723812,
+  "lon": -77.1617988,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300082,
+  "lat": -12.0715582,
+  "lon": -77.1633176,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300083,
+  "lat": -12.0726663,
+  "lon": -77.1648693,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300084,
+  "lat": -12.0720933,
+  "lon": -77.1641343,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300085,
+  "lat": -12.0716173,
+  "lon": -77.1621056,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300086,
+  "lat": -12.0721760,
+  "lon": -77.1616307,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300087,
+  "lat": -12.0713242,
+  "lon": -77.1636029,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300088,
+  "lat": -12.0724993,
+  "lon": -77.1649801,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300189,
+  "lat": -12.0719117,
+  "lon": -77.1642627,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300190,
+  "lat": -12.0712166,
+  "lon": -77.1615708,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300191,
+  "lat": -12.0717753,
+  "lon": -77.1610960,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300192,
+  "lat": -12.0708317,
+  "lon": -77.1639975,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300193,
+  "lat": -12.0719727,
+  "lon": -77.1654204,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300194,
+  "lat": -12.0713839,
+  "lon": -77.1646908,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300195,
+  "lat": -12.0711188,
+  "lon": -77.1614115,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300196,
+  "lat": -12.0716252,
+  "lon": -77.1609334,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300197,
+  "lat": -12.0706567,
+  "lon": -77.1641420,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300198,
+  "lat": -12.0718055,
+  "lon": -77.1657110,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300199,
+  "lat": -12.0712481,
+  "lon": -77.1648246,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300200,
+  "lat": -12.0707021,
+  "lon": -77.1609083,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300201,
+  "lat": -12.0712245,
+  "lon": -77.1603986,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300202,
+  "lat": -12.0702494,
+  "lon": -77.1644870,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Jirón Larco"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300203,
+  "lat": -12.0711687,
+  "lon": -77.1662492,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300204,
+  "lat": -12.0706271,
+  "lon": -77.1653212,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Jirón Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300205,
+  "lat": -12.0705502,
+  "lon": -77.1607415,
+  "tags": {
+    "addr:housenumber": "600",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300206,
+  "lat": -12.0710954,
+  "lon": -77.1602575,
+  "tags": {
+    "addr:housenumber": "600",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300207,
+  "lat": -12.0701495,
+  "lon": -77.1602068,
+  "tags": {
+    "addr:housenumber": "699",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300208,
+  "lat": -12.0706947,
+  "lon": -77.1597227,
+  "tags": {
+    "addr:housenumber": "699",
+    "addr:street": "Calle Tarapacá"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300209,
+  "lat": -12.0699861,
+  "lon": -77.1600555,
+  "tags": {
+    "addr:housenumber": "700",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300210,
+  "lat": -12.0691616,
+  "lon": -77.1607456,
+  "tags": {
+    "addr:housenumber": "700",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300211,
+  "lat": -12.0695854,
+  "lon": -77.1595208,
+  "tags": {
+    "addr:housenumber": "799",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300212,
+  "lat": -12.0687424,
+  "lon": -77.1601389,
+  "tags": {
+    "addr:housenumber": "799",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300213,
+  "lat": -12.0694526,
+  "lon": -77.1593774,
+  "tags": {
+    "addr:housenumber": "800",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300214,
+  "lat": -12.0686356,
+  "lon": -77.1600558,
+  "tags": {
+    "addr:housenumber": "800",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300215,
+  "lat": -12.0690518,
+  "lon": -77.1588427,
+  "tags": {
+    "addr:housenumber": "899",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300216,
+  "lat": -12.0681613,
+  "lon": -77.1594719,
+  "tags": {
+    "addr:housenumber": "899",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300217,
+  "lat": -12.0688923,
+  "lon": -77.1587322,
+  "tags": {
+    "addr:housenumber": "900",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300218,
+  "lat": -12.0680678,
+  "lon": -77.1594260,
+  "tags": {
+    "addr:housenumber": "900",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300219,
+  "lat": -12.0733878,
+  "lon": -77.1642664,
+  "tags": {
+    "addr:housenumber": "99",
+    "addr:street": "Calle Moore"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300220,
+  "lat": -12.0682327,
+  "lon": -77.1579085,
+  "tags": {
+    "addr:housenumber": "999",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398300221,
+  "lat": -12.0676377,
+  "lon": -77.1588885,
+  "tags": {
+    "addr:housenumber": "999",
+    "addr:street": "Jirón Bolognesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303394,
+  "lat": -12.0727772,
+  "lon": -77.1664960,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303395,
+  "lat": -12.0691695,
+  "lon": -77.1585261,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303396,
+  "lat": -12.0683532,
+  "lon": -77.1582411,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Galvez"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303397,
+  "lat": -12.0725832,
+  "lon": -77.1613082,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303398,
+  "lat": -12.0718500,
+  "lon": -77.1653226,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303399,
+  "lat": -12.0698370,
+  "lon": -77.1590920,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303400,
+  "lat": -12.0720783,
+  "lon": -77.1606873,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303401,
+  "lat": -12.0705347,
+  "lon": -77.1596392,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303402,
+  "lat": -12.0715485,
+  "lon": -77.1599758,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303403,
+  "lat": -12.0739287,
+  "lon": -77.1648766,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Malecón Pardo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303404,
+  "lat": -12.0689176,
+  "lon": -77.1587477,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303405,
+  "lat": -12.0677683,
+  "lon": -77.1587444,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Galvez"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303406,
+  "lat": -12.0723477,
+  "lon": -77.1615111,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303407,
+  "lat": -12.0714691,
+  "lon": -77.1648433,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303408,
+  "lat": -12.0695517,
+  "lon": -77.1593432,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303409,
+  "lat": -12.0718429,
+  "lon": -77.1608901,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303410,
+  "lat": -12.0700868,
+  "lon": -77.1600138,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303411,
+  "lat": -12.0712815,
+  "lon": -77.1601921,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303412,
+  "lat": -12.0743412,
+  "lon": -77.1635003,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Malecón Pardo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303413,
+  "lat": -12.0688065,
+  "lon": -77.1588295,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303414,
+  "lat": -12.0720639,
+  "lon": -77.1617427,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303415,
+  "lat": -12.0712927,
+  "lon": -77.1646385,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303416,
+  "lat": -12.0693098,
+  "lon": -77.1595131,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303417,
+  "lat": -12.0715708,
+  "lon": -77.1610641,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303418,
+  "lat": -12.0697898,
+  "lon": -77.1602186,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303419,
+  "lat": -12.0711222,
+  "lon": -77.1602990,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303420,
+  "lat": -12.0682321,
+  "lon": -77.1592926,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303421,
+  "lat": -12.0717235,
+  "lon": -77.1620422,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303422,
+  "lat": -12.0708948,
+  "lon": -77.1641406,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303423,
+  "lat": -12.0687937,
+  "lon": -77.1599628,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303424,
+  "lat": -12.0711937,
+  "lon": -77.1614065,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303425,
+  "lat": -12.0693419,
+  "lon": -77.1605931,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303426,
+  "lat": -12.0705956,
+  "lon": -77.1607648,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303427,
+  "lat": -12.0680734,
+  "lon": -77.1594773,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303428,
+  "lat": -12.0715462,
+  "lon": -77.1622745,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303429,
+  "lat": -12.0707457,
+  "lon": -77.1639439,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303430,
+  "lat": -12.0686921,
+  "lon": -77.1600945,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303431,
+  "lat": -12.0709753,
+  "lon": -77.1616161,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303432,
+  "lat": -12.0691341,
+  "lon": -77.1607765,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303433,
+  "lat": -12.0704587,
+  "lon": -77.1609153,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303434,
+  "lat": -12.0679737,
+  "lon": -77.1595555,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Calle Elías Aguirre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303435,
+  "lat": -12.0709802,
+  "lon": -77.1627349,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303436,
+  "lat": -12.0703636,
+  "lon": -77.1634593,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303437,
+  "lat": -12.0684134,
+  "lon": -77.1603296,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Ferre"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303438,
+  "lat": -12.0704345,
+  "lon": -77.1620614,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303439,
+  "lat": -12.0688121,
+  "lon": -77.1610384,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Palacios"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303440,
+  "lat": -12.0698741,
+  "lon": -77.1614027,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303441,
+  "lat": -12.0708128,
+  "lon": -77.1629081,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303442,
+  "lat": -12.0702042,
+  "lon": -77.1632719,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303443,
+  "lat": -12.0702517,
+  "lon": -77.1622129,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303444,
+  "lat": -12.0697033,
+  "lon": -77.1615033,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303445,
+  "lat": -12.0703084,
+  "lon": -77.1633135,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303446,
+  "lat": -12.0697997,
+  "lon": -77.1627727,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303447,
+  "lat": -12.0694791,
+  "lon": -77.1628540,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Garcia y Garcia"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303448,
+  "lat": -12.0691504,
+  "lon": -77.1619852,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Tovar"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303449,
+  "lat": -12.0701190,
+  "lon": -77.1634621,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303450,
+  "lat": -12.0698534,
+  "lon": -77.1636717,
+  "tags": {
+    "addr:housenumber": "550",
+    "addr:street": "Jirón Arrieta"
+  }
+},
+{
+  "type": "node",
+  "id": 4398303451,
+  "lat": -12.0719714,
+  "lon": -77.1654898,
+  "tags": {
+    "addr:housenumber": "99",
+    "addr:street": "Jirón Comandante Fanning"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306875,
+  "lat": -12.0662323,
+  "lon": -77.1537399,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306876,
+  "lat": -12.0664127,
+  "lon": -77.1546191,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306877,
+  "lat": -12.0664607,
+  "lon": -77.1548290,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306878,
+  "lat": -12.0666546,
+  "lon": -77.1556311,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306879,
+  "lat": -12.0668773,
+  "lon": -77.1557299,
+  "tags": {
+    "addr:housenumber": "600",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306880,
+  "lat": -12.0673574,
+  "lon": -77.1566616,
+  "tags": {
+    "addr:housenumber": "699",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306881,
+  "lat": -12.0676511,
+  "lon": -77.1575602,
+  "tags": {
+    "addr:housenumber": "700",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398306882,
+  "lat": -12.0673153,
+  "lon": -77.1570469,
+  "tags": {
+    "addr:housenumber": "799",
+    "addr:street": "Avenida Miguel Grau"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314175,
+  "lat": -12.0648275,
+  "lon": -77.1556444,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Roca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314176,
+  "lat": -12.0635279,
+  "lon": -77.1532217,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Titicaca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314180,
+  "lat": -12.0654281,
+  "lon": -77.1552841,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Roca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314181,
+  "lat": -12.0638189,
+  "lon": -77.1530491,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Titicaca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314183,
+  "lat": -12.0650479,
+  "lon": -77.1540082,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314185,
+  "lat": -12.0656275,
+  "lon": -77.1550409,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Calle Roca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314186,
+  "lat": -12.0640472,
+  "lon": -77.1530500,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Calle Titicaca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314190,
+  "lat": -12.0657272,
+  "lon": -77.1538410,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314192,
+  "lat": -12.0661127,
+  "lon": -77.1547664,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Calle Roca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314193,
+  "lat": -12.0644039,
+  "lon": -77.1529632,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Calle Titicaca"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314195,
+  "lat": -12.0659357,
+  "lon": -77.1537969,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314196,
+  "lat": -12.0638557,
+  "lon": -77.1519168,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Calle Estados Unidos (Nueva)"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314199,
+  "lat": -12.0662085,
+  "lon": -77.1537138,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "node",
+  "id": 4398314200,
+  "lat": -12.0626911,
+  "lon": -77.1522028,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Calle Estados Unidos (Nueva)"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317267,
+  "lat": -12.0649085,
+  "lon": -77.1542516,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317268,
+  "lat": -12.0653701,
+  "lon": -77.1550901,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317269,
+  "lat": -12.0654715,
+  "lon": -77.1554023,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317270,
+  "lat": -12.0658963,
+  "lon": -77.1560800,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317271,
+  "lat": -12.0660642,
+  "lon": -77.1561980,
+  "tags": {
+    "addr:housenumber": "600",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317272,
+  "lat": -12.0667095,
+  "lon": -77.1571940,
+  "tags": {
+    "addr:housenumber": "699",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317273,
+  "lat": -12.0668223,
+  "lon": -77.1574173,
+  "tags": {
+    "addr:housenumber": "700",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398317274,
+  "lat": -12.0671422,
+  "lon": -77.1579823,
+  "tags": {
+    "addr:housenumber": "799",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334712,
+  "lat": -12.0628406,
+  "lon": -77.1513723,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334715,
+  "lat": -12.0643226,
+  "lon": -77.1540002,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Gamarrita"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334716,
+  "lat": -12.0665167,
+  "lon": -77.1512509,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Loreto"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334717,
+  "lat": -12.0661797,
+  "lon": -77.1559580,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Olavide"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334718,
+  "lat": -12.0645364,
+  "lon": -77.1506823,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334719,
+  "lat": -12.0664328,
+  "lon": -77.1574327,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Zela"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334720,
+  "lat": -12.0646897,
+  "lon": -77.1510461,
+  "tags": {
+    "addr:housenumber": "149",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334722,
+  "lat": -12.0662648,
+  "lon": -77.1500161,
+  "tags": {
+    "addr:housenumber": "179",
+    "addr:street": "Calle Loreto"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334725,
+  "lat": -12.0638687,
+  "lon": -77.1518300,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334728,
+  "lat": -12.0639868,
+  "lon": -77.1532455,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Gamarrita"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334730,
+  "lat": -12.0665326,
+  "lon": -77.1557584,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Olavide"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334732,
+  "lat": -12.0667212,
+  "lon": -77.1572467,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Zela"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334734,
+  "lat": -12.0640367,
+  "lon": -77.1521555,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334739,
+  "lat": -12.0669508,
+  "lon": -77.1570854,
+  "tags": {
+    "addr:housenumber": "200",
+    "addr:street": "Zela"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334741,
+  "lat": -12.0643147,
+  "lon": -77.1528760,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334746,
+  "lat": -12.0672392,
+  "lon": -77.1568994,
+  "tags": {
+    "addr:housenumber": "299",
+    "addr:street": "Zela"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334748,
+  "lat": -12.0643882,
+  "lon": -77.1530996,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334750,
+  "lat": -12.0653390,
+  "lon": -77.1528616,
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334752,
+  "lat": -12.0647133,
+  "lon": -77.1539167,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Avenida Agustín Gamarra"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334754,
+  "lat": -12.0656458,
+  "lon": -77.1536680,
+  "tags": {
+    "addr:housenumber": "399",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334757,
+  "lat": -12.0657377,
+  "lon": -77.1539130,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334760,
+  "lat": -12.0660393,
+  "lon": -77.1547033,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334762,
+  "lat": -12.0661679,
+  "lon": -77.1549209,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 4398334764,
+  "lat": -12.0665079,
+  "lon": -77.1556784,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 5204798050,
+  "lat": -12.0714602,
+  "lon": -77.1656370,
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housename": "Villa La Punta",
+    "addr:housenumber": "560",
+    "addr:postcode": "07021",
+    "addr:state": "Callao",
+    "addr:street": "Calle Medina",
+    "name": "Villa La Punta",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 5204798071,
+  "lat": -12.0695269,
+  "lon": -77.1629510,
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "555",
+    "addr:street": "Jirón Garcia y Garcia",
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Taller Rageto"
+  }
+},
+{
+  "type": "node",
+  "id": 5204798198,
+  "lat": -12.0705452,
+  "lon": -77.1619514,
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "378",
+    "addr:postcode": "07021",
+    "addr:street": "Jirón Garcia y Garcia",
+    "name": "Panarello",
+    "phone": "+51 1 4298976",
+    "shop": "bakery",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5560301644,
+  "lat": -12.0682862,
+  "lon": -77.1584013,
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:district": "La Punta",
+    "addr:full": "Parque Jose Galvez 130",
+    "addr:housenumber": "130",
+    "addr:postcode": "07021",
+    "addr:province": "Callao",
+    "addr:street": "Calle Gálvez",
+    "addr:subdistrict": "La Punta",
+    "amenity": "kindergarten",
+    "ele": "7",
+    "isced:level": "0",
+    "name": "Institución educativa inicial 5013 - Jose Galvez Barrenechea",
+    "note": "Ubicacion_web (local)",
+    "ref": "0597062",
+    "source": "minedu.gob.pe"
+  }
+},
+{
+  "type": "node",
+  "id": 5560301645,
+  "lat": -12.0640777,
+  "lon": -77.1523282,
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:district": "Callao",
+    "addr:full": "Avenida Gamarra 230",
+    "addr:housenumber": "230",
+    "addr:province": "Callao",
+    "addr:street": "Avenida Agustín Gamarra",
+    "addr:subdistrict": "Callao",
+    "amenity": "kindergarten",
+    "ele": "9",
+    "isced:level": "0",
+    "name": "Institución educativa inicial 4001 Dos De Mayo",
+    "note": "Ubicacion_web (local)",
+    "ref": "1083690",
+    "source": "minedu.gob.pe"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885401,
+  "lat": -12.0724248,
+  "lon": -77.1648918,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885402,
+  "lat": -12.0718982,
+  "lon": -77.1653321,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885404,
+  "lat": -12.0717344,
+  "lon": -77.1654780,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885405,
+  "lat": -12.0710135,
+  "lon": -77.1660604,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Medina"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885406,
+  "lat": -12.0713314,
+  "lon": -77.1649139,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Calle Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885407,
+  "lat": -12.0706945,
+  "lon": -77.1654281,
+  "tags": {
+    "addr:housenumber": "499",
+    "addr:street": "Calle Saenz Peña"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885646,
+  "lat": -12.0662450,
+  "lon": -77.1548911,
+  "tags": {
+    "addr:housenumber": "500",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 5732885647,
+  "lat": -12.0665849,
+  "lon": -77.1556485,
+  "tags": {
+    "addr:housenumber": "599",
+    "addr:street": "Calle Ucayali"
+  }
+},
+{
+  "type": "node",
+  "id": 5733071218,
+  "lat": -12.0679164,
+  "lon": -77.1595200,
+  "tags": {
+    "addr:housenumber": "900",
+    "addr:street": "Malecón Figueredo"
+  }
+},
+{
+  "type": "node",
+  "id": 5733071219,
+  "lat": -12.0675720,
+  "lon": -77.1589619,
+  "tags": {
+    "addr:housenumber": "999",
+    "addr:street": "Malecón Figueredo"
+  }
+},
+{
+  "type": "node",
+  "id": 7580930272,
+  "lat": -12.0641111,
+  "lon": -77.1541320,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "node",
+  "id": 7580930273,
+  "lat": -12.0647218,
+  "lon": -77.1539701,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "Calle Chanchamayo"
+  }
+},
+{
+  "type": "way",
+  "id": 27925444,
+  "bounds": {
+    "minlat": -12.0717722,
+    "minlon": -77.1660958,
+    "maxlat": -12.0710768,
+    "maxlon": -77.1655076
+  },
+  "geometry": [
+    { "lat": -12.0717722, "lon": -77.1655076 },
+    { "lat": -12.0717130, "lon": -77.1655577 },
+    { "lat": -12.0710768, "lon": -77.1660958 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Calle Medina",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925446,
+  "bounds": {
+    "minlat": -12.0738173,
+    "minlon": -77.1648011,
+    "maxlat": -12.0713422,
+    "maxlon": -77.1627480
+  },
+  "geometry": [
+    { "lat": -12.0738173, "lon": -77.1627480 },
+    { "lat": -12.0737764, "lon": -77.1627819 },
+    { "lat": -12.0735166, "lon": -77.1629975 },
+    { "lat": -12.0734716, "lon": -77.1630348 },
+    { "lat": -12.0734164, "lon": -77.1630805 },
+    { "lat": -12.0728546, "lon": -77.1635465 },
+    { "lat": -12.0728218, "lon": -77.1635738 },
+    { "lat": -12.0727470, "lon": -77.1636358 },
+    { "lat": -12.0726812, "lon": -77.1636904 },
+    { "lat": -12.0723974, "lon": -77.1639258 },
+    { "lat": -12.0721100, "lon": -77.1641642 },
+    { "lat": -12.0720342, "lon": -77.1642271 },
+    { "lat": -12.0719784, "lon": -77.1642734 },
+    { "lat": -12.0713422, "lon": -77.1648011 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Sáenz Peña",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925448,
+  "bounds": {
+    "minlat": -12.0716313,
+    "minlon": -77.1608919,
+    "maxlat": -12.0705480,
+    "maxlon": -77.1600291
+  },
+  "geometry": [
+    { "lat": -12.0716313, "lon": -77.1600296 },
+    { "lat": -12.0716179, "lon": -77.1600291 },
+    { "lat": -12.0716051, "lon": -77.1600334 },
+    { "lat": -12.0715891, "lon": -77.1600461 },
+    { "lat": -12.0713320, "lon": -77.1602542 },
+    { "lat": -12.0712645, "lon": -77.1603091 },
+    { "lat": -12.0706220, "lon": -77.1608317 },
+    { "lat": -12.0705480, "lon": -77.1608919 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Moore",
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón More",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925450,
+  "bounds": {
+    "minlat": -12.0707738,
+    "minlon": -77.1645752,
+    "maxlat": -12.0701992,
+    "maxlon": -77.1641086
+  },
+  "geometry": [
+    { "lat": -12.0701992, "lon": -77.1645752 },
+    { "lat": -12.0707286, "lon": -77.1641453 },
+    { "lat": -12.0707738, "lon": -77.1641086 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Jirón Larco",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925453,
+  "bounds": {
+    "minlat": -12.0696934,
+    "minlon": -77.1629798,
+    "maxlat": -12.0694153,
+    "maxlon": -77.1627350
+  },
+  "geometry": [
+    { "lat": -12.0694153, "lon": -77.1629798 },
+    { "lat": -12.0696934, "lon": -77.1627350 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "20",
+    "name": "Jirón Garcia y Garcia",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925457,
+  "bounds": {
+    "minlat": -12.0699982,
+    "minlon": -77.1607887,
+    "maxlat": -12.0692875,
+    "maxlon": -77.1602035
+  },
+  "geometry": [
+    { "lat": -12.0692875, "lon": -77.1607887 },
+    { "lat": -12.0693365, "lon": -77.1607483 },
+    { "lat": -12.0699382, "lon": -77.1602529 },
+    { "lat": -12.0699982, "lon": -77.1602035 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Palacios",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925460,
+  "bounds": {
+    "minlat": -12.0699919,
+    "minlon": -77.1595251,
+    "maxlat": -12.0694563,
+    "maxlon": -77.1590843
+  },
+  "geometry": [
+    { "lat": -12.0699919, "lon": -77.1590843 },
+    { "lat": -12.0695239, "lon": -77.1594682 },
+    { "lat": -12.0694563, "lon": -77.1595251 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón Ferre",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925462,
+  "bounds": {
+    "minlat": -12.0692862,
+    "minlon": -77.1588451,
+    "maxlat": -12.0689067,
+    "maxlon": -77.1585218
+  },
+  "geometry": [
+    { "lat": -12.0692862, "lon": -77.1585218 },
+    { "lat": -12.0689811, "lon": -77.1587817 },
+    { "lat": -12.0689067, "lon": -77.1588451 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Elías Aguirre",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925479,
+  "bounds": {
+    "minlat": -12.0664704,
+    "minlon": -77.1551964,
+    "maxlat": -12.0655126,
+    "maxlon": -77.1546703
+  },
+  "geometry": [
+    { "lat": -12.0655126, "lon": -77.1551964 },
+    { "lat": -12.0655615, "lon": -77.1551672 },
+    { "lat": -12.0659502, "lon": -77.1549456 },
+    { "lat": -12.0660914, "lon": -77.1548647 },
+    { "lat": -12.0661515, "lon": -77.1548280 },
+    { "lat": -12.0662400, "lon": -77.1547827 },
+    { "lat": -12.0664326, "lon": -77.1546887 },
+    { "lat": -12.0664704, "lon": -77.1546703 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Roca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925480,
+  "bounds": {
+    "minlat": -12.0647606,
+    "minlon": -77.1510630,
+    "maxlat": -12.0645813,
+    "maxlon": -77.1506156
+  },
+  "geometry": [
+    { "lat": -12.0645813, "lon": -77.1506156 },
+    { "lat": -12.0647606, "lon": -77.1510630 }
+  ],
+  "tags": {
+    "highway": "service",
+    "maxspeed": "30",
+    "name": "Calle Ucayali"
+  }
+},
+{
+  "type": "way",
+  "id": 27925481,
+  "bounds": {
+    "minlat": -12.0662424,
+    "minlon": -77.1541936,
+    "maxlat": -12.0641454,
+    "maxlon": -77.1536164
+  },
+  "geometry": [
+    { "lat": -12.0641454, "lon": -77.1541936 },
+    { "lat": -12.0645002, "lon": -77.1540845 },
+    { "lat": -12.0648670, "lon": -77.1539828 },
+    { "lat": -12.0649175, "lon": -77.1539703 },
+    { "lat": -12.0658150, "lon": -77.1537305 },
+    { "lat": -12.0661951, "lon": -77.1536290 },
+    { "lat": -12.0662424, "lon": -77.1536164 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Chanchamayo",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925485,
+  "bounds": {
+    "minlat": -12.0645248,
+    "minlon": -77.1530978,
+    "maxlat": -12.0641020,
+    "maxlon": -77.1529802
+  },
+  "geometry": [
+    { "lat": -12.0645248, "lon": -77.1529802 },
+    { "lat": -12.0644649, "lon": -77.1529960 },
+    { "lat": -12.0641020, "lon": -77.1530978 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Titicaca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925486,
+  "bounds": {
+    "minlat": -12.0645002,
+    "minlon": -77.1540845,
+    "maxlat": -12.0641020,
+    "maxlon": -77.1530978
+  },
+  "geometry": [
+    { "lat": -12.0645002, "lon": -77.1540845 },
+    { "lat": -12.0641020, "lon": -77.1530978 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Gamarrita"
+  }
+},
+{
+  "type": "way",
+  "id": 27925491,
+  "bounds": {
+    "minlat": -12.0636780,
+    "minlon": -77.1533658,
+    "maxlat": -12.0632950,
+    "maxlon": -77.1527739
+  },
+  "geometry": [
+    { "lat": -12.0634894, "lon": -77.1533658 },
+    { "lat": -12.0634351, "lon": -77.1532990 },
+    { "lat": -12.0633091, "lon": -77.1531323 },
+    { "lat": -12.0632950, "lon": -77.1530919 },
+    { "lat": -12.0633108, "lon": -77.1530524 },
+    { "lat": -12.0636780, "lon": -77.1527739 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Gamarrita Chica"
+  }
+},
+{
+  "type": "way",
+  "id": 27925492,
+  "bounds": {
+    "minlat": -12.0640716,
+    "minlon": -77.1524672,
+    "maxlat": -12.0624528,
+    "maxlon": -77.1519825
+  },
+  "geometry": [
+    { "lat": -12.0624528, "lon": -77.1524672 },
+    { "lat": -12.0625669, "lon": -77.1524296 },
+    { "lat": -12.0634294, "lon": -77.1521451 },
+    { "lat": -12.0638405, "lon": -77.1520396 },
+    { "lat": -12.0640716, "lon": -77.1519825 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Avenida Estados Unidos",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27925493,
+  "bounds": {
+    "minlat": -12.0658679,
+    "minlon": -77.1514541,
+    "maxlat": -12.0657823,
+    "maxlon": -77.1514305
+  },
+  "geometry": [
+    { "lat": -12.0658679, "lon": -77.1514305 },
+    { "lat": -12.0657823, "lon": -77.1514541 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "tertiary",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 27925495,
+  "bounds": {
+    "minlat": -12.0655935,
+    "minlon": -77.1515234,
+    "maxlat": -12.0638938,
+    "maxlon": -77.1506298
+  },
+  "geometry": [
+    { "lat": -12.0655935, "lon": -77.1506298 },
+    { "lat": -12.0655685, "lon": -77.1506428 },
+    { "lat": -12.0652710, "lon": -77.1507975 },
+    { "lat": -12.0651770, "lon": -77.1508464 },
+    { "lat": -12.0647606, "lon": -77.1510630 },
+    { "lat": -12.0639431, "lon": -77.1514978 },
+    { "lat": -12.0638938, "lon": -77.1515234 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Fanning",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 32482139,
+  "bounds": {
+    "minlat": -12.0646227,
+    "minlon": -77.1506156,
+    "maxlat": -12.0640364,
+    "maxlon": -77.1480451
+  },
+  "geometry": [
+    { "lat": -12.0642964, "lon": -77.1480451 },
+    { "lat": -12.0643368, "lon": -77.1481201 },
+    { "lat": -12.0643444, "lon": -77.1481703 },
+    { "lat": -12.0643395, "lon": -77.1482236 },
+    { "lat": -12.0642665, "lon": -77.1486373 },
+    { "lat": -12.0642430, "lon": -77.1486937 },
+    { "lat": -12.0642129, "lon": -77.1487335 },
+    { "lat": -12.0640769, "lon": -77.1488403 },
+    { "lat": -12.0640457, "lon": -77.1488853 },
+    { "lat": -12.0640364, "lon": -77.1489410 },
+    { "lat": -12.0641262, "lon": -77.1497234 },
+    { "lat": -12.0641461, "lon": -77.1497719 },
+    { "lat": -12.0641844, "lon": -77.1498066 },
+    { "lat": -12.0643357, "lon": -77.1498562 },
+    { "lat": -12.0643865, "lon": -77.1498757 },
+    { "lat": -12.0644272, "lon": -77.1499216 },
+    { "lat": -12.0646133, "lon": -77.1504528 },
+    { "lat": -12.0646227, "lon": -77.1505065 },
+    { "lat": -12.0646114, "lon": -77.1505662 },
+    { "lat": -12.0645813, "lon": -77.1506156 }
+  ],
+  "tags": {
+    "highway": "service",
+    "maxspeed": "30",
+    "name": "Pasaje Real Felipe"
+  }
+},
+{
+  "type": "way",
+  "id": 37434963,
+  "bounds": {
+    "minlat": -12.0663079,
+    "minlon": -77.1500018,
+    "maxlat": -12.0654354,
+    "maxlon": -77.1499363
+  },
+  "geometry": [
+    { "lat": -12.0663079, "lon": -77.1499363 },
+    { "lat": -12.0655301, "lon": -77.1499937 },
+    { "lat": -12.0654354, "lon": -77.1500018 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Magdalena",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49736567,
+  "bounds": {
+    "minlat": -12.0674283,
+    "minlon": -77.1579456,
+    "maxlat": -12.0655615,
+    "maxlon": -77.1551672
+  },
+  "geometry": [
+    { "lat": -12.0674283, "lon": -77.1579456 },
+    { "lat": -12.0673953, "lon": -77.1579420 },
+    { "lat": -12.0673662, "lon": -77.1579323 },
+    { "lat": -12.0673406, "lon": -77.1579088 },
+    { "lat": -12.0673212, "lon": -77.1578812 },
+    { "lat": -12.0672292, "lon": -77.1577394 },
+    { "lat": -12.0669040, "lon": -77.1572377 },
+    { "lat": -12.0668665, "lon": -77.1571799 },
+    { "lat": -12.0668293, "lon": -77.1571225 },
+    { "lat": -12.0665870, "lon": -77.1567488 },
+    { "lat": -12.0661867, "lon": -77.1561315 },
+    { "lat": -12.0661273, "lon": -77.1560399 },
+    { "lat": -12.0661013, "lon": -77.1559998 },
+    { "lat": -12.0658160, "lon": -77.1555598 },
+    { "lat": -12.0655969, "lon": -77.1552219 },
+    { "lat": -12.0655615, "lon": -77.1551672 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 49737227,
+  "bounds": {
+    "minlat": -12.0668077,
+    "minlon": -77.1560703,
+    "maxlat": -12.0660777,
+    "maxlon": -77.1556778
+  },
+  "geometry": [
+    { "lat": -12.0668077, "lon": -77.1556778 },
+    { "lat": -12.0667146, "lon": -77.1557167 },
+    { "lat": -12.0666675, "lon": -77.1557366 },
+    { "lat": -12.0665882, "lon": -77.1557708 },
+    { "lat": -12.0661273, "lon": -77.1560399 },
+    { "lat": -12.0660777, "lon": -77.1560703 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Olavide",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49737265,
+  "bounds": {
+    "minlat": -12.0727470,
+    "minlon": -77.1636358,
+    "maxlat": -12.0681723,
+    "maxlon": -77.1579177
+  },
+  "geometry": [
+    { "lat": -12.0727470, "lon": -77.1636358 },
+    { "lat": -12.0727103, "lon": -77.1635902 },
+    { "lat": -12.0722459, "lon": -77.1630165 },
+    { "lat": -12.0721907, "lon": -77.1629482 },
+    { "lat": -12.0721561, "lon": -77.1629049 },
+    { "lat": -12.0716986, "lon": -77.1623322 },
+    { "lat": -12.0716443, "lon": -77.1622644 },
+    { "lat": -12.0716069, "lon": -77.1622175 },
+    { "lat": -12.0711555, "lon": -77.1616524 },
+    { "lat": -12.0710978, "lon": -77.1615802 },
+    { "lat": -12.0710593, "lon": -77.1615319 },
+    { "lat": -12.0705974, "lon": -77.1609537 },
+    { "lat": -12.0705480, "lon": -77.1608919 },
+    { "lat": -12.0705123, "lon": -77.1608472 },
+    { "lat": -12.0700563, "lon": -77.1602762 },
+    { "lat": -12.0699982, "lon": -77.1602035 },
+    { "lat": -12.0699615, "lon": -77.1601575 },
+    { "lat": -12.0695125, "lon": -77.1595955 },
+    { "lat": -12.0694563, "lon": -77.1595251 },
+    { "lat": -12.0694174, "lon": -77.1594765 },
+    { "lat": -12.0689617, "lon": -77.1589130 },
+    { "lat": -12.0689067, "lon": -77.1588451 },
+    { "lat": -12.0688679, "lon": -77.1587959 },
+    { "lat": -12.0686298, "lon": -77.1584944 },
+    { "lat": -12.0683879, "lon": -77.1581881 },
+    { "lat": -12.0683514, "lon": -77.1581419 },
+    { "lat": -12.0681907, "lon": -77.1579407 },
+    { "lat": -12.0681723, "lon": -77.1579177 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Avenida Almirante Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49737266,
+  "bounds": {
+    "minlat": -12.0683514,
+    "minlon": -77.1587480,
+    "maxlat": -12.0676338,
+    "maxlon": -77.1581419
+  },
+  "geometry": [
+    { "lat": -12.0683514, "lon": -77.1581419 },
+    { "lat": -12.0682863, "lon": -77.1581970 },
+    { "lat": -12.0676837, "lon": -77.1587073 },
+    { "lat": -12.0676338, "lon": -77.1587480 }
+  ],
+  "tags": {
+    "alt_name": "Calle Gálvez",
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón Gálvez",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49737267,
+  "bounds": {
+    "minlat": -12.0674646,
+    "minlon": -77.1585002,
+    "maxlat": -12.0673716,
+    "maxlon": -77.1582118
+  },
+  "geometry": [
+    { "lat": -12.0673716, "lon": -77.1582118 },
+    { "lat": -12.0673953, "lon": -77.1583097 },
+    { "lat": -12.0674250, "lon": -77.1584052 },
+    { "lat": -12.0674646, "lon": -77.1585002 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Bolognesi",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "35",
+    "name": "Avenida Coronel Bolognesi",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49740216,
+  "bounds": {
+    "minlat": -12.0739838,
+    "minlon": -77.1636673,
+    "maxlat": -12.0707143,
+    "maxlon": -77.1596434
+  },
+  "geometry": [
+    { "lat": -12.0707143, "lon": -77.1596434 },
+    { "lat": -12.0707492, "lon": -77.1596645 },
+    { "lat": -12.0707768, "lon": -77.1596990 },
+    { "lat": -12.0712645, "lon": -77.1603091 },
+    { "lat": -12.0717785, "lon": -77.1609439 },
+    { "lat": -12.0718157, "lon": -77.1609899 },
+    { "lat": -12.0718486, "lon": -77.1610306 },
+    { "lat": -12.0723362, "lon": -77.1616326 },
+    { "lat": -12.0723681, "lon": -77.1616720 },
+    { "lat": -12.0724022, "lon": -77.1617141 },
+    { "lat": -12.0728701, "lon": -77.1622920 },
+    { "lat": -12.0729187, "lon": -77.1623519 },
+    { "lat": -12.0729525, "lon": -77.1623937 },
+    { "lat": -12.0734437, "lon": -77.1630003 },
+    { "lat": -12.0734716, "lon": -77.1630348 },
+    { "lat": -12.0735028, "lon": -77.1630733 },
+    { "lat": -12.0739545, "lon": -77.1636312 },
+    { "lat": -12.0739838, "lon": -77.1636673 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Jirón Tarapacá",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49740463,
+  "bounds": {
+    "minlat": -12.0692381,
+    "minlon": -77.1584849,
+    "maxlat": -12.0683879,
+    "maxlon": -77.1579933
+  },
+  "geometry": [
+    { "lat": -12.0683879, "lon": -77.1581881 },
+    { "lat": -12.0684590, "lon": -77.1581318 },
+    { "lat": -12.0686283, "lon": -77.1579933 },
+    { "lat": -12.0690400, "lon": -77.1583302 },
+    { "lat": -12.0692381, "lon": -77.1584849 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "name": "Malecón Wiese",
+    "width": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 49740506,
+  "bounds": {
+    "minlat": -12.0745149,
+    "minlon": -77.1649804,
+    "maxlat": -12.0739542,
+    "maxlon": -77.1633835
+  },
+  "geometry": [
+    { "lat": -12.0739542, "lon": -77.1649804 },
+    { "lat": -12.0741864, "lon": -77.1647944 },
+    { "lat": -12.0742259, "lon": -77.1647570 },
+    { "lat": -12.0742562, "lon": -77.1647166 },
+    { "lat": -12.0742792, "lon": -77.1646744 },
+    { "lat": -12.0742962, "lon": -77.1646294 },
+    { "lat": -12.0744877, "lon": -77.1639159 },
+    { "lat": -12.0745073, "lon": -77.1638301 },
+    { "lat": -12.0745149, "lon": -77.1637765 },
+    { "lat": -12.0745138, "lon": -77.1637232 },
+    { "lat": -12.0745044, "lon": -77.1636707 },
+    { "lat": -12.0744903, "lon": -77.1636229 },
+    { "lat": -12.0744755, "lon": -77.1635857 },
+    { "lat": -12.0744578, "lon": -77.1635498 },
+    { "lat": -12.0744191, "lon": -77.1634962 },
+    { "lat": -12.0743746, "lon": -77.1634395 },
+    { "lat": -12.0743310, "lon": -77.1633835 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Malecón Pardo",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49740523,
+  "bounds": {
+    "minlat": -12.0721623,
+    "minlon": -77.1607049,
+    "maxlat": -12.0716313,
+    "maxlon": -77.1600296
+  },
+  "geometry": [
+    { "lat": -12.0721623, "lon": -77.1607049 },
+    { "lat": -12.0721310, "lon": -77.1606648 },
+    { "lat": -12.0720274, "lon": -77.1605314 },
+    { "lat": -12.0716537, "lon": -77.1600442 },
+    { "lat": -12.0716438, "lon": -77.1600348 },
+    { "lat": -12.0716313, "lon": -77.1600296 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Tovar",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49771191,
+  "bounds": {
+    "minlat": -12.0641454,
+    "minlon": -77.1542004,
+    "maxlat": -12.0634317,
+    "maxlon": -77.1533658
+  },
+  "geometry": [
+    { "lat": -12.0634894, "lon": -77.1533658 },
+    { "lat": -12.0634471, "lon": -77.1534042 },
+    { "lat": -12.0634317, "lon": -77.1534363 },
+    { "lat": -12.0634371, "lon": -77.1534699 },
+    { "lat": -12.0634424, "lon": -77.1534824 },
+    { "lat": -12.0634577, "lon": -77.1535089 },
+    { "lat": -12.0636419, "lon": -77.1537194 },
+    { "lat": -12.0639923, "lon": -77.1541197 },
+    { "lat": -12.0640410, "lon": -77.1541754 },
+    { "lat": -12.0640888, "lon": -77.1542004 },
+    { "lat": -12.0641454, "lon": -77.1541936 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Ribera"
+  }
+},
+{
+  "type": "way",
+  "id": 49771222,
+  "bounds": {
+    "minlat": -12.0641020,
+    "minlon": -77.1533658,
+    "maxlat": -12.0634894,
+    "maxlon": -77.1530357
+  },
+  "geometry": [
+    { "lat": -12.0641020, "lon": -77.1530978 },
+    { "lat": -12.0640287, "lon": -77.1530996 },
+    { "lat": -12.0639521, "lon": -77.1530811 },
+    { "lat": -12.0638785, "lon": -77.1530357 },
+    { "lat": -12.0637229, "lon": -77.1531675 },
+    { "lat": -12.0634894, "lon": -77.1533658 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Titicaca"
+  }
+},
+{
+  "type": "way",
+  "id": 49771280,
+  "bounds": {
+    "minlat": -12.0643085,
+    "minlon": -77.1529469,
+    "maxlat": -12.0629083,
+    "maxlon": -77.1525953
+  },
+  "geometry": [
+    { "lat": -12.0629083, "lon": -77.1529469 },
+    { "lat": -12.0636657, "lon": -77.1527567 },
+    { "lat": -12.0643085, "lon": -77.1525953 }
+  ],
+  "tags": {
+    "highway": "living_street",
+    "name": "Calle Chocano",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49771305,
+  "bounds": {
+    "minlat": -12.0642077,
+    "minlon": -77.1529011,
+    "maxlat": -12.0626641,
+    "maxlon": -77.1520817
+  },
+  "geometry": [
+    { "lat": -12.0629263, "lon": -77.1529011 },
+    { "lat": -12.0626641, "lon": -77.1524532 },
+    { "lat": -12.0627120, "lon": -77.1524052 },
+    { "lat": -12.0640267, "lon": -77.1520817 },
+    { "lat": -12.0642077, "lon": -77.1525685 },
+    { "lat": -12.0629263, "lon": -77.1529011 }
+  ],
+  "tags": {
+    "addr:city": "Callao",
+    "addr:district": "Callao",
+    "addr:housenumber": "230",
+    "addr:province": "Callao",
+    "addr:street": "Avenida Agustín Gamarra",
+    "addr:subdistrict": "Callao",
+    "alt_name": "Gran Unidad Escolar 2 de Mayo",
+    "amenity": "school",
+    "ele": "9",
+    "isced:level": "1;2",
+    "name": "Institución Educativa 4001 Dos De Mayo",
+    "note": "Ubicacion_web (local)",
+    "ref": "0208736;0209304",
+    "source": "minedu.gob.pe"
+  }
+},
+{
+  "type": "way",
+  "id": 267356852,
+  "bounds": {
+    "minlat": -12.0724975,
+    "minlon": -77.1662299,
+    "maxlat": -12.0718520,
+    "maxlon": -77.1654401
+  },
+  "geometry": [
+    { "lat": -12.0724975, "lon": -77.1662299 },
+    { "lat": -12.0724817, "lon": -77.1662079 },
+    { "lat": -12.0724019, "lon": -77.1660963 },
+    { "lat": -12.0719343, "lon": -77.1655430 },
+    { "lat": -12.0719131, "lon": -77.1655165 },
+    { "lat": -12.0718520, "lon": -77.1654401 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Jirón Comandante Fanning",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 267356853,
+  "bounds": {
+    "minlat": -12.0727158,
+    "minlon": -77.1634193,
+    "maxlat": -12.0702333,
+    "maxlon": -77.1613879
+  },
+  "geometry": [
+    { "lat": -12.0727158, "lon": -77.1613879 },
+    { "lat": -12.0726753, "lon": -77.1614210 },
+    { "lat": -12.0724160, "lon": -77.1616328 },
+    { "lat": -12.0723681, "lon": -77.1616720 },
+    { "lat": -12.0723132, "lon": -77.1617169 },
+    { "lat": -12.0717259, "lon": -77.1621977 },
+    { "lat": -12.0716443, "lon": -77.1622644 },
+    { "lat": -12.0715932, "lon": -77.1623063 },
+    { "lat": -12.0709828, "lon": -77.1628058 },
+    { "lat": -12.0709324, "lon": -77.1628471 },
+    { "lat": -12.0708702, "lon": -77.1628980 },
+    { "lat": -12.0702333, "lon": -77.1634193 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Arrieta",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279252156,
+  "bounds": {
+    "minlat": -12.0681723,
+    "minlon": -77.1579177,
+    "maxlat": -12.0649687,
+    "maxlon": -77.1478773
+  },
+  "geometry": [
+    { "lat": -12.0681723, "lon": -77.1579177 },
+    { "lat": -12.0680872, "lon": -77.1578010 },
+    { "lat": -12.0673962, "lon": -77.1568537 },
+    { "lat": -12.0673632, "lon": -77.1568039 },
+    { "lat": -12.0672882, "lon": -77.1566860 },
+    { "lat": -12.0671967, "lon": -77.1565300 },
+    { "lat": -12.0670684, "lon": -77.1562974 },
+    { "lat": -12.0669480, "lon": -77.1560362 },
+    { "lat": -12.0668349, "lon": -77.1557563 },
+    { "lat": -12.0668077, "lon": -77.1556778 },
+    { "lat": -12.0667874, "lon": -77.1555939 },
+    { "lat": -12.0665924, "lon": -77.1546925 },
+    { "lat": -12.0665783, "lon": -77.1546378 },
+    { "lat": -12.0665641, "lon": -77.1545734 },
+    { "lat": -12.0663711, "lon": -77.1537122 },
+    { "lat": -12.0663598, "lon": -77.1536671 },
+    { "lat": -12.0663415, "lon": -77.1535858 },
+    { "lat": -12.0662971, "lon": -77.1533939 },
+    { "lat": -12.0662303, "lon": -77.1530559 },
+    { "lat": -12.0661260, "lon": -77.1526003 },
+    { "lat": -12.0661149, "lon": -77.1525499 },
+    { "lat": -12.0658900, "lon": -77.1515284 },
+    { "lat": -12.0658679, "lon": -77.1514305 },
+    { "lat": -12.0658423, "lon": -77.1513125 },
+    { "lat": -12.0658273, "lon": -77.1512435 },
+    { "lat": -12.0656825, "lon": -77.1505857 },
+    { "lat": -12.0656401, "lon": -77.1503501 },
+    { "lat": -12.0655301, "lon": -77.1499937 },
+    { "lat": -12.0653788, "lon": -77.1494169 },
+    { "lat": -12.0653697, "lon": -77.1493823 },
+    { "lat": -12.0652797, "lon": -77.1490443 },
+    { "lat": -12.0652594, "lon": -77.1489683 },
+    { "lat": -12.0651946, "lon": -77.1487231 },
+    { "lat": -12.0651755, "lon": -77.1486511 },
+    { "lat": -12.0651565, "lon": -77.1485792 },
+    { "lat": -12.0650894, "lon": -77.1483303 },
+    { "lat": -12.0650662, "lon": -77.1482434 },
+    { "lat": -12.0649687, "lon": -77.1478773 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Almirante Miguel Grau",
+    "name:en": "Miguel Grau Avenue",
+    "name:es": "Avenida Miguel Grau",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 279260208,
+  "bounds": {
+    "minlat": -12.0662120,
+    "minlon": -77.1547136,
+    "maxlat": -12.0650314,
+    "maxlon": -77.1517427
+  },
+  "geometry": [
+    { "lat": -12.0650314, "lon": -77.1517427 },
+    { "lat": -12.0654298, "lon": -77.1527353 },
+    { "lat": -12.0656124, "lon": -77.1532049 },
+    { "lat": -12.0656766, "lon": -77.1533715 },
+    { "lat": -12.0657166, "lon": -77.1534752 },
+    { "lat": -12.0658150, "lon": -77.1537305 },
+    { "lat": -12.0660731, "lon": -77.1543697 },
+    { "lat": -12.0662120, "lon": -77.1547136 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Ucayali",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279260213,
+  "bounds": {
+    "minlat": -12.0641273,
+    "minlon": -77.1519825,
+    "maxlat": -12.0640716,
+    "maxlon": -77.1519679
+  },
+  "geometry": [
+    { "lat": -12.0640716, "lon": -77.1519825 },
+    { "lat": -12.0641273, "lon": -77.1519679 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 279260215,
+  "bounds": {
+    "minlat": -12.0743310,
+    "minlon": -77.1636673,
+    "maxlat": -12.0739838,
+    "maxlon": -77.1633835
+  },
+  "geometry": [
+    { "lat": -12.0743310, "lon": -77.1633835 },
+    { "lat": -12.0742794, "lon": -77.1634256 },
+    { "lat": -12.0739838, "lon": -77.1636673 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Jirón Medina",
+    "oneway": "no",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279260219,
+  "bounds": {
+    "minlat": -12.0731201,
+    "minlon": -77.1655794,
+    "maxlat": -12.0725347,
+    "maxlon": -77.1648540
+  },
+  "geometry": [
+    { "lat": -12.0725347, "lon": -77.1648540 },
+    { "lat": -12.0725954, "lon": -77.1649292 },
+    { "lat": -12.0731201, "lon": -77.1655794 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Bolognesi",
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Avenida Coronel Bolognesi",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279260223,
+  "bounds": {
+    "minlat": -12.0732448,
+    "minlon": -77.1645877,
+    "maxlat": -12.0728564,
+    "maxlon": -77.1642680
+  },
+  "geometry": [
+    { "lat": -12.0728564, "lon": -77.1645877 },
+    { "lat": -12.0731774, "lon": -77.1643219 },
+    { "lat": -12.0732448, "lon": -77.1642680 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Medina",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "left|left;right"
+  }
+},
+{
+  "type": "way",
+  "id": 279260227,
+  "bounds": {
+    "minlat": -12.0650314,
+    "minlon": -77.1517427,
+    "maxlat": -12.0649948,
+    "maxlon": -77.1516563
+  },
+  "geometry": [
+    { "lat": -12.0649948, "lon": -77.1516563 },
+    { "lat": -12.0650314, "lon": -77.1517427 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Ucayali",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 297810247,
+  "bounds": {
+    "minlat": -12.0716094,
+    "minlon": -77.1665663,
+    "maxlat": -12.0710450,
+    "maxlon": -77.1661864
+  },
+  "geometry": [
+    { "lat": -12.0711135, "lon": -77.1665663 },
+    { "lat": -12.0710450, "lon": -77.1664000 },
+    { "lat": -12.0715409, "lon": -77.1661864 },
+    { "lat": -12.0716094, "lon": -77.1663527 },
+    { "lat": -12.0711135, "lon": -77.1665663 }
+  ],
+  "tags": {
+    "amenity": "college",
+    "building": "yes",
+    "height": "5",
+    "name": "Escuela Naval del Perú"
+  }
+},
+{
+  "type": "way",
+  "id": 298239152,
+  "bounds": {
+    "minlat": -12.0745544,
+    "minlon": -77.1703502,
+    "maxlat": -12.0704981,
+    "maxlon": -77.1656158
+  },
+  "geometry": [
+    { "lat": -12.0745544, "lon": -77.1696515 },
+    { "lat": -12.0745457, "lon": -77.1694659 },
+    { "lat": -12.0742606, "lon": -77.1686530 },
+    { "lat": -12.0741915, "lon": -77.1676633 },
+    { "lat": -12.0741239, "lon": -77.1671798 },
+    { "lat": -12.0739912, "lon": -77.1671399 },
+    { "lat": -12.0738811, "lon": -77.1667795 },
+    { "lat": -12.0735334, "lon": -77.1667524 },
+    { "lat": -12.0734920, "lon": -77.1670230 },
+    { "lat": -12.0732123, "lon": -77.1671352 },
+    { "lat": -12.0729054, "lon": -77.1670316 },
+    { "lat": -12.0727139, "lon": -77.1666383 },
+    { "lat": -12.0725649, "lon": -77.1664192 },
+    { "lat": -12.0719084, "lon": -77.1656158 },
+    { "lat": -12.0718140, "lon": -77.1656920 },
+    { "lat": -12.0714987, "lon": -77.1659504 },
+    { "lat": -12.0710638, "lon": -77.1663069 },
+    { "lat": -12.0709032, "lon": -77.1663734 },
+    { "lat": -12.0715555, "lon": -77.1681423 },
+    { "lat": -12.0714871, "lon": -77.1681832 },
+    { "lat": -12.0714736, "lon": -77.1683335 },
+    { "lat": -12.0714755, "lon": -77.1683908 },
+    { "lat": -12.0714369, "lon": -77.1683928 },
+    { "lat": -12.0714175, "lon": -77.1683315 },
+    { "lat": -12.0712570, "lon": -77.1683335 },
+    { "lat": -12.0712396, "lon": -77.1683177 },
+    { "lat": -12.0709284, "lon": -77.1683098 },
+    { "lat": -12.0709239, "lon": -77.1684024 },
+    { "lat": -12.0708684, "lon": -77.1684165 },
+    { "lat": -12.0708201, "lon": -77.1684146 },
+    { "lat": -12.0707582, "lon": -77.1683493 },
+    { "lat": -12.0705088, "lon": -77.1683493 },
+    { "lat": -12.0704981, "lon": -77.1684785 },
+    { "lat": -12.0705040, "lon": -77.1685761 },
+    { "lat": -12.0711739, "lon": -77.1686660 },
+    { "lat": -12.0715510, "lon": -77.1689394 },
+    { "lat": -12.0718466, "lon": -77.1693413 },
+    { "lat": -12.0721704, "lon": -77.1694530 },
+    { "lat": -12.0726299, "lon": -77.1702480 },
+    { "lat": -12.0728548, "lon": -77.1703502 },
+    { "lat": -12.0730903, "lon": -77.1702353 },
+    { "lat": -12.0733101, "lon": -77.1702170 },
+    { "lat": -12.0737162, "lon": -77.1701551 },
+    { "lat": -12.0738718, "lon": -77.1698989 },
+    { "lat": -12.0745544, "lon": -77.1696515 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:postcode": "07021",
+    "addr:state": "Callao",
+    "landuse": "military",
+    "military": "academy",
+    "military_service": "navy",
+    "name": "Escuela Naval del Perú",
+    "name:en": "Peruvian Naval School",
+    "start_date": "1657",
+    "wikidata": "Q7171165",
+    "wikipedia": "es:Escuela Naval del Perú"
+  }
+},
+{
+  "type": "way",
+  "id": 298240513,
+  "bounds": {
+    "minlat": -12.0666826,
+    "minlon": -77.1573699,
+    "maxlat": -12.0662479,
+    "maxlon": -77.1569777
+  },
+  "geometry": [
+    { "lat": -12.0663060, "lon": -77.1572316 },
+    { "lat": -12.0662479, "lon": -77.1571442 },
+    { "lat": -12.0664875, "lon": -77.1569777 },
+    { "lat": -12.0665473, "lon": -77.1570679 },
+    { "lat": -12.0664899, "lon": -77.1571078 },
+    { "lat": -12.0665444, "lon": -77.1571897 },
+    { "lat": -12.0666339, "lon": -77.1571275 },
+    { "lat": -12.0666826, "lon": -77.1572008 },
+    { "lat": -12.0664392, "lon": -77.1573699 },
+    { "lat": -12.0663840, "lon": -77.1572868 },
+    { "lat": -12.0664454, "lon": -77.1572441 },
+    { "lat": -12.0663957, "lon": -77.1571692 },
+    { "lat": -12.0663060, "lon": -77.1572316 }
+  ],
+  "tags": {
+    "addr:city": "Callao",
+    "addr:housenumber": "680",
+    "addr:postcode": "07021",
+    "addr:street": "Avenida Agustín Gamarra",
+    "alt_name": "SUNAT de Chucuito",
+    "building": "yes",
+    "government": "tax",
+    "height": "12",
+    "name": "Superintendencia Nacional Adjunta de Aduanas",
+    "office": "government",
+    "phone": "+51 1 6343600",
+    "short_name": "SUNAT",
+    "source": "Reconocimiento cartográfico por KG 2016.",
+    "website": "https://www.sunat.gob.pe/institucional/quienessomos/dependenciasoficinas_ad.html"
+  }
+},
+{
+  "type": "way",
+  "id": 298242359,
+  "bounds": {
+    "minlat": -12.0673246,
+    "minlon": -77.1571799,
+    "maxlat": -12.0668665,
+    "maxlon": -77.1569045
+  },
+  "geometry": [
+    { "lat": -12.0668665, "lon": -77.1571799 },
+    { "lat": -12.0672799, "lon": -77.1569314 },
+    { "lat": -12.0673246, "lon": -77.1569045 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Zela",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298242364,
+  "bounds": {
+    "minlat": -12.0674283,
+    "minlon": -77.1580640,
+    "maxlat": -12.0673585,
+    "maxlon": -77.1579456
+  },
+  "geometry": [
+    { "lat": -12.0674283, "lon": -77.1579456 },
+    { "lat": -12.0673924, "lon": -77.1579829 },
+    { "lat": -12.0673711, "lon": -77.1580224 },
+    { "lat": -12.0673585, "lon": -77.1580640 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "name": "Calle Valle",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298243985,
+  "bounds": {
+    "minlat": -12.0729240,
+    "minlon": -77.1635289,
+    "maxlat": -12.0726990,
+    "maxlon": -77.1633075
+  },
+  "geometry": [
+    { "lat": -12.0728137, "lon": -77.1635289 },
+    { "lat": -12.0726990, "lon": -77.1633801 },
+    { "lat": -12.0727889, "lon": -77.1633075 },
+    { "lat": -12.0728654, "lon": -77.1634074 },
+    { "lat": -12.0728860, "lon": -77.1633909 },
+    { "lat": -12.0729240, "lon": -77.1634405 },
+    { "lat": -12.0728137, "lon": -77.1635289 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "298",
+    "addr:postcode": "07021",
+    "addr:state": "Callao",
+    "addr:street": "Calle Saenz Peña",
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Municipalidad distrital La Punta",
+    "phone": "+51 1 4290501",
+    "source": "Reconocimiento cartográfico por KG 2016.",
+    "website": "https://www.munilapunta.gob.pe/"
+  }
+},
+{
+  "type": "way",
+  "id": 321058370,
+  "bounds": {
+    "minlat": -12.0640957,
+    "minlon": -77.1518879,
+    "maxlat": -12.0603346,
+    "maxlon": -77.1493411
+  },
+  "geometry": [
+    { "lat": -12.0640957, "lon": -77.1518879 },
+    { "lat": -12.0639431, "lon": -77.1514978 },
+    { "lat": -12.0638986, "lon": -77.1513990 },
+    { "lat": -12.0638371, "lon": -77.1513128 },
+    { "lat": -12.0637604, "lon": -77.1512397 },
+    { "lat": -12.0636757, "lon": -77.1511849 },
+    { "lat": -12.0635818, "lon": -77.1511464 },
+    { "lat": -12.0634756, "lon": -77.1511254 },
+    { "lat": -12.0633665, "lon": -77.1511261 },
+    { "lat": -12.0625524, "lon": -77.1512188 },
+    { "lat": -12.0623022, "lon": -77.1512316 },
+    { "lat": -12.0622096, "lon": -77.1512357 },
+    { "lat": -12.0621248, "lon": -77.1512270 },
+    { "lat": -12.0620340, "lon": -77.1512021 },
+    { "lat": -12.0619617, "lon": -77.1511677 },
+    { "lat": -12.0618930, "lon": -77.1511241 },
+    { "lat": -12.0618234, "lon": -77.1510626 },
+    { "lat": -12.0617169, "lon": -77.1509475 },
+    { "lat": -12.0607726, "lon": -77.1498346 },
+    { "lat": -12.0603346, "lon": -77.1493411 }
+  ],
+  "tags": {
+    "hgv": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 321058371,
+  "bounds": {
+    "minlat": -12.0640957,
+    "minlon": -77.1519017,
+    "maxlat": -12.0640403,
+    "maxlon": -77.1518879
+  },
+  "geometry": [
+    { "lat": -12.0640957, "lon": -77.1518879 },
+    { "lat": -12.0640403, "lon": -77.1519017 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 321062782,
+  "bounds": {
+    "minlat": -12.0657823,
+    "minlon": -77.1518879,
+    "maxlat": -12.0640957,
+    "maxlon": -77.1514541
+  },
+  "geometry": [
+    { "lat": -12.0657823, "lon": -77.1514541 },
+    { "lat": -12.0657528, "lon": -77.1514617 },
+    { "lat": -12.0655112, "lon": -77.1515237 },
+    { "lat": -12.0649948, "lon": -77.1516563 },
+    { "lat": -12.0640957, "lon": -77.1518879 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 326075171,
+  "bounds": {
+    "minlat": -12.0648670,
+    "minlon": -77.1539828,
+    "maxlat": -12.0640403,
+    "maxlon": -77.1519017
+  },
+  "geometry": [
+    { "lat": -12.0640403, "lon": -77.1519017 },
+    { "lat": -12.0640716, "lon": -77.1519825 },
+    { "lat": -12.0640970, "lon": -77.1520466 },
+    { "lat": -12.0643085, "lon": -77.1525953 },
+    { "lat": -12.0643643, "lon": -77.1527368 },
+    { "lat": -12.0644649, "lon": -77.1529960 },
+    { "lat": -12.0648286, "lon": -77.1538969 },
+    { "lat": -12.0648670, "lon": -77.1539828 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 327799093,
+  "bounds": {
+    "minlat": -12.0640403,
+    "minlon": -77.1519017,
+    "maxlat": -12.0597543,
+    "maxlon": -77.1487492
+  },
+  "geometry": [
+    { "lat": -12.0597543, "lon": -77.1487492 },
+    { "lat": -12.0597858, "lon": -77.1487933 },
+    { "lat": -12.0598947, "lon": -77.1489252 },
+    { "lat": -12.0600081, "lon": -77.1490489 },
+    { "lat": -12.0600898, "lon": -77.1491426 },
+    { "lat": -12.0602426, "lon": -77.1493236 },
+    { "lat": -12.0604355, "lon": -77.1495543 },
+    { "lat": -12.0607839, "lon": -77.1499590 },
+    { "lat": -12.0608102, "lon": -77.1499956 },
+    { "lat": -12.0610919, "lon": -77.1503347 },
+    { "lat": -12.0612984, "lon": -77.1505758 },
+    { "lat": -12.0614184, "lon": -77.1507158 },
+    { "lat": -12.0616631, "lon": -77.1510037 },
+    { "lat": -12.0617016, "lon": -77.1510511 },
+    { "lat": -12.0617834, "lon": -77.1511321 },
+    { "lat": -12.0618705, "lon": -77.1512024 },
+    { "lat": -12.0619529, "lon": -77.1512491 },
+    { "lat": -12.0620415, "lon": -77.1512861 },
+    { "lat": -12.0621271, "lon": -77.1513052 },
+    { "lat": -12.0622363, "lon": -77.1513132 },
+    { "lat": -12.0623196, "lon": -77.1513092 },
+    { "lat": -12.0625561, "lon": -77.1512894 },
+    { "lat": -12.0633317, "lon": -77.1511945 },
+    { "lat": -12.0634321, "lon": -77.1511900 },
+    { "lat": -12.0635195, "lon": -77.1512021 },
+    { "lat": -12.0636008, "lon": -77.1512276 },
+    { "lat": -12.0636891, "lon": -77.1512738 },
+    { "lat": -12.0637624, "lon": -77.1513313 },
+    { "lat": -12.0638113, "lon": -77.1513837 },
+    { "lat": -12.0638577, "lon": -77.1514504 },
+    { "lat": -12.0638938, "lon": -77.1515234 },
+    { "lat": -12.0640403, "lon": -77.1519017 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 328753336,
+  "bounds": {
+    "minlat": -12.0641273,
+    "minlon": -77.1519679,
+    "maxlat": -12.0640957,
+    "maxlon": -77.1518879
+  },
+  "geometry": [
+    { "lat": -12.0641273, "lon": -77.1519679 },
+    { "lat": -12.0640957, "lon": -77.1518879 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 328753337,
+  "bounds": {
+    "minlat": -12.0658046,
+    "minlon": -77.1519679,
+    "maxlat": -12.0641273,
+    "maxlon": -77.1515498
+  },
+  "geometry": [
+    { "lat": -12.0641273, "lon": -77.1519679 },
+    { "lat": -12.0646287, "lon": -77.1518430 },
+    { "lat": -12.0650314, "lon": -77.1517427 },
+    { "lat": -12.0657751, "lon": -77.1515572 },
+    { "lat": -12.0658046, "lon": -77.1515498 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "maxspeed": "30",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 393038141,
+  "bounds": {
+    "minlat": -12.0738876,
+    "minlon": -77.1657448,
+    "maxlat": -12.0731201,
+    "maxlon": -77.1650046
+  },
+  "geometry": [
+    { "lat": -12.0731201, "lon": -77.1655794 },
+    { "lat": -12.0731602, "lon": -77.1656124 },
+    { "lat": -12.0731749, "lon": -77.1656460 },
+    { "lat": -12.0731856, "lon": -77.1656703 },
+    { "lat": -12.0732215, "lon": -77.1657448 },
+    { "lat": -12.0733101, "lon": -77.1656680 },
+    { "lat": -12.0738765, "lon": -77.1651635 },
+    { "lat": -12.0738876, "lon": -77.1650501 },
+    { "lat": -12.0738664, "lon": -77.1650046 }
+  ],
+  "tags": {
+    "foot": "designated",
+    "highway": "cycleway",
+    "maxspeed": "10",
+    "name": "Malecón Pardo"
+  }
+},
+{
+  "type": "way",
+  "id": 393038142,
+  "bounds": {
+    "minlat": -12.0737913,
+    "minlon": -77.1649610,
+    "maxlat": -12.0732448,
+    "maxlon": -77.1642680
+  },
+  "geometry": [
+    { "lat": -12.0732448, "lon": -77.1642680 },
+    { "lat": -12.0733026, "lon": -77.1643400 },
+    { "lat": -12.0735144, "lon": -77.1646042 },
+    { "lat": -12.0737913, "lon": -77.1649610 }
+  ],
+  "tags": {
+    "alt_name": "Calle Moore",
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Avenida Almirante Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393041007,
+  "bounds": {
+    "minlat": -12.0715891,
+    "minlon": -77.1600461,
+    "maxlat": -12.0707768,
+    "maxlon": -77.1596990
+  },
+  "geometry": [
+    { "lat": -12.0707768, "lon": -77.1596990 },
+    { "lat": -12.0708338, "lon": -77.1597167 },
+    { "lat": -12.0709000, "lon": -77.1597327 },
+    { "lat": -12.0713022, "lon": -77.1599007 },
+    { "lat": -12.0715441, "lon": -77.1599979 },
+    { "lat": -12.0715891, "lon": -77.1600461 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "name": "Malecón Wiese"
+  }
+},
+{
+  "type": "way",
+  "id": 393041667,
+  "bounds": {
+    "minlat": -12.0713422,
+    "minlon": -77.1648011,
+    "maxlat": -12.0707738,
+    "maxlon": -77.1641086
+  },
+  "geometry": [
+    { "lat": -12.0713422, "lon": -77.1648011 },
+    { "lat": -12.0708312, "lon": -77.1641783 },
+    { "lat": -12.0707738, "lon": -77.1641086 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Comandante Fanning",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393041668,
+  "bounds": {
+    "minlat": -12.0713422,
+    "minlon": -77.1653892,
+    "maxlat": -12.0705951,
+    "maxlon": -77.1648011
+  },
+  "geometry": [
+    { "lat": -12.0713422, "lon": -77.1648011 },
+    { "lat": -12.0712744, "lon": -77.1648545 },
+    { "lat": -12.0706681, "lon": -77.1653317 },
+    { "lat": -12.0706212, "lon": -77.1653686 },
+    { "lat": -12.0705951, "lon": -77.1653892 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón Sáenz Peña",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393042966,
+  "bounds": {
+    "minlat": -12.0732644,
+    "minlon": -77.1641086,
+    "maxlat": -12.0707738,
+    "maxlon": -77.1620701
+  },
+  "geometry": [
+    { "lat": -12.0707738, "lon": -77.1641086 },
+    { "lat": -12.0708245, "lon": -77.1640671 },
+    { "lat": -12.0714166, "lon": -77.1635821 },
+    { "lat": -12.0714787, "lon": -77.1635313 },
+    { "lat": -12.0715306, "lon": -77.1634888 },
+    { "lat": -12.0721316, "lon": -77.1629966 },
+    { "lat": -12.0721907, "lon": -77.1629482 },
+    { "lat": -12.0722658, "lon": -77.1628867 },
+    { "lat": -12.0728756, "lon": -77.1623872 },
+    { "lat": -12.0729187, "lon": -77.1623519 },
+    { "lat": -12.0729726, "lon": -77.1623079 },
+    { "lat": -12.0732205, "lon": -77.1621058 },
+    { "lat": -12.0732644, "lon": -77.1620701 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Jirón Larco",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393042967,
+  "bounds": {
+    "minlat": -12.0707738,
+    "minlon": -77.1641086,
+    "maxlat": -12.0702333,
+    "maxlon": -77.1634193
+  },
+  "geometry": [
+    { "lat": -12.0707738, "lon": -77.1641086 },
+    { "lat": -12.0707433, "lon": -77.1640697 },
+    { "lat": -12.0702333, "lon": -77.1634193 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Comandante Fanning",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393046267,
+  "bounds": {
+    "minlat": -12.0725347,
+    "minlon": -77.1648540,
+    "maxlat": -12.0698384,
+    "maxlon": -77.1614766
+  },
+  "geometry": [
+    { "lat": -12.0698384, "lon": -77.1614766 },
+    { "lat": -12.0698855, "lon": -77.1615356 },
+    { "lat": -12.0703341, "lon": -77.1620976 },
+    { "lat": -12.0703874, "lon": -77.1621643 },
+    { "lat": -12.0704362, "lon": -77.1622254 },
+    { "lat": -12.0708819, "lon": -77.1627837 },
+    { "lat": -12.0709324, "lon": -77.1628471 },
+    { "lat": -12.0709837, "lon": -77.1629111 },
+    { "lat": -12.0714117, "lon": -77.1634472 },
+    { "lat": -12.0714292, "lon": -77.1634692 },
+    { "lat": -12.0714787, "lon": -77.1635313 },
+    { "lat": -12.0715310, "lon": -77.1635968 },
+    { "lat": -12.0719795, "lon": -77.1641585 },
+    { "lat": -12.0720342, "lon": -77.1642271 },
+    { "lat": -12.0720892, "lon": -77.1642960 },
+    { "lat": -12.0724847, "lon": -77.1647914 },
+    { "lat": -12.0725347, "lon": -77.1648540 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "35",
+    "name": "Avenida Coronel Bolognesi",
+    "name:en": "Colonel Bolognesi Avenue",
+    "name:es": "Avenida Coronel Bolognesi",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393046268,
+  "bounds": {
+    "minlat": -12.0698384,
+    "minlon": -77.1621070,
+    "maxlat": -12.0690502,
+    "maxlon": -77.1614766
+  },
+  "geometry": [
+    { "lat": -12.0698384, "lon": -77.1614766 },
+    { "lat": -12.0697764, "lon": -77.1615261 },
+    { "lat": -12.0690502, "lon": -77.1621070 }
+  ],
+  "tags": {
+    "alt_name": "Calle Moore",
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón More",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393046269,
+  "bounds": {
+    "minlat": -12.0721623,
+    "minlon": -77.1627350,
+    "maxlat": -12.0696934,
+    "maxlon": -77.1607049
+  },
+  "geometry": [
+    { "lat": -12.0696934, "lon": -77.1627350 },
+    { "lat": -12.0703262, "lon": -77.1622146 },
+    { "lat": -12.0703874, "lon": -77.1621643 },
+    { "lat": -12.0704378, "lon": -77.1621229 },
+    { "lat": -12.0710382, "lon": -77.1616292 },
+    { "lat": -12.0710978, "lon": -77.1615802 },
+    { "lat": -12.0717656, "lon": -77.1610311 },
+    { "lat": -12.0718157, "lon": -77.1609899 },
+    { "lat": -12.0718714, "lon": -77.1609441 },
+    { "lat": -12.0721229, "lon": -77.1607373 },
+    { "lat": -12.0721623, "lon": -77.1607049 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Garcia y Garcia",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 393046271,
+  "bounds": {
+    "minlat": -12.0700565,
+    "minlon": -77.1639430,
+    "maxlat": -12.0698960,
+    "maxlon": -77.1636912
+  },
+  "geometry": [
+    { "lat": -12.0699695, "lon": -77.1639430 },
+    { "lat": -12.0698960, "lon": -77.1637840 },
+    { "lat": -12.0700093, "lon": -77.1636912 },
+    { "lat": -12.0700565, "lon": -77.1637515 },
+    { "lat": -12.0699983, "lon": -77.1637991 },
+    { "lat": -12.0700557, "lon": -77.1638724 },
+    { "lat": -12.0699695, "lon": -77.1639430 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "390",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 393049684,
+  "bounds": {
+    "minlat": -12.0702333,
+    "minlon": -77.1637619,
+    "maxlat": -12.0698101,
+    "maxlon": -77.1634193
+  },
+  "geometry": [
+    { "lat": -12.0702333, "lon": -77.1634193 },
+    { "lat": -12.0698101, "lon": -77.1637619 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Arrieta"
+  }
+},
+{
+  "type": "way",
+  "id": 393060931,
+  "bounds": {
+    "minlat": -12.0710300,
+    "minlon": -77.1662320,
+    "maxlat": -12.0674695,
+    "maxlon": -77.1588792
+  },
+  "geometry": [
+    { "lat": -12.0674695, "lon": -77.1588792 },
+    { "lat": -12.0679313, "lon": -77.1596379 },
+    { "lat": -12.0682021, "lon": -77.1601233 },
+    { "lat": -12.0683723, "lon": -77.1604158 },
+    { "lat": -12.0687023, "lon": -77.1611385 },
+    { "lat": -12.0687243, "lon": -77.1611867 },
+    { "lat": -12.0687402, "lon": -77.1612341 },
+    { "lat": -12.0690502, "lon": -77.1621070 },
+    { "lat": -12.0694153, "lon": -77.1629798 },
+    { "lat": -12.0698101, "lon": -77.1637619 },
+    { "lat": -12.0701992, "lon": -77.1645752 },
+    { "lat": -12.0705951, "lon": -77.1653892 },
+    { "lat": -12.0706665, "lon": -77.1655428 },
+    { "lat": -12.0708452, "lon": -77.1658826 },
+    { "lat": -12.0709935, "lon": -77.1661646 },
+    { "lat": -12.0710300, "lon": -77.1662320 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "maxspeed": "30",
+    "name": "Malecón Figueredo"
+  }
+},
+{
+  "type": "way",
+  "id": 414733047,
+  "bounds": {
+    "minlat": -12.0666380,
+    "minlon": -77.1528243,
+    "maxlat": -12.0654856,
+    "maxlon": -77.1437195
+  },
+  "geometry": [
+    { "lat": -12.0664380, "lon": -77.1528243 },
+    { "lat": -12.0666327, "lon": -77.1515930 },
+    { "lat": -12.0666380, "lon": -77.1514879 },
+    { "lat": -12.0666342, "lon": -77.1513819 },
+    { "lat": -12.0666170, "lon": -77.1512847 },
+    { "lat": -12.0665897, "lon": -77.1511932 },
+    { "lat": -12.0664226, "lon": -77.1506091 },
+    { "lat": -12.0663888, "lon": -77.1504761 },
+    { "lat": -12.0663637, "lon": -77.1503418 },
+    { "lat": -12.0663598, "lon": -77.1503132 },
+    { "lat": -12.0663079, "lon": -77.1499363 },
+    { "lat": -12.0662418, "lon": -77.1494938 },
+    { "lat": -12.0662204, "lon": -77.1493505 },
+    { "lat": -12.0662116, "lon": -77.1492911 },
+    { "lat": -12.0661492, "lon": -77.1488132 },
+    { "lat": -12.0660742, "lon": -77.1482382 },
+    { "lat": -12.0660106, "lon": -77.1477407 },
+    { "lat": -12.0659551, "lon": -77.1473177 },
+    { "lat": -12.0658513, "lon": -77.1465268 },
+    { "lat": -12.0658398, "lon": -77.1464391 },
+    { "lat": -12.0657799, "lon": -77.1459813 },
+    { "lat": -12.0656556, "lon": -77.1450304 },
+    { "lat": -12.0655722, "lon": -77.1443879 },
+    { "lat": -12.0654856, "lon": -77.1437195 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Calle Loreto",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 422749749,
+  "bounds": {
+    "minlat": -12.0751800,
+    "minlon": -77.1517106,
+    "maxlat": -12.0668902,
+    "maxlon": -77.1215074
+  },
+  "geometry": [
+    { "lat": -12.0668902, "lon": -77.1517106 },
+    { "lat": -12.0671594, "lon": -77.1498054 },
+    { "lat": -12.0671900, "lon": -77.1495348 },
+    { "lat": -12.0672239, "lon": -77.1492348 },
+    { "lat": -12.0673370, "lon": -77.1482914 },
+    { "lat": -12.0674383, "lon": -77.1472868 },
+    { "lat": -12.0675504, "lon": -77.1461386 },
+    { "lat": -12.0676170, "lon": -77.1452746 },
+    { "lat": -12.0676864, "lon": -77.1443430 },
+    { "lat": -12.0677812, "lon": -77.1433752 },
+    { "lat": -12.0678897, "lon": -77.1425047 },
+    { "lat": -12.0680809, "lon": -77.1414132 },
+    { "lat": -12.0682239, "lon": -77.1407110 },
+    { "lat": -12.0686153, "lon": -77.1389149 },
+    { "lat": -12.0689094, "lon": -77.1376893 },
+    { "lat": -12.0692194, "lon": -77.1364677 },
+    { "lat": -12.0695409, "lon": -77.1353713 },
+    { "lat": -12.0700850, "lon": -77.1336295 },
+    { "lat": -12.0707131, "lon": -77.1318272 },
+    { "lat": -12.0713935, "lon": -77.1300820 },
+    { "lat": -12.0721040, "lon": -77.1283888 },
+    { "lat": -12.0728283, "lon": -77.1267063 },
+    { "lat": -12.0735721, "lon": -77.1250727 },
+    { "lat": -12.0737777, "lon": -77.1246552 },
+    { "lat": -12.0739541, "lon": -77.1243317 },
+    { "lat": -12.0743981, "lon": -77.1233778 },
+    { "lat": -12.0747815, "lon": -77.1225297 },
+    { "lat": -12.0750276, "lon": -77.1219254 },
+    { "lat": -12.0751800, "lon": -77.1215074 }
+  ],
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "80",
+    "name": "Costa Verde",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 424622159,
+  "bounds": {
+    "minlat": -12.0697408,
+    "minlon": -77.1632718,
+    "maxlat": -12.0695665,
+    "maxlon": -77.1630929
+  },
+  "geometry": [
+    { "lat": -12.0696403, "lon": -77.1632718 },
+    { "lat": -12.0695665, "lon": -77.1631665 },
+    { "lat": -12.0696670, "lon": -77.1630929 },
+    { "lat": -12.0697408, "lon": -77.1631981 },
+    { "lat": -12.0696403, "lon": -77.1632718 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "470",
+    "addr:street": "Malecón Figueredo",
+    "building": "house",
+    "building:levels": "4",
+    "height": "12"
+  }
+},
+{
+  "type": "way",
+  "id": 424622160,
+  "bounds": {
+    "minlat": -12.0696279,
+    "minlon": -77.1630701,
+    "maxlat": -12.0695092,
+    "maxlon": -77.1629596
+  },
+  "geometry": [
+    { "lat": -12.0695384, "lon": -77.1630701 },
+    { "lat": -12.0695092, "lon": -77.1630220 },
+    { "lat": -12.0695895, "lon": -77.1629596 },
+    { "lat": -12.0696279, "lon": -77.1630020 },
+    { "lat": -12.0695384, "lon": -77.1630701 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "480",
+    "addr:street": "Malecón Figueredo",
+    "building": "house",
+    "building:levels": "8"
+  }
+},
+{
+  "type": "way",
+  "id": 424622175,
+  "bounds": {
+    "minlat": -12.0709962,
+    "minlon": -77.1654759,
+    "maxlat": -12.0708349,
+    "maxlon": -77.1652841
+  },
+  "geometry": [
+    { "lat": -12.0709583, "lon": -77.1654759 },
+    { "lat": -12.0709962, "lon": -77.1654456 },
+    { "lat": -12.0708728, "lon": -77.1652841 },
+    { "lat": -12.0708349, "lon": -77.1653144 },
+    { "lat": -12.0709583, "lon": -77.1654759 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "585",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 424622177,
+  "bounds": {
+    "minlat": -12.0713235,
+    "minlon": -77.1658191,
+    "maxlat": -12.0711809,
+    "maxlon": -77.1656688
+  },
+  "geometry": [
+    { "lat": -12.0712581, "lon": -77.1658191 },
+    { "lat": -12.0711809, "lon": -77.1657246 },
+    { "lat": -12.0712463, "lon": -77.1656688 },
+    { "lat": -12.0713235, "lon": -77.1657633 },
+    { "lat": -12.0712581, "lon": -77.1658191 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "572",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 424627111,
+  "bounds": {
+    "minlat": -12.0716379,
+    "minlon": -77.1633835,
+    "maxlat": -12.0713898,
+    "maxlon": -77.1631646
+  },
+  "geometry": [
+    { "lat": -12.0715190, "lon": -77.1633835 },
+    { "lat": -12.0715762, "lon": -77.1633350 },
+    { "lat": -12.0715920, "lon": -77.1633545 },
+    { "lat": -12.0716261, "lon": -77.1633256 },
+    { "lat": -12.0716191, "lon": -77.1633170 },
+    { "lat": -12.0716379, "lon": -77.1633011 },
+    { "lat": -12.0715918, "lon": -77.1632442 },
+    { "lat": -12.0715645, "lon": -77.1632673 },
+    { "lat": -12.0715473, "lon": -77.1632462 },
+    { "lat": -12.0715818, "lon": -77.1632170 },
+    { "lat": -12.0715602, "lon": -77.1631904 },
+    { "lat": -12.0715161, "lon": -77.1632276 },
+    { "lat": -12.0715104, "lon": -77.1632206 },
+    { "lat": -12.0715300, "lon": -77.1632041 },
+    { "lat": -12.0714980, "lon": -77.1631646 },
+    { "lat": -12.0713898, "lon": -77.1632563 },
+    { "lat": -12.0714166, "lon": -77.1632895 },
+    { "lat": -12.0714322, "lon": -77.1632763 },
+    { "lat": -12.0715190, "lon": -77.1633835 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "401",
+    "addr:street": "Calle Larco",
+    "amenity": "school",
+    "building": "yes",
+    "name": "Lincon La Punta",
+    "source": "Reconocimiento cartográfico por KG 2016."
+  }
+},
+{
+  "type": "way",
+  "id": 424627130,
+  "bounds": {
+    "minlat": -12.0709454,
+    "minlon": -77.1656988,
+    "maxlat": -12.0707692,
+    "maxlon": -77.1654894
+  },
+  "geometry": [
+    { "lat": -12.0708222, "lon": -77.1656988 },
+    { "lat": -12.0709043, "lon": -77.1656343 },
+    { "lat": -12.0708903, "lon": -77.1656158 },
+    { "lat": -12.0709454, "lon": -77.1655725 },
+    { "lat": -12.0708830, "lon": -77.1654894 },
+    { "lat": -12.0707692, "lon": -77.1655788 },
+    { "lat": -12.0708152, "lon": -77.1656399 },
+    { "lat": -12.0707918, "lon": -77.1656583 },
+    { "lat": -12.0708222, "lon": -77.1656988 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "120",
+    "addr:street": "Malecón Figueredo",
+    "building": "yes",
+    "name": "Dirrecion General de Educación"
+  }
+},
+{
+  "type": "way",
+  "id": 424627132,
+  "bounds": {
+    "minlat": -12.0715349,
+    "minlon": -77.1657003,
+    "maxlat": -12.0712982,
+    "maxlon": -77.1654812
+  },
+  "geometry": [
+    { "lat": -12.0714059, "lon": -77.1657003 },
+    { "lat": -12.0715349, "lon": -77.1655938 },
+    { "lat": -12.0714451, "lon": -77.1654812 },
+    { "lat": -12.0714274, "lon": -77.1654958 },
+    { "lat": -12.0714774, "lon": -77.1655586 },
+    { "lat": -12.0714591, "lon": -77.1655741 },
+    { "lat": -12.0713870, "lon": -77.1654852 },
+    { "lat": -12.0713267, "lon": -77.1655363 },
+    { "lat": -12.0713607, "lon": -77.1655782 },
+    { "lat": -12.0713564, "lon": -77.1655818 },
+    { "lat": -12.0713337, "lon": -77.1655538 },
+    { "lat": -12.0712982, "lon": -77.1655838 },
+    { "lat": -12.0713468, "lon": -77.1656439 },
+    { "lat": -12.0713547, "lon": -77.1656372 },
+    { "lat": -12.0714059, "lon": -77.1657003 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "560",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 424627142,
+  "bounds": {
+    "minlat": -12.0713437,
+    "minlon": -77.1622571,
+    "maxlat": -12.0710497,
+    "maxlon": -77.1619958
+  },
+  "geometry": [
+    { "lat": -12.0711004, "lon": -77.1622571 },
+    { "lat": -12.0713437, "lon": -77.1620618 },
+    { "lat": -12.0712931, "lon": -77.1619958 },
+    { "lat": -12.0710497, "lon": -77.1621910 },
+    { "lat": -12.0711004, "lon": -77.1622571 }
+  ],
+  "tags": {
+    "addr:housenumber": "451",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 424630028,
+  "bounds": {
+    "minlat": -12.0743310,
+    "minlon": -77.1633835,
+    "maxlat": -12.0721623,
+    "maxlon": -77.1607049
+  },
+  "geometry": [
+    { "lat": -12.0743310, "lon": -77.1633835 },
+    { "lat": -12.0742864, "lon": -77.1633292 },
+    { "lat": -12.0738447, "lon": -77.1627836 },
+    { "lat": -12.0738173, "lon": -77.1627480 },
+    { "lat": -12.0737878, "lon": -77.1627118 },
+    { "lat": -12.0734566, "lon": -77.1623059 },
+    { "lat": -12.0732985, "lon": -77.1621123 },
+    { "lat": -12.0732644, "lon": -77.1620701 },
+    { "lat": -12.0732387, "lon": -77.1620381 },
+    { "lat": -12.0727466, "lon": -77.1614262 },
+    { "lat": -12.0727158, "lon": -77.1613879 },
+    { "lat": -12.0726832, "lon": -77.1613473 },
+    { "lat": -12.0721947, "lon": -77.1607450 },
+    { "lat": -12.0721623, "lon": -77.1607049 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Jirón Tovar",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 424631478,
+  "bounds": {
+    "minlat": -12.0722589,
+    "minlon": -77.1622093,
+    "maxlat": -12.0720376,
+    "maxlon": -77.1620059
+  },
+  "geometry": [
+    { "lat": -12.0721680, "lon": -77.1622093 },
+    { "lat": -12.0722589, "lon": -77.1621308 },
+    { "lat": -12.0721711, "lon": -77.1620245 },
+    { "lat": -12.0721330, "lon": -77.1620574 },
+    { "lat": -12.0720904, "lon": -77.1620059 },
+    { "lat": -12.0720376, "lon": -77.1620515 },
+    { "lat": -12.0721680, "lon": -77.1622093 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "265",
+    "addr:street": "Jirón Arrieta",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 424631513,
+  "bounds": {
+    "minlat": -12.0695771,
+    "minlon": -77.1615006,
+    "maxlat": -12.0692145,
+    "maxlon": -77.1611391
+  },
+  "geometry": [
+    { "lat": -12.0693543, "lon": -77.1615006 },
+    { "lat": -12.0692145, "lon": -77.1613299 },
+    { "lat": -12.0694373, "lon": -77.1611391 },
+    { "lat": -12.0695771, "lon": -77.1613098 },
+    { "lat": -12.0693543, "lon": -77.1615006 }
+  ],
+  "tags": {
+    "addr:housenumber": "622",
+    "addr:street": "Jirón Bolognesi",
+    "amenity": "marketplace",
+    "building": "yes",
+    "ele": "13",
+    "name": "Mercado Virgen del Carmen",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG"
+  }
+},
+{
+  "type": "way",
+  "id": 424631533,
+  "bounds": {
+    "minlat": -12.0697277,
+    "minlon": -77.1601379,
+    "maxlat": -12.0695486,
+    "maxlon": -77.1599794
+  },
+  "geometry": [
+    { "lat": -12.0695790, "lon": -77.1601379 },
+    { "lat": -12.0695486, "lon": -77.1600981 },
+    { "lat": -12.0696973, "lon": -77.1599794 },
+    { "lat": -12.0697277, "lon": -77.1600191 },
+    { "lat": -12.0695790, "lon": -77.1601379 }
+  ],
+  "tags": {
+    "addr:housenumber": "745",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 424632579,
+  "bounds": {
+    "minlat": -12.0686902,
+    "minlon": -77.1606244,
+    "maxlat": -12.0685273,
+    "maxlon": -77.1604535
+  },
+  "geometry": [
+    { "lat": -12.0686003, "lon": -77.1606244 },
+    { "lat": -12.0686902, "lon": -77.1605529 },
+    { "lat": -12.0686173, "lon": -77.1604535 },
+    { "lat": -12.0685273, "lon": -77.1605321 },
+    { "lat": -12.0686003, "lon": -77.1606244 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "780",
+    "addr:street": "Malecon Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 424632580,
+  "bounds": {
+    "minlat": -12.0686258,
+    "minlon": -77.1603241,
+    "maxlat": -12.0683486,
+    "maxlon": -77.1600811
+  },
+  "geometry": [
+    { "lat": -12.0684157, "lon": -77.1603241 },
+    { "lat": -12.0686258, "lon": -77.1601395 },
+    { "lat": -12.0685778, "lon": -77.1600858 },
+    { "lat": -12.0685111, "lon": -77.1601421 },
+    { "lat": -12.0684618, "lon": -77.1600811 },
+    { "lat": -12.0684216, "lon": -77.1601151 },
+    { "lat": -12.0684575, "lon": -77.1601596 },
+    { "lat": -12.0684273, "lon": -77.1601851 },
+    { "lat": -12.0684044, "lon": -77.1601568 },
+    { "lat": -12.0683486, "lon": -77.1602040 },
+    { "lat": -12.0684157, "lon": -77.1603241 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "460",
+    "addr:street": "Jirón Ferre",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 427629221,
+  "bounds": {
+    "minlat": -12.0719982,
+    "minlon": -77.1516790,
+    "maxlat": -12.0667719,
+    "maxlon": -77.1283348
+  },
+  "geometry": [
+    { "lat": -12.0719982, "lon": -77.1283348 },
+    { "lat": -12.0712884, "lon": -77.1300396 },
+    { "lat": -12.0707779, "lon": -77.1313380 },
+    { "lat": -12.0706101, "lon": -77.1317843 },
+    { "lat": -12.0699819, "lon": -77.1335937 },
+    { "lat": -12.0694350, "lon": -77.1353341 },
+    { "lat": -12.0691176, "lon": -77.1364411 },
+    { "lat": -12.0688006, "lon": -77.1376645 },
+    { "lat": -12.0685092, "lon": -77.1388917 },
+    { "lat": -12.0681099, "lon": -77.1406821 },
+    { "lat": -12.0679646, "lon": -77.1413748 },
+    { "lat": -12.0677774, "lon": -77.1424931 },
+    { "lat": -12.0675640, "lon": -77.1443255 },
+    { "lat": -12.0674903, "lon": -77.1452608 },
+    { "lat": -12.0674223, "lon": -77.1461231 },
+    { "lat": -12.0674187, "lon": -77.1461632 },
+    { "lat": -12.0673194, "lon": -77.1472701 },
+    { "lat": -12.0670971, "lon": -77.1492352 },
+    { "lat": -12.0670246, "lon": -77.1497864 },
+    { "lat": -12.0667719, "lon": -77.1516790 }
+  ],
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "80",
+    "name": "Costa Verde",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427672310,
+  "bounds": {
+    "minlat": -12.0725347,
+    "minlon": -77.1654401,
+    "maxlat": -12.0718520,
+    "maxlon": -77.1648540
+  },
+  "geometry": [
+    { "lat": -12.0718520, "lon": -77.1654401 },
+    { "lat": -12.0718919, "lon": -77.1654058 },
+    { "lat": -12.0719702, "lon": -77.1653386 },
+    { "lat": -12.0724817, "lon": -77.1648996 },
+    { "lat": -12.0725347, "lon": -77.1648540 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Medina",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427672312,
+  "bounds": {
+    "minlat": -12.0623022,
+    "minlon": -77.1512316,
+    "maxlat": -12.0613166,
+    "maxlon": -77.1492415
+  },
+  "geometry": [
+    { "lat": -12.0623022, "lon": -77.1512316 },
+    { "lat": -12.0620686, "lon": -77.1504795 },
+    { "lat": -12.0620602, "lon": -77.1504346 },
+    { "lat": -12.0620697, "lon": -77.1503978 },
+    { "lat": -12.0622003, "lon": -77.1501681 },
+    { "lat": -12.0622095, "lon": -77.1501218 },
+    { "lat": -12.0621997, "lon": -77.1500827 },
+    { "lat": -12.0617095, "lon": -77.1492882 },
+    { "lat": -12.0616402, "lon": -77.1492488 },
+    { "lat": -12.0615709, "lon": -77.1492415 },
+    { "lat": -12.0613760, "lon": -77.1492677 },
+    { "lat": -12.0613166, "lon": -77.1492466 }
+  ],
+  "tags": {
+    "highway": "service",
+    "maxspeed": "30",
+    "name": "Pasaje Real Felipe",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 427672313,
+  "bounds": {
+    "minlat": -12.0645813,
+    "minlon": -77.1512894,
+    "maxlat": -12.0625524,
+    "maxlon": -77.1504783
+  },
+  "geometry": [
+    { "lat": -12.0645813, "lon": -77.1506156 },
+    { "lat": -12.0639348, "lon": -77.1506492 },
+    { "lat": -12.0638766, "lon": -77.1506397 },
+    { "lat": -12.0638366, "lon": -77.1506071 },
+    { "lat": -12.0637426, "lon": -77.1505008 },
+    { "lat": -12.0636884, "lon": -77.1504794 },
+    { "lat": -12.0636160, "lon": -77.1504783 },
+    { "lat": -12.0634094, "lon": -77.1505274 },
+    { "lat": -12.0630743, "lon": -77.1506343 },
+    { "lat": -12.0630097, "lon": -77.1506665 },
+    { "lat": -12.0629697, "lon": -77.1507208 },
+    { "lat": -12.0629494, "lon": -77.1508569 },
+    { "lat": -12.0629134, "lon": -77.1509139 },
+    { "lat": -12.0628624, "lon": -77.1509504 },
+    { "lat": -12.0625855, "lon": -77.1511238 },
+    { "lat": -12.0625593, "lon": -77.1511674 },
+    { "lat": -12.0625524, "lon": -77.1512188 },
+    { "lat": -12.0625561, "lon": -77.1512894 }
+  ],
+  "tags": {
+    "highway": "service",
+    "maxspeed": "30",
+    "name": "Pasaje Real Felipe",
+    "smoothness": "bad",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 427678070,
+  "bounds": {
+    "minlat": -12.0689067,
+    "minlon": -77.1594281,
+    "maxlat": -12.0681866,
+    "maxlon": -77.1588451
+  },
+  "geometry": [
+    { "lat": -12.0681866, "lon": -77.1594281 },
+    { "lat": -12.0682525, "lon": -77.1593747 },
+    { "lat": -12.0688435, "lon": -77.1588962 },
+    { "lat": -12.0689067, "lon": -77.1588451 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Elías Aguirre",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427678072,
+  "bounds": {
+    "minlat": -12.0681866,
+    "minlon": -77.1596379,
+    "maxlat": -12.0679313,
+    "maxlon": -77.1594281
+  },
+  "geometry": [
+    { "lat": -12.0681866, "lon": -77.1594281 },
+    { "lat": -12.0681279, "lon": -77.1594763 },
+    { "lat": -12.0679313, "lon": -77.1596379 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Elías Aguirre",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427678073,
+  "bounds": {
+    "minlat": -12.0692875,
+    "minlon": -77.1612341,
+    "maxlat": -12.0687402,
+    "maxlon": -77.1607887
+  },
+  "geometry": [
+    { "lat": -12.0687402, "lon": -77.1612341 },
+    { "lat": -12.0691677, "lon": -77.1608862 },
+    { "lat": -12.0692246, "lon": -77.1608399 },
+    { "lat": -12.0692875, "lon": -77.1607887 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón Palacios",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 427678074,
+  "bounds": {
+    "minlat": -12.0707143,
+    "minlon": -77.1602035,
+    "maxlat": -12.0699982,
+    "maxlon": -77.1596434
+  },
+  "geometry": [
+    { "lat": -12.0699982, "lon": -77.1602035 },
+    { "lat": -12.0700713, "lon": -77.1601451 },
+    { "lat": -12.0703851, "lon": -77.1598892 },
+    { "lat": -12.0706901, "lon": -77.1596502 },
+    { "lat": -12.0707143, "lon": -77.1596434 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Jirón Palacios",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427678076,
+  "bounds": {
+    "minlat": -12.0694563,
+    "minlon": -77.1601099,
+    "maxlat": -12.0687417,
+    "maxlon": -77.1595251
+  },
+  "geometry": [
+    { "lat": -12.0694563, "lon": -77.1595251 },
+    { "lat": -12.0693968, "lon": -77.1595738 },
+    { "lat": -12.0687870, "lon": -77.1600728 },
+    { "lat": -12.0687417, "lon": -77.1601099 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Ferre",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 427678077,
+  "bounds": {
+    "minlat": -12.0687417,
+    "minlon": -77.1604158,
+    "maxlat": -12.0683723,
+    "maxlon": -77.1601099
+  },
+  "geometry": [
+    { "lat": -12.0687417, "lon": -77.1601099 },
+    { "lat": -12.0686766, "lon": -77.1601638 },
+    { "lat": -12.0683723, "lon": -77.1604158 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Jirón Ferre"
+  }
+},
+{
+  "type": "way",
+  "id": 430103145,
+  "bounds": {
+    "minlat": -12.0739838,
+    "minlon": -77.1642680,
+    "maxlat": -12.0732448,
+    "maxlon": -77.1636673
+  },
+  "geometry": [
+    { "lat": -12.0739838, "lon": -77.1636673 },
+    { "lat": -12.0733171, "lon": -77.1642092 },
+    { "lat": -12.0732448, "lon": -77.1642680 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Medina",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 436317576,
+  "bounds": {
+    "minlat": -12.0722687,
+    "minlon": -77.1632008,
+    "maxlat": -12.0721273,
+    "maxlon": -77.1630461
+  },
+  "geometry": [
+    { "lat": -12.0721273, "lon": -77.1630930 },
+    { "lat": -12.0721850, "lon": -77.1630461 },
+    { "lat": -12.0722687, "lon": -77.1631539 },
+    { "lat": -12.0722110, "lon": -77.1632008 },
+    { "lat": -12.0721273, "lon": -77.1630930 }
+  ],
+  "tags": {
+    "addr:housenumber": "295",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436317577,
+  "bounds": {
+    "minlat": -12.0723166,
+    "minlon": -77.1633162,
+    "maxlat": -12.0721453,
+    "maxlon": -77.1631539
+  },
+  "geometry": [
+    { "lat": -12.0722687, "lon": -77.1631539 },
+    { "lat": -12.0722110, "lon": -77.1632008 },
+    { "lat": -12.0721453, "lon": -77.1632557 },
+    { "lat": -12.0721933, "lon": -77.1633162 },
+    { "lat": -12.0722060, "lon": -77.1633057 },
+    { "lat": -12.0723166, "lon": -77.1632147 },
+    { "lat": -12.0722687, "lon": -77.1631539 }
+  ],
+  "tags": {
+    "addr:housenumber": "275",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436317578,
+  "bounds": {
+    "minlat": -12.0723557,
+    "minlon": -77.1633552,
+    "maxlat": -12.0722060,
+    "maxlon": -77.1632147
+  },
+  "geometry": [
+    { "lat": -12.0722060, "lon": -77.1633057 },
+    { "lat": -12.0723166, "lon": -77.1632147 },
+    { "lat": -12.0723557, "lon": -77.1632643 },
+    { "lat": -12.0722450, "lon": -77.1633552 },
+    { "lat": -12.0722060, "lon": -77.1633057 }
+  ],
+  "tags": {
+    "addr:housenumber": "265",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436317581,
+  "bounds": {
+    "minlat": -12.0706411,
+    "minlon": -77.1612229,
+    "maxlat": -12.0703999,
+    "maxlon": -77.1609896
+  },
+  "geometry": [
+    { "lat": -12.0705278, "lon": -77.1612229 },
+    { "lat": -12.0706411, "lon": -77.1611305 },
+    { "lat": -12.0705328, "lon": -77.1609917 },
+    { "lat": -12.0705006, "lon": -77.1609896 },
+    { "lat": -12.0703999, "lon": -77.1610707 },
+    { "lat": -12.0705278, "lon": -77.1612229 }
+  ],
+  "tags": {
+    "addr:housenumber": "593",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes",
+    "building:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 436321404,
+  "bounds": {
+    "minlat": -12.0695994,
+    "minlon": -77.1599392,
+    "maxlat": -12.0693711,
+    "maxlon": -77.1597374
+  },
+  "geometry": [
+    { "lat": -12.0694454, "lon": -77.1599392 },
+    { "lat": -12.0694818, "lon": -77.1599110 },
+    { "lat": -12.0694939, "lon": -77.1599273 },
+    { "lat": -12.0695853, "lon": -77.1598562 },
+    { "lat": -12.0695753, "lon": -77.1598427 },
+    { "lat": -12.0695994, "lon": -77.1598240 },
+    { "lat": -12.0695756, "lon": -77.1597920 },
+    { "lat": -12.0695546, "lon": -77.1598083 },
+    { "lat": -12.0695019, "lon": -77.1597374 },
+    { "lat": -12.0693711, "lon": -77.1598393 },
+    { "lat": -12.0694454, "lon": -77.1599392 }
+  ],
+  "tags": {
+    "addr:housenumber": "773",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436321405,
+  "bounds": {
+    "minlat": -12.0692384,
+    "minlon": -77.1595275,
+    "maxlat": -12.0690490,
+    "maxlon": -77.1593593
+  },
+  "geometry": [
+    { "lat": -12.0691136, "lon": -77.1594302 },
+    { "lat": -12.0691677, "lon": -77.1593874 },
+    { "lat": -12.0692034, "lon": -77.1593593 },
+    { "lat": -12.0692384, "lon": -77.1594057 },
+    { "lat": -12.0690840, "lon": -77.1595275 },
+    { "lat": -12.0690490, "lon": -77.1594811 },
+    { "lat": -12.0691136, "lon": -77.1594302 }
+  ],
+  "tags": {
+    "addr:housenumber": "831",
+    "addr:street": "Avenida Miguel Grau",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436322389,
+  "bounds": {
+    "minlat": -12.0660592,
+    "minlon": -77.1565388,
+    "maxlat": -12.0648693,
+    "maxlon": -77.1552655
+  },
+  "geometry": [
+    { "lat": -12.0660592, "lon": -77.1561609 },
+    { "lat": -12.0654875, "lon": -77.1552655 },
+    { "lat": -12.0648693, "lon": -77.1556523 },
+    { "lat": -12.0651527, "lon": -77.1561574 },
+    { "lat": -12.0650503, "lon": -77.1562216 },
+    { "lat": -12.0651467, "lon": -77.1563535 },
+    { "lat": -12.0652535, "lon": -77.1563741 },
+    { "lat": -12.0653522, "lon": -77.1565388 },
+    { "lat": -12.0660592, "lon": -77.1561609 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "483",
+    "addr:postcode": "07021",
+    "addr:street": "Avenida Agustín Gamarra",
+    "alt_name": "Marina de Guerra del Peru",
+    "government": "public_service",
+    "name": "Direccion de Hidrografia y Navegacion",
+    "office": "government",
+    "short_name": "DNH",
+    "source": "Reconocimiento cartográfico por KG 2016.",
+    "website": "https://www.dhn.mil.pe/"
+  }
+},
+{
+  "type": "way",
+  "id": 436322390,
+  "bounds": {
+    "minlat": -12.0673585,
+    "minlon": -77.1580640,
+    "maxlat": -12.0655126,
+    "maxlon": -77.1551964
+  },
+  "geometry": [
+    { "lat": -12.0655126, "lon": -77.1551964 },
+    { "lat": -12.0655473, "lon": -77.1552501 },
+    { "lat": -12.0659242, "lon": -77.1558329 },
+    { "lat": -12.0660777, "lon": -77.1560703 },
+    { "lat": -12.0661367, "lon": -77.1561615 },
+    { "lat": -12.0663032, "lon": -77.1564190 },
+    { "lat": -12.0665772, "lon": -77.1568428 },
+    { "lat": -12.0667818, "lon": -77.1571592 },
+    { "lat": -12.0668178, "lon": -77.1572149 },
+    { "lat": -12.0668504, "lon": -77.1572653 },
+    { "lat": -12.0670209, "lon": -77.1575289 },
+    { "lat": -12.0672786, "lon": -77.1579079 },
+    { "lat": -12.0673250, "lon": -77.1579881 },
+    { "lat": -12.0673585, "lon": -77.1580640 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 436408193,
+  "bounds": {
+    "minlat": -12.0681356,
+    "minlon": -77.1590713,
+    "maxlat": -12.0679893,
+    "maxlon": -77.1589452
+  },
+  "geometry": [
+    { "lat": -12.0680663, "lon": -77.1590713 },
+    { "lat": -12.0680478, "lon": -77.1590469 },
+    { "lat": -12.0680248, "lon": -77.1590652 },
+    { "lat": -12.0679893, "lon": -77.1590184 },
+    { "lat": -12.0680816, "lon": -77.1589452 },
+    { "lat": -12.0681356, "lon": -77.1590164 },
+    { "lat": -12.0680663, "lon": -77.1590713 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "930",
+    "addr:street": "Jirón Bolognesi",
+    "building": "residential",
+    "source": "Actualizaciones en Peru. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436410782,
+  "bounds": {
+    "minlat": -12.0703235,
+    "minlon": -77.1616447,
+    "maxlat": -12.0700395,
+    "maxlon": -77.1614598
+  },
+  "geometry": [
+    { "lat": -12.0701067, "lon": -77.1616447 },
+    { "lat": -12.0701823, "lon": -77.1615811 },
+    { "lat": -12.0702160, "lon": -77.1616229 },
+    { "lat": -12.0703235, "lon": -77.1615324 },
+    { "lat": -12.0702763, "lon": -77.1614738 },
+    { "lat": -12.0702136, "lon": -77.1615265 },
+    { "lat": -12.0701599, "lon": -77.1614598 },
+    { "lat": -12.0700395, "lon": -77.1615611 },
+    { "lat": -12.0701067, "lon": -77.1616447 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "586",
+    "addr:street": "Avenida Bolognesi",
+    "building": "residential",
+    "source": "Actualizaciones en Peru. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436427352,
+  "bounds": {
+    "minlat": -12.0732051,
+    "minlon": -77.1648468,
+    "maxlat": -12.0729678,
+    "maxlon": -77.1645781
+  },
+  "geometry": [
+    { "lat": -12.0730095, "lon": -77.1645781 },
+    { "lat": -12.0729806, "lon": -77.1646029 },
+    { "lat": -12.0729689, "lon": -77.1646247 },
+    { "lat": -12.0729678, "lon": -77.1646466 },
+    { "lat": -12.0729721, "lon": -77.1646673 },
+    { "lat": -12.0731197, "lon": -77.1648468 },
+    { "lat": -12.0731578, "lon": -77.1648140 },
+    { "lat": -12.0731783, "lon": -77.1648389 },
+    { "lat": -12.0732051, "lon": -77.1648159 },
+    { "lat": -12.0730095, "lon": -77.1645781 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "351",
+    "addr:street": "Jirón Medina",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436428677,
+  "bounds": {
+    "minlat": -12.0686237,
+    "minlon": -77.1580939,
+    "maxlat": -12.0684307,
+    "maxlon": -77.1579202
+  },
+  "geometry": [
+    { "lat": -12.0684692, "lon": -77.1580939 },
+    { "lat": -12.0686237, "lon": -77.1579707 },
+    { "lat": -12.0685852, "lon": -77.1579202 },
+    { "lat": -12.0684307, "lon": -77.1580434 },
+    { "lat": -12.0684692, "lon": -77.1580939 }
+  ],
+  "tags": {
+    "addr:housenumber": "1002",
+    "addr:street": "Avenida Grau",
+    "amenity": "clinic",
+    "building": "yes",
+    "name": "Centro de Salud La Punta",
+    "old_name": "Luis Vallejo Santoni",
+    "operator": "Gobierno Regional",
+    "phone": "+51 1 4650158",
+    "ref": "00006227",
+    "ref:category": "I-2",
+    "ref:microred": "1",
+    "ref:red": "1",
+    "source": "Reconocimiento cartográfico por KG 2016."
+  }
+},
+{
+  "type": "way",
+  "id": 436430119,
+  "bounds": {
+    "minlat": -12.0653185,
+    "minlon": -77.1541646,
+    "maxlat": -12.0650940,
+    "maxlon": -77.1540386
+  },
+  "geometry": [
+    { "lat": -12.0650940, "lon": -77.1541299 },
+    { "lat": -12.0653040, "lon": -77.1540386 },
+    { "lat": -12.0653185, "lon": -77.1540733 },
+    { "lat": -12.0652589, "lon": -77.1540993 },
+    { "lat": -12.0651084, "lon": -77.1541646 },
+    { "lat": -12.0650940, "lon": -77.1541299 }
+  ],
+  "tags": {
+    "addr:housenumber": "413",
+    "addr:street": "Avenida Agustín Gamarra",
+    "building": "yes",
+    "source": "Reconocimiento terrestre cartográfico realizado por Kaart en 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436430120,
+  "bounds": {
+    "minlat": -12.0652735,
+    "minlon": -77.1541998,
+    "maxlat": -12.0651084,
+    "maxlon": -77.1540993
+  },
+  "geometry": [
+    { "lat": -12.0651084, "lon": -77.1541646 },
+    { "lat": -12.0652589, "lon": -77.1540993 },
+    { "lat": -12.0652735, "lon": -77.1541345 },
+    { "lat": -12.0651230, "lon": -77.1541998 },
+    { "lat": -12.0651084, "lon": -77.1541646 }
+  ],
+  "tags": {
+    "addr:housenumber": "415",
+    "addr:street": "Avenida Agustín Gamarra",
+    "building": "yes",
+    "source": "Reconocimiento terrestre cartográfico realizado por Kaart en 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436431052,
+  "bounds": {
+    "minlat": -12.0698384,
+    "minlon": -77.1614766,
+    "maxlat": -12.0676338,
+    "maxlon": -77.1587480
+  },
+  "geometry": [
+    { "lat": -12.0676338, "lon": -77.1587480 },
+    { "lat": -12.0676878, "lon": -77.1588170 },
+    { "lat": -12.0681469, "lon": -77.1593780 },
+    { "lat": -12.0681866, "lon": -77.1594281 },
+    { "lat": -12.0682359, "lon": -77.1594865 },
+    { "lat": -12.0683316, "lon": -77.1595999 },
+    { "lat": -12.0686392, "lon": -77.1599825 },
+    { "lat": -12.0686984, "lon": -77.1600562 },
+    { "lat": -12.0687417, "lon": -77.1601099 },
+    { "lat": -12.0687908, "lon": -77.1601710 },
+    { "lat": -12.0692105, "lon": -77.1606930 },
+    { "lat": -12.0692389, "lon": -77.1607282 },
+    { "lat": -12.0692875, "lon": -77.1607887 },
+    { "lat": -12.0693403, "lon": -77.1608545 },
+    { "lat": -12.0693534, "lon": -77.1608708 },
+    { "lat": -12.0697537, "lon": -77.1613686 },
+    { "lat": -12.0697882, "lon": -77.1614126 },
+    { "lat": -12.0698384, "lon": -77.1614766 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Avenida Coronel Bolognesi",
+    "name:en": "Colonel Bolognesi Avenue",
+    "name:es": "Avenida Coronel Bolognesi",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 436433677,
+  "bounds": {
+    "minlat": -12.0693999,
+    "minlon": -77.1611643,
+    "maxlat": -12.0692796,
+    "maxlon": -77.1610469
+  },
+  "geometry": [
+    { "lat": -12.0693574, "lon": -77.1610469 },
+    { "lat": -12.0693999, "lon": -77.1611000 },
+    { "lat": -12.0693207, "lon": -77.1611643 },
+    { "lat": -12.0692796, "lon": -77.1611091 },
+    { "lat": -12.0693574, "lon": -77.1610469 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "661",
+    "addr:postcode": "07021",
+    "addr:street": "Jirón Bolognesi",
+    "amenity": "restaurant",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/DkomerRestaurante/",
+    "cuisine": "seafood",
+    "name": "D'Komer Restaurant",
+    "phone": "+5114200624",
+    "source": "Actualizaciones en Peru. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436435241,
+  "bounds": {
+    "minlat": -12.0729909,
+    "minlon": -77.1656268,
+    "maxlat": -12.0728215,
+    "maxlon": -77.1654784
+  },
+  "geometry": [
+    { "lat": -12.0729400, "lon": -77.1654784 },
+    { "lat": -12.0729909, "lon": -77.1655439 },
+    { "lat": -12.0729020, "lon": -77.1656162 },
+    { "lat": -12.0728915, "lon": -77.1656027 },
+    { "lat": -12.0728619, "lon": -77.1656268 },
+    { "lat": -12.0728215, "lon": -77.1655748 },
+    { "lat": -12.0729400, "lon": -77.1654784 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "015",
+    "addr:street": "Jirón Bolognesi",
+    "building": "residential",
+    "source": "Actualizaciones en Peru. Reconocimiento cartográfico por KG 2016"
+  }
+},
+{
+  "type": "way",
+  "id": 436441372,
+  "bounds": {
+    "minlat": -12.0676338,
+    "minlon": -77.1587480,
+    "maxlat": -12.0674646,
+    "maxlon": -77.1585002
+  },
+  "geometry": [
+    { "lat": -12.0674646, "lon": -77.1585002 },
+    { "lat": -12.0675119, "lon": -77.1585819 },
+    { "lat": -12.0675614, "lon": -77.1586540 },
+    { "lat": -12.0676338, "lon": -77.1587480 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Bolognesi",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "35",
+    "name": "Avenida Coronel Bolognesi",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 436443364,
+  "bounds": {
+    "minlat": -12.0655615,
+    "minlon": -77.1551672,
+    "maxlat": -12.0649175,
+    "maxlon": -77.1539703
+  },
+  "geometry": [
+    { "lat": -12.0655615, "lon": -77.1551672 },
+    { "lat": -12.0655277, "lon": -77.1551143 },
+    { "lat": -12.0652795, "lon": -77.1546659 },
+    { "lat": -12.0652301, "lon": -77.1545767 },
+    { "lat": -12.0649771, "lon": -77.1540954 },
+    { "lat": -12.0649433, "lon": -77.1540289 },
+    { "lat": -12.0649175, "lon": -77.1539703 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 442138887,
+  "bounds": {
+    "minlat": -12.0651212,
+    "minlon": -77.1548225,
+    "maxlat": -12.0645405,
+    "maxlon": -77.1544832
+  },
+  "geometry": [
+    { "lat": -12.0651212, "lon": -77.1544832 },
+    { "lat": -12.0650514, "lon": -77.1545256 },
+    { "lat": -12.0645405, "lon": -77.1548225 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "name": "Plaza Santa Rosa",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 537497561,
+  "bounds": {
+    "minlat": -12.0678243,
+    "minlon": -77.1592158,
+    "maxlat": -12.0676489,
+    "maxlon": -77.1590140
+  },
+  "geometry": [
+    { "lat": -12.0677333, "lon": -77.1592158 },
+    { "lat": -12.0678243, "lon": -77.1591266 },
+    { "lat": -12.0677342, "lon": -77.1590140 },
+    { "lat": -12.0676489, "lon": -77.1590807 },
+    { "lat": -12.0677333, "lon": -77.1592158 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "958",
+    "addr:street": "Malecon Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497563,
+  "bounds": {
+    "minlat": -12.0711730,
+    "minlon": -77.1651935,
+    "maxlat": -12.0710703,
+    "maxlon": -77.1650840
+  },
+  "geometry": [
+    { "lat": -12.0711246, "lon": -77.1651935 },
+    { "lat": -12.0710703, "lon": -77.1651229 },
+    { "lat": -12.0711186, "lon": -77.1650840 },
+    { "lat": -12.0711730, "lon": -77.1651547 },
+    { "lat": -12.0711246, "lon": -77.1651935 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "555",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497564,
+  "bounds": {
+    "minlat": -12.0716041,
+    "minlon": -77.1655938,
+    "maxlat": -12.0714451,
+    "maxlon": -77.1654249
+  },
+  "geometry": [
+    { "lat": -12.0715349, "lon": -77.1655938 },
+    { "lat": -12.0716041, "lon": -77.1655376 },
+    { "lat": -12.0715098, "lon": -77.1654249 },
+    { "lat": -12.0714451, "lon": -77.1654812 },
+    { "lat": -12.0715349, "lon": -77.1655938 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "550",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497565,
+  "bounds": {
+    "minlat": -12.0710190,
+    "minlon": -77.1653478,
+    "maxlat": -12.0709173,
+    "maxlon": -77.1652302
+  },
+  "geometry": [
+    { "lat": -12.0709173, "lon": -77.1652518 },
+    { "lat": -12.0709436, "lon": -77.1652302 },
+    { "lat": -12.0710190, "lon": -77.1653262 },
+    { "lat": -12.0709927, "lon": -77.1653478 },
+    { "lat": -12.0709173, "lon": -77.1652518 }
+  ],
+  "tags": {
+    "addr:housenumber": "575",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497568,
+  "bounds": {
+    "minlat": -12.0688755,
+    "minlon": -77.1612385,
+    "maxlat": -12.0688055,
+    "maxlon": -77.1611627
+  },
+  "geometry": [
+    { "lat": -12.0688220, "lon": -77.1612385 },
+    { "lat": -12.0688755, "lon": -77.1612142 },
+    { "lat": -12.0688458, "lon": -77.1611627 },
+    { "lat": -12.0688055, "lon": -77.1611921 },
+    { "lat": -12.0688220, "lon": -77.1612385 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "499",
+    "addr:street": "Jirón Palacios",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497570,
+  "bounds": {
+    "minlat": -12.0712481,
+    "minlon": -77.1658801,
+    "maxlat": -12.0710165,
+    "maxlon": -77.1656217
+  },
+  "geometry": [
+    { "lat": -12.0711846, "lon": -77.1658801 },
+    { "lat": -12.0710165, "lon": -77.1656766 },
+    { "lat": -12.0710801, "lon": -77.1656217 },
+    { "lat": -12.0712481, "lon": -77.1658252 },
+    { "lat": -12.0711846, "lon": -77.1658801 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "580",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497572,
+  "bounds": {
+    "minlat": -12.0701611,
+    "minlon": -77.1641629,
+    "maxlat": -12.0700196,
+    "maxlon": -77.1639822
+  },
+  "geometry": [
+    { "lat": -12.0701611, "lon": -77.1640575 },
+    { "lat": -12.0700614, "lon": -77.1641629 },
+    { "lat": -12.0700196, "lon": -77.1640565 },
+    { "lat": -12.0701135, "lon": -77.1639822 },
+    { "lat": -12.0701611, "lon": -77.1640575 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "374",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497573,
+  "bounds": {
+    "minlat": -12.0716708,
+    "minlon": -77.1655055,
+    "maxlat": -12.0715401,
+    "maxlon": -77.1653527
+  },
+  "geometry": [
+    { "lat": -12.0715401, "lon": -77.1653803 },
+    { "lat": -12.0715705, "lon": -77.1653527 },
+    { "lat": -12.0715807, "lon": -77.1653657 },
+    { "lat": -12.0716708, "lon": -77.1654811 },
+    { "lat": -12.0716427, "lon": -77.1655055 },
+    { "lat": -12.0715401, "lon": -77.1653803 }
+  ],
+  "tags": {
+    "addr:housenumber": "534",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497574,
+  "bounds": {
+    "minlat": -12.0704508,
+    "minlon": -77.1645833,
+    "maxlat": -12.0703455,
+    "maxlon": -77.1644920
+  },
+  "geometry": [
+    { "lat": -12.0703845, "lon": -77.1645833 },
+    { "lat": -12.0703455, "lon": -77.1645474 },
+    { "lat": -12.0704130, "lon": -77.1644920 },
+    { "lat": -12.0704508, "lon": -77.1645357 },
+    { "lat": -12.0703845, "lon": -77.1645833 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "595",
+    "addr:street": "Calle Larco",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497575,
+  "bounds": {
+    "minlat": -12.0681577,
+    "minlon": -77.1597927,
+    "maxlat": -12.0679867,
+    "maxlon": -77.1595881
+  },
+  "geometry": [
+    { "lat": -12.0680582, "lon": -77.1597927 },
+    { "lat": -12.0679867, "lon": -77.1596577 },
+    { "lat": -12.0680782, "lon": -77.1595881 },
+    { "lat": -12.0681577, "lon": -77.1597012 },
+    { "lat": -12.0680582, "lon": -77.1597927 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "899",
+    "addr:street": "Malecon Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497578,
+  "bounds": {
+    "minlat": -12.0710489,
+    "minlon": -77.1650413,
+    "maxlat": -12.0709043,
+    "maxlon": -77.1649041
+  },
+  "geometry": [
+    { "lat": -12.0710489, "lon": -77.1649747 },
+    { "lat": -12.0709842, "lon": -77.1649041 },
+    { "lat": -12.0709043, "lon": -77.1649611 },
+    { "lat": -12.0709806, "lon": -77.1650413 },
+    { "lat": -12.0710489, "lon": -77.1649747 }
+  ],
+  "tags": {
+    "addr:city": "La Punta",
+    "addr:housenumber": "560",
+    "addr:postcode": "07021",
+    "addr:state": "Callao",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497581,
+  "bounds": {
+    "minlat": -12.0712326,
+    "minlon": -77.1651555,
+    "maxlat": -12.0711203,
+    "maxlon": -77.1650381
+  },
+  "geometry": [
+    { "lat": -12.0711764, "lon": -77.1651555 },
+    { "lat": -12.0711203, "lon": -77.1650847 },
+    { "lat": -12.0711765, "lon": -77.1650381 },
+    { "lat": -12.0712326, "lon": -77.1651089 },
+    { "lat": -12.0711764, "lon": -77.1651555 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "525",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497583,
+  "bounds": {
+    "minlat": -12.0716427,
+    "minlon": -77.1655376,
+    "maxlat": -12.0714981,
+    "maxlon": -77.1653771
+  },
+  "geometry": [
+    { "lat": -12.0716041, "lon": -77.1655376 },
+    { "lat": -12.0716427, "lon": -77.1655055 },
+    { "lat": -12.0715401, "lon": -77.1653803 },
+    { "lat": -12.0715375, "lon": -77.1653771 },
+    { "lat": -12.0714981, "lon": -77.1654109 },
+    { "lat": -12.0715098, "lon": -77.1654249 },
+    { "lat": -12.0716041, "lon": -77.1655376 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "540",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497584,
+  "bounds": {
+    "minlat": -12.0693713,
+    "minlon": -77.1624792,
+    "maxlat": -12.0692269,
+    "maxlon": -77.1623267
+  },
+  "geometry": [
+    { "lat": -12.0693029, "lon": -77.1623267 },
+    { "lat": -12.0693713, "lon": -77.1624119 },
+    { "lat": -12.0692906, "lon": -77.1624792 },
+    { "lat": -12.0692269, "lon": -77.1623862 },
+    { "lat": -12.0693029, "lon": -77.1623267 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "570",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497588,
+  "bounds": {
+    "minlat": -12.0710816,
+    "minlon": -77.1653628,
+    "maxlat": -12.0709464,
+    "maxlon": -77.1652048
+  },
+  "geometry": [
+    { "lat": -12.0709464, "lon": -77.1652259 },
+    { "lat": -12.0710565, "lon": -77.1653628 },
+    { "lat": -12.0710816, "lon": -77.1653417 },
+    { "lat": -12.0709715, "lon": -77.1652048 },
+    { "lat": -12.0709464, "lon": -77.1652259 }
+  ],
+  "tags": {
+    "addr:housenumber": "571",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497589,
+  "bounds": {
+    "minlat": -12.0701105,
+    "minlon": -77.1640393,
+    "maxlat": -12.0699769,
+    "maxlon": -77.1638809
+  },
+  "geometry": [
+    { "lat": -12.0701105, "lon": -77.1639632 },
+    { "lat": -12.0700044, "lon": -77.1640393 },
+    { "lat": -12.0699769, "lon": -77.1639495 },
+    { "lat": -12.0700564, "lon": -77.1638809 },
+    { "lat": -12.0701105, "lon": -77.1639632 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "382",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497596,
+  "bounds": {
+    "minlat": -12.0690164,
+    "minlon": -77.1616354,
+    "maxlat": -12.0689069,
+    "maxlon": -77.1614836
+  },
+  "geometry": [
+    { "lat": -12.0689403, "lon": -77.1616354 },
+    { "lat": -12.0690164, "lon": -77.1615723 },
+    { "lat": -12.0689878, "lon": -77.1614836 },
+    { "lat": -12.0689069, "lon": -77.1615314 },
+    { "lat": -12.0689403, "lon": -77.1616354 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "650",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497598,
+  "bounds": {
+    "minlat": -12.0702796,
+    "minlon": -77.1644567,
+    "maxlat": -12.0701659,
+    "maxlon": -77.1643266
+  },
+  "geometry": [
+    { "lat": -12.0702023, "lon": -77.1644567 },
+    { "lat": -12.0701659, "lon": -77.1643748 },
+    { "lat": -12.0702219, "lon": -77.1643266 },
+    { "lat": -12.0702796, "lon": -77.1644022 },
+    { "lat": -12.0702023, "lon": -77.1644567 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "598",
+    "addr:street": "Calle Larco",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497600,
+  "bounds": {
+    "minlat": -12.0712877,
+    "minlon": -77.1650788,
+    "maxlat": -12.0711976,
+    "maxlon": -77.1649856
+  },
+  "geometry": [
+    { "lat": -12.0712400, "lon": -77.1650788 },
+    { "lat": -12.0711976, "lon": -77.1650246 },
+    { "lat": -12.0712454, "lon": -77.1649856 },
+    { "lat": -12.0712877, "lon": -77.1650397 },
+    { "lat": -12.0712400, "lon": -77.1650788 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "505",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497601,
+  "bounds": {
+    "minlat": -12.0717426,
+    "minlon": -77.1654811,
+    "maxlat": -12.0715807,
+    "maxlon": -77.1653071
+  },
+  "geometry": [
+    { "lat": -12.0716708, "lon": -77.1654811 },
+    { "lat": -12.0717426, "lon": -77.1654228 },
+    { "lat": -12.0716528, "lon": -77.1653071 },
+    { "lat": -12.0715807, "lon": -77.1653657 },
+    { "lat": -12.0716708, "lon": -77.1654811 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "125",
+    "addr:street": "Jirón Comandante Fanning",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497603,
+  "bounds": {
+    "minlat": -12.0712400,
+    "minlon": -77.1648477,
+    "maxlat": -12.0711408,
+    "maxlon": -77.1647431
+  },
+  "geometry": [
+    { "lat": -12.0712400, "lon": -77.1647975 },
+    { "lat": -12.0711978, "lon": -77.1647431 },
+    { "lat": -12.0711408, "lon": -77.1647865 },
+    { "lat": -12.0711877, "lon": -77.1648477 },
+    { "lat": -12.0712400, "lon": -77.1647975 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "510",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497604,
+  "bounds": {
+    "minlat": -12.0693122,
+    "minlon": -77.1623451,
+    "maxlat": -12.0691880,
+    "maxlon": -77.1622072
+  },
+  "geometry": [
+    { "lat": -12.0692317, "lon": -77.1623451 },
+    { "lat": -12.0693122, "lon": -77.1622756 },
+    { "lat": -12.0692864, "lon": -77.1622072 },
+    { "lat": -12.0691880, "lon": -77.1622921 },
+    { "lat": -12.0692317, "lon": -77.1623451 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "574",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497610,
+  "bounds": {
+    "minlat": -12.0686132,
+    "minlon": -77.1605254,
+    "maxlat": -12.0684781,
+    "maxlon": -77.1603237
+  },
+  "geometry": [
+    { "lat": -12.0685261, "lon": -77.1605254 },
+    { "lat": -12.0686132, "lon": -77.1604517 },
+    { "lat": -12.0685342, "lon": -77.1603237 },
+    { "lat": -12.0684912, "lon": -77.1603587 },
+    { "lat": -12.0685187, "lon": -77.1604045 },
+    { "lat": -12.0684881, "lon": -77.1604304 },
+    { "lat": -12.0684781, "lon": -77.1604636 },
+    { "lat": -12.0685261, "lon": -77.1605254 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "792",
+    "addr:street": "Malecon Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497612,
+  "bounds": {
+    "minlat": -12.0689864,
+    "minlon": -77.1615162,
+    "maxlat": -12.0688848,
+    "maxlon": -77.1613720
+  },
+  "geometry": [
+    { "lat": -12.0689094, "lon": -77.1615162 },
+    { "lat": -12.0689864, "lon": -77.1614691 },
+    { "lat": -12.0689468, "lon": -77.1613720 },
+    { "lat": -12.0688848, "lon": -77.1614306 },
+    { "lat": -12.0689094, "lon": -77.1615162 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "670",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497614,
+  "bounds": {
+    "minlat": -12.0721212,
+    "minlon": -77.1655448,
+    "maxlat": -12.0719457,
+    "maxlon": -77.1653675
+  },
+  "geometry": [
+    { "lat": -12.0719457, "lon": -77.1654526 },
+    { "lat": -12.0720478, "lon": -77.1653675 },
+    { "lat": -12.0721212, "lon": -77.1654597 },
+    { "lat": -12.0720191, "lon": -77.1655448 },
+    { "lat": -12.0719457, "lon": -77.1654526 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "491",
+    "addr:street": "Jirón Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497615,
+  "bounds": {
+    "minlat": -12.0702074,
+    "minlon": -77.1643744,
+    "maxlat": -12.0701400,
+    "maxlon": -77.1642747
+  },
+  "geometry": [
+    { "lat": -12.0701609, "lon": -77.1643744 },
+    { "lat": -12.0702074, "lon": -77.1643355 },
+    { "lat": -12.0702007, "lon": -77.1642747 },
+    { "lat": -12.0701400, "lon": -77.1643223 },
+    { "lat": -12.0701609, "lon": -77.1643744 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "342",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497617,
+  "bounds": {
+    "minlat": -12.0713568,
+    "minlon": -77.1650213,
+    "maxlat": -12.0712551,
+    "maxlon": -77.1649224
+  },
+  "geometry": [
+    { "lat": -12.0712551, "lon": -77.1649742 },
+    { "lat": -12.0713218, "lon": -77.1649224 },
+    { "lat": -12.0713568, "lon": -77.1649695 },
+    { "lat": -12.0712900, "lon": -77.1650213 },
+    { "lat": -12.0712551, "lon": -77.1649742 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "199",
+    "addr:street": "Jirón Comandante Fanning",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497618,
+  "bounds": {
+    "minlat": -12.0705788,
+    "minlon": -77.1648462,
+    "maxlat": -12.0703453,
+    "maxlon": -77.1646242
+  },
+  "geometry": [
+    { "lat": -12.0703966, "lon": -77.1648462 },
+    { "lat": -12.0703453, "lon": -77.1647659 },
+    { "lat": -12.0705075, "lon": -77.1646242 },
+    { "lat": -12.0705788, "lon": -77.1647188 },
+    { "lat": -12.0703966, "lon": -77.1648462 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "284",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497622,
+  "bounds": {
+    "minlat": -12.0693158,
+    "minlon": -77.1622768,
+    "maxlat": -12.0691097,
+    "maxlon": -77.1620379
+  },
+  "geometry": [
+    { "lat": -12.0691981, "lon": -77.1622768 },
+    { "lat": -12.0693158, "lon": -77.1621715 },
+    { "lat": -12.0692165, "lon": -77.1620379 },
+    { "lat": -12.0691097, "lon": -77.1621279 },
+    { "lat": -12.0691981, "lon": -77.1622768 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "590",
+    "addr:street": "Malecón Figueredo",
+    "building": "house",
+    "building:levels": "7"
+  }
+},
+{
+  "type": "way",
+  "id": 537497623,
+  "bounds": {
+    "minlat": -12.0711914,
+    "minlon": -77.1648847,
+    "maxlat": -12.0711147,
+    "maxlon": -77.1647896
+  },
+  "geometry": [
+    { "lat": -12.0711392, "lon": -77.1647896 },
+    { "lat": -12.0711147, "lon": -77.1648288 },
+    { "lat": -12.0711574, "lon": -77.1648847 },
+    { "lat": -12.0711914, "lon": -77.1648531 },
+    { "lat": -12.0711392, "lon": -77.1647896 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "520",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497626,
+  "bounds": {
+    "minlat": -12.0695814,
+    "minlon": -77.1630136,
+    "maxlat": -12.0694845,
+    "maxlon": -77.1629060
+  },
+  "geometry": [
+    { "lat": -12.0695055, "lon": -77.1630136 },
+    { "lat": -12.0695814, "lon": -77.1629534 },
+    { "lat": -12.0695529, "lon": -77.1629060 },
+    { "lat": -12.0694845, "lon": -77.1629662 },
+    { "lat": -12.0695055, "lon": -77.1630136 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "555",
+    "addr:street": "Jirón Garcia y Garcia",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497628,
+  "bounds": {
+    "minlat": -12.0689480,
+    "minlon": -77.1614064,
+    "maxlat": -12.0688366,
+    "maxlon": -77.1612614
+  },
+  "geometry": [
+    { "lat": -12.0688787, "lon": -77.1614064 },
+    { "lat": -12.0689480, "lon": -77.1613545 },
+    { "lat": -12.0689051, "lon": -77.1612614 },
+    { "lat": -12.0688366, "lon": -77.1613071 },
+    { "lat": -12.0688787, "lon": -77.1614064 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "682",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497630,
+  "bounds": {
+    "minlat": -12.0702588,
+    "minlon": -77.1643041,
+    "maxlat": -12.0701155,
+    "maxlon": -77.1641759
+  },
+  "geometry": [
+    { "lat": -12.0701542, "lon": -77.1643041 },
+    { "lat": -12.0702588, "lon": -77.1642196 },
+    { "lat": -12.0702170, "lon": -77.1641759 },
+    { "lat": -12.0701155, "lon": -77.1642605 },
+    { "lat": -12.0701542, "lon": -77.1643041 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "345",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497632,
+  "bounds": {
+    "minlat": -12.0704955,
+    "minlon": -77.1647437,
+    "maxlat": -12.0703105,
+    "maxlon": -77.1645607
+  },
+  "geometry": [
+    { "lat": -12.0704955, "lon": -77.1646103 },
+    { "lat": -12.0704537, "lon": -77.1645607 },
+    { "lat": -12.0703105, "lon": -77.1646786 },
+    { "lat": -12.0703536, "lon": -77.1647437 },
+    { "lat": -12.0704955, "lon": -77.1646103 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "290",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497634,
+  "bounds": {
+    "minlat": -12.0711425,
+    "minlon": -77.1653023,
+    "maxlat": -12.0710076,
+    "maxlon": -77.1651338
+  },
+  "geometry": [
+    { "lat": -12.0710667, "lon": -77.1653023 },
+    { "lat": -12.0710076, "lon": -77.1652285 },
+    { "lat": -12.0710347, "lon": -77.1652057 },
+    { "lat": -12.0710098, "lon": -77.1651745 },
+    { "lat": -12.0710584, "lon": -77.1651338 },
+    { "lat": -12.0711425, "lon": -77.1652388 },
+    { "lat": -12.0710667, "lon": -77.1653023 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "565",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497635,
+  "bounds": {
+    "minlat": -12.0705975,
+    "minlon": -77.1619833,
+    "maxlat": -12.0704526,
+    "maxlon": -77.1618332
+  },
+  "geometry": [
+    { "lat": -12.0704526, "lon": -77.1618955 },
+    { "lat": -12.0705293, "lon": -77.1618332 },
+    { "lat": -12.0705975, "lon": -77.1619210 },
+    { "lat": -12.0705207, "lon": -77.1619833 },
+    { "lat": -12.0704526, "lon": -77.1618955 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "378",
+    "addr:street": "Jirón Garcia y Garcia",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497636,
+  "bounds": {
+    "minlat": -12.0679202,
+    "minlon": -77.1593425,
+    "maxlat": -12.0677358,
+    "maxlon": -77.1591302
+  },
+  "geometry": [
+    { "lat": -12.0678128, "lon": -77.1593425 },
+    { "lat": -12.0679202, "lon": -77.1592486 },
+    { "lat": -12.0678276, "lon": -77.1591302 },
+    { "lat": -12.0677358, "lon": -77.1592215 },
+    { "lat": -12.0678128, "lon": -77.1593425 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "930",
+    "addr:street": "Malecon Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497637,
+  "bounds": {
+    "minlat": -12.0686690,
+    "minlon": -77.1604249,
+    "maxlat": -12.0685391,
+    "maxlon": -77.1602850
+  },
+  "geometry": [
+    { "lat": -12.0685391, "lon": -77.1603264 },
+    { "lat": -12.0686096, "lon": -77.1604249 },
+    { "lat": -12.0686690, "lon": -77.1603819 },
+    { "lat": -12.0685945, "lon": -77.1602850 },
+    { "lat": -12.0685391, "lon": -77.1603264 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "423",
+    "addr:street": "Jirón Ferre",
+    "building": "house",
+    "name": "Yacht Club Peruano"
+  }
+},
+{
+  "type": "way",
+  "id": 537497639,
+  "bounds": {
+    "minlat": -12.0693330,
+    "minlon": -77.1620343,
+    "maxlat": -12.0689817,
+    "maxlon": -77.1616099
+  },
+  "geometry": [
+    { "lat": -12.0690691, "lon": -77.1620343 },
+    { "lat": -12.0693330, "lon": -77.1618004 },
+    { "lat": -12.0691777, "lon": -77.1616099 },
+    { "lat": -12.0689817, "lon": -77.1617685 },
+    { "lat": -12.0690691, "lon": -77.1620343 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "496",
+    "addr:street": "Jirón More",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497640,
+  "bounds": {
+    "minlat": -12.0711573,
+    "minlon": -77.1649079,
+    "maxlat": -12.0710784,
+    "maxlon": -77.1648285
+  },
+  "geometry": [
+    { "lat": -12.0711573, "lon": -77.1648868 },
+    { "lat": -12.0711141, "lon": -77.1648285 },
+    { "lat": -12.0710784, "lon": -77.1648613 },
+    { "lat": -12.0711331, "lon": -77.1649079 },
+    { "lat": -12.0711573, "lon": -77.1648868 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "540",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497642,
+  "bounds": {
+    "minlat": -12.0710083,
+    "minlon": -77.1654200,
+    "maxlat": -12.0708759,
+    "maxlon": -77.1652616
+  },
+  "geometry": [
+    { "lat": -12.0708759, "lon": -77.1652819 },
+    { "lat": -12.0709009, "lon": -77.1652616 },
+    { "lat": -12.0710083, "lon": -77.1653997 },
+    { "lat": -12.0709833, "lon": -77.1654200 },
+    { "lat": -12.0708759, "lon": -77.1652819 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "581",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497647,
+  "bounds": {
+    "minlat": -12.0688891,
+    "minlon": -77.1613046,
+    "maxlat": -12.0688211,
+    "maxlon": -77.1612296
+  },
+  "geometry": [
+    { "lat": -12.0688312, "lon": -77.1613046 },
+    { "lat": -12.0688891, "lon": -77.1612594 },
+    { "lat": -12.0688826, "lon": -77.1612296 },
+    { "lat": -12.0688211, "lon": -77.1612553 },
+    { "lat": -12.0688312, "lon": -77.1613046 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "692",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497651,
+  "bounds": {
+    "minlat": -12.0713936,
+    "minlon": -77.1657572,
+    "maxlat": -12.0712204,
+    "maxlon": -77.1655687
+  },
+  "geometry": [
+    { "lat": -12.0713322, "lon": -77.1657572 },
+    { "lat": -12.0712204, "lon": -77.1656216 },
+    { "lat": -12.0712818, "lon": -77.1655687 },
+    { "lat": -12.0713936, "lon": -77.1657043 },
+    { "lat": -12.0713322, "lon": -77.1657572 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "562",
+    "addr:street": "Calle Medina",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497652,
+  "bounds": {
+    "minlat": -12.0702176,
+    "minlon": -77.1642506,
+    "maxlat": -12.0700795,
+    "maxlon": -77.1641029
+  },
+  "geometry": [
+    { "lat": -12.0701071, "lon": -77.1642506 },
+    { "lat": -12.0702176, "lon": -77.1641621 },
+    { "lat": -12.0701823, "lon": -77.1641029 },
+    { "lat": -12.0700795, "lon": -77.1641950 },
+    { "lat": -12.0701071, "lon": -77.1642506 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "352",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497653,
+  "bounds": {
+    "minlat": -12.0696126,
+    "minlon": -77.1628812,
+    "maxlat": -12.0693208,
+    "maxlon": -77.1625470
+  },
+  "geometry": [
+    { "lat": -12.0694466, "lon": -77.1628812 },
+    { "lat": -12.0693208, "lon": -77.1626760 },
+    { "lat": -12.0694768, "lon": -77.1625470 },
+    { "lat": -12.0696126, "lon": -77.1627420 },
+    { "lat": -12.0694466, "lon": -77.1628812 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "520",
+    "addr:street": "Malecón Figueredo",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497654,
+  "bounds": {
+    "minlat": -12.0703682,
+    "minlon": -77.1646688,
+    "maxlat": -12.0702831,
+    "maxlon": -77.1645550
+  },
+  "geometry": [
+    { "lat": -12.0703091, "lon": -77.1646688 },
+    { "lat": -12.0703682, "lon": -77.1646062 },
+    { "lat": -12.0703222, "lon": -77.1645550 },
+    { "lat": -12.0702831, "lon": -77.1645903 },
+    { "lat": -12.0703091, "lon": -77.1646688 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "597",
+    "addr:street": "Calle Larco",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497657,
+  "bounds": {
+    "minlat": -12.0694019,
+    "minlon": -77.1621501,
+    "maxlat": -12.0692541,
+    "maxlon": -77.1619978
+  },
+  "geometry": [
+    { "lat": -12.0692541, "lon": -77.1620642 },
+    { "lat": -12.0693251, "lon": -77.1621501 },
+    { "lat": -12.0694019, "lon": -77.1620837 },
+    { "lat": -12.0693309, "lon": -77.1619978 },
+    { "lat": -12.0692541, "lon": -77.1620642 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "489",
+    "addr:street": "Jirón More",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 537497658,
+  "bounds": {
+    "minlat": -12.0711276,
+    "minlon": -77.1649623,
+    "maxlat": -12.0710178,
+    "maxlon": -77.1648613
+  },
+  "geometry": [
+    { "lat": -12.0711276, "lon": -77.1649206 },
+    { "lat": -12.0710765, "lon": -77.1648613 },
+    { "lat": -12.0710178, "lon": -77.1648999 },
+    { "lat": -12.0710744, "lon": -77.1649623 },
+    { "lat": -12.0711276, "lon": -77.1649206 }
+  ],
+  "tags": {
+    "addr:district": "La Punta",
+    "addr:housenumber": "550",
+    "addr:street": "Jirón Saenz Peña",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 604061631,
+  "bounds": {
+    "minlat": -12.0739542,
+    "minlon": -77.1650053,
+    "maxlat": -12.0737913,
+    "maxlon": -77.1649610
+  },
+  "geometry": [
+    { "lat": -12.0737913, "lon": -77.1649610 },
+    { "lat": -12.0738124, "lon": -77.1649819 },
+    { "lat": -12.0738380, "lon": -77.1649968 },
+    { "lat": -12.0738664, "lon": -77.1650046 },
+    { "lat": -12.0738906, "lon": -77.1650053 },
+    { "lat": -12.0739144, "lon": -77.1650009 },
+    { "lat": -12.0739353, "lon": -77.1649926 },
+    { "lat": -12.0739542, "lon": -77.1649804 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Malecón Pardo",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604083322,
+  "bounds": {
+    "minlat": -12.0677722,
+    "minlon": -77.1577522,
+    "maxlat": -12.0664704,
+    "maxlon": -77.1546703
+  },
+  "geometry": [
+    { "lat": -12.0664704, "lon": -77.1546703 },
+    { "lat": -12.0664853, "lon": -77.1547341 },
+    { "lat": -12.0666877, "lon": -77.1556239 },
+    { "lat": -12.0667146, "lon": -77.1557167 },
+    { "lat": -12.0667403, "lon": -77.1557901 },
+    { "lat": -12.0668462, "lon": -77.1560516 },
+    { "lat": -12.0669734, "lon": -77.1563288 },
+    { "lat": -12.0671658, "lon": -77.1566644 },
+    { "lat": -12.0672890, "lon": -77.1568550 },
+    { "lat": -12.0673246, "lon": -77.1569045 },
+    { "lat": -12.0677281, "lon": -77.1574283 },
+    { "lat": -12.0677722, "lon": -77.1575244 },
+    { "lat": -12.0677701, "lon": -77.1575894 },
+    { "lat": -12.0677478, "lon": -77.1576550 },
+    { "lat": -12.0676975, "lon": -77.1577522 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Almirante Miguel Grau",
+    "name:en": "Miguel Grau Avenue",
+    "name:es": "Avenida Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604083323,
+  "bounds": {
+    "minlat": -12.0665783,
+    "minlon": -77.1546703,
+    "maxlat": -12.0664704,
+    "maxlon": -77.1546378
+  },
+  "geometry": [
+    { "lat": -12.0664704, "lon": -77.1546703 },
+    { "lat": -12.0665783, "lon": -77.1546378 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Roca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604095368,
+  "bounds": {
+    "minlat": -12.0662400,
+    "minlon": -77.1547827,
+    "maxlat": -12.0662120,
+    "maxlon": -77.1547136
+  },
+  "geometry": [
+    { "lat": -12.0662120, "lon": -77.1547136 },
+    { "lat": -12.0662400, "lon": -77.1547827 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Ucayali",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604095369,
+  "bounds": {
+    "minlat": -12.0665882,
+    "minlon": -77.1557708,
+    "maxlat": -12.0661515,
+    "maxlon": -77.1548280
+  },
+  "geometry": [
+    { "lat": -12.0661515, "lon": -77.1548280 },
+    { "lat": -12.0665882, "lon": -77.1557708 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Ucayali",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604095371,
+  "bounds": {
+    "minlat": -12.0663415,
+    "minlon": -77.1536164,
+    "maxlat": -12.0662424,
+    "maxlon": -77.1535858
+  },
+  "geometry": [
+    { "lat": -12.0662424, "lon": -77.1536164 },
+    { "lat": -12.0663415, "lon": -77.1535858 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Calle Chanchamayo",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 604095372,
+  "bounds": {
+    "minlat": -12.0664704,
+    "minlon": -77.1546703,
+    "maxlat": -12.0662424,
+    "maxlon": -77.1536164
+  },
+  "geometry": [
+    { "lat": -12.0662424, "lon": -77.1536164 },
+    { "lat": -12.0662522, "lon": -77.1536699 },
+    { "lat": -12.0664542, "lon": -77.1546045 },
+    { "lat": -12.0664704, "lon": -77.1546703 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Almirante Miguel Grau",
+    "name:en": "Miguel Grau Avenue",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 637642758,
+  "bounds": {
+    "minlat": -12.0638785,
+    "minlon": -77.1530357,
+    "maxlat": -12.0636657,
+    "maxlon": -77.1527567
+  },
+  "geometry": [
+    { "lat": -12.0636657, "lon": -77.1527567 },
+    { "lat": -12.0636780, "lon": -77.1527739 },
+    { "lat": -12.0638785, "lon": -77.1530357 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Gamarrita Chica"
+  }
+},
+{
+  "type": "way",
+  "id": 637655565,
+  "bounds": {
+    "minlat": -12.0707143,
+    "minlon": -77.1596434,
+    "maxlat": -12.0692381,
+    "maxlon": -77.1584849
+  },
+  "geometry": [
+    { "lat": -12.0692381, "lon": -77.1584849 },
+    { "lat": -12.0692657, "lon": -77.1585064 },
+    { "lat": -12.0692862, "lon": -77.1585218 },
+    { "lat": -12.0699919, "lon": -77.1590843 },
+    { "lat": -12.0700458, "lon": -77.1591233 },
+    { "lat": -12.0704185, "lon": -77.1594210 },
+    { "lat": -12.0705689, "lon": -77.1595411 },
+    { "lat": -12.0706677, "lon": -77.1596200 },
+    { "lat": -12.0707143, "lon": -77.1596434 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "name": "Malecón Wiese",
+    "width": "6"
+  }
+},
+{
+  "type": "way",
+  "id": 637944578,
+  "bounds": {
+    "minlat": -12.0705480,
+    "minlon": -77.1614766,
+    "maxlat": -12.0698384,
+    "maxlon": -77.1608919
+  },
+  "geometry": [
+    { "lat": -12.0705480, "lon": -77.1608919 },
+    { "lat": -12.0704910, "lon": -77.1609388 },
+    { "lat": -12.0698886, "lon": -77.1614353 },
+    { "lat": -12.0698384, "lon": -77.1614766 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Moore",
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón More",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 673017382,
+  "bounds": {
+    "minlat": -12.0673962,
+    "minlon": -77.1569045,
+    "maxlat": -12.0673246,
+    "maxlon": -77.1568537
+  },
+  "geometry": [
+    { "lat": -12.0673246, "lon": -77.1569045 },
+    { "lat": -12.0673962, "lon": -77.1568537 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Zela"
+  }
+},
+{
+  "type": "way",
+  "id": 673017383,
+  "bounds": {
+    "minlat": -12.0668665,
+    "minlon": -77.1572149,
+    "maxlat": -12.0668178,
+    "maxlon": -77.1571799
+  },
+  "geometry": [
+    { "lat": -12.0668178, "lon": -77.1572149 },
+    { "lat": -12.0668665, "lon": -77.1571799 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Zela"
+  }
+},
+{
+  "type": "way",
+  "id": 1091296293,
+  "bounds": {
+    "minlat": -12.0718520,
+    "minlon": -77.1655076,
+    "maxlat": -12.0717722,
+    "maxlon": -77.1654401
+  },
+  "geometry": [
+    { "lat": -12.0717722, "lon": -77.1655076 },
+    { "lat": -12.0717860, "lon": -77.1654959 },
+    { "lat": -12.0718520, "lon": -77.1654401 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Calle Medina",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096367016,
+  "bounds": {
+    "minlat": -12.0660182,
+    "minlon": -77.1527353,
+    "maxlat": -12.0654298,
+    "maxlon": -77.1525761
+  },
+  "geometry": [
+    { "lat": -12.0660182, "lon": -77.1525761 },
+    { "lat": -12.0659809, "lon": -77.1525862 },
+    { "lat": -12.0657487, "lon": -77.1526490 },
+    { "lat": -12.0654298, "lon": -77.1527353 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Titicaca",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096380007,
+  "bounds": {
+    "minlat": -12.0655126,
+    "minlon": -77.1551964,
+    "maxlat": -12.0648670,
+    "maxlon": -77.1539828
+  },
+  "geometry": [
+    { "lat": -12.0648670, "lon": -77.1539828 },
+    { "lat": -12.0648921, "lon": -77.1540445 },
+    { "lat": -12.0651212, "lon": -77.1544832 },
+    { "lat": -12.0654825, "lon": -77.1551433 },
+    { "lat": -12.0655126, "lon": -77.1551964 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096380008,
+  "bounds": {
+    "minlat": -12.0649175,
+    "minlon": -77.1539703,
+    "maxlat": -12.0641273,
+    "maxlon": -77.1519679
+  },
+  "geometry": [
+    { "lat": -12.0649175, "lon": -77.1539703 },
+    { "lat": -12.0648670, "lon": -77.1538445 },
+    { "lat": -12.0647451, "lon": -77.1535347 },
+    { "lat": -12.0647061, "lon": -77.1534349 },
+    { "lat": -12.0645248, "lon": -77.1529802 },
+    { "lat": -12.0641515, "lon": -77.1520282 },
+    { "lat": -12.0641273, "lon": -77.1519679 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Agustín Gamarra",
+    "name:en": "Agustín Gamarra Avenue",
+    "name:es": "Avenida Agustín Gamarra",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1148600666,
+  "bounds": {
+    "minlat": -12.0673716,
+    "minlon": -77.1582118,
+    "maxlat": -12.0673585,
+    "maxlon": -77.1580640
+  },
+  "geometry": [
+    { "lat": -12.0673585, "lon": -77.1580640 },
+    { "lat": -12.0673588, "lon": -77.1581210 },
+    { "lat": -12.0673716, "lon": -77.1582118 }
+  ],
+  "tags": {
+    "alt_name": "Jirón Bolognesi",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Coronel Bolognesi",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1154164811,
+  "bounds": {
+    "minlat": -12.0735385,
+    "minlon": -77.1521047,
+    "maxlat": -12.0668883,
+    "maxlon": -77.1252799
+  },
+  "geometry": [
+    { "lat": -12.0735385, "lon": -77.1252799 },
+    { "lat": -12.0729109, "lon": -77.1266784 },
+    { "lat": -12.0719654, "lon": -77.1288844 },
+    { "lat": -12.0710810, "lon": -77.1310568 },
+    { "lat": -12.0705190, "lon": -77.1325540 },
+    { "lat": -12.0700579, "lon": -77.1339216 },
+    { "lat": -12.0695016, "lon": -77.1357224 },
+    { "lat": -12.0690231, "lon": -77.1374732 },
+    { "lat": -12.0686629, "lon": -77.1390058 },
+    { "lat": -12.0683112, "lon": -77.1405856 },
+    { "lat": -12.0680490, "lon": -77.1418677 },
+    { "lat": -12.0679279, "lon": -77.1426428 },
+    { "lat": -12.0678328, "lon": -77.1434033 },
+    { "lat": -12.0677233, "lon": -77.1444673 },
+    { "lat": -12.0676397, "lon": -77.1456285 },
+    { "lat": -12.0675954, "lon": -77.1462121 },
+    { "lat": -12.0675244, "lon": -77.1470138 },
+    { "lat": -12.0674005, "lon": -77.1481515 },
+    { "lat": -12.0671382, "lon": -77.1503443 },
+    { "lat": -12.0669076, "lon": -77.1519123 },
+    { "lat": -12.0668883, "lon": -77.1520857 },
+    { "lat": -12.0669193, "lon": -77.1521047 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "foot": "designated",
+    "highway": "cycleway",
+    "name": "Ciclovía Costa Verde",
+    "segregated": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1158758780,
+  "bounds": {
+    "minlat": -12.0718520,
+    "minlon": -77.1654401,
+    "maxlat": -12.0713422,
+    "maxlon": -77.1648011
+  },
+  "geometry": [
+    { "lat": -12.0713422, "lon": -77.1648011 },
+    { "lat": -12.0717939, "lon": -77.1653669 },
+    { "lat": -12.0718520, "lon": -77.1654401 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Jirón Comandante Fanning",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1158758781,
+  "bounds": {
+    "minlat": -12.0702333,
+    "minlon": -77.1634193,
+    "maxlat": -12.0696934,
+    "maxlon": -77.1627350
+  },
+  "geometry": [
+    { "lat": -12.0702333, "lon": -77.1634193 },
+    { "lat": -12.0696934, "lon": -77.1627350 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Comandante Fanning",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1183562659,
+  "bounds": {
+    "minlat": -12.0662424,
+    "minlon": -77.1536164,
+    "maxlat": -12.0630775,
+    "maxlon": -77.1414032
+  },
+  "geometry": [
+    { "lat": -12.0630775, "lon": -77.1414032 },
+    { "lat": -12.0634275, "lon": -77.1424546 },
+    { "lat": -12.0634498, "lon": -77.1425288 },
+    { "lat": -12.0634954, "lon": -77.1426807 },
+    { "lat": -12.0635120, "lon": -77.1427456 },
+    { "lat": -12.0638439, "lon": -77.1439898 },
+    { "lat": -12.0639780, "lon": -77.1445261 },
+    { "lat": -12.0641442, "lon": -77.1451905 },
+    { "lat": -12.0641607, "lon": -77.1452523 },
+    { "lat": -12.0641799, "lon": -77.1453244 },
+    { "lat": -12.0642993, "lon": -77.1457819 },
+    { "lat": -12.0645114, "lon": -77.1465414 },
+    { "lat": -12.0645335, "lon": -77.1466127 },
+    { "lat": -12.0645546, "lon": -77.1466929 },
+    { "lat": -12.0646438, "lon": -77.1470286 },
+    { "lat": -12.0647866, "lon": -77.1475654 },
+    { "lat": -12.0648749, "lon": -77.1478977 },
+    { "lat": -12.0650698, "lon": -77.1486305 },
+    { "lat": -12.0651998, "lon": -77.1491193 },
+    { "lat": -12.0652726, "lon": -77.1493928 },
+    { "lat": -12.0654354, "lon": -77.1500018 },
+    { "lat": -12.0655935, "lon": -77.1506298 },
+    { "lat": -12.0656684, "lon": -77.1509402 },
+    { "lat": -12.0657823, "lon": -77.1514541 },
+    { "lat": -12.0658046, "lon": -77.1515498 },
+    { "lat": -12.0660182, "lon": -77.1525761 },
+    { "lat": -12.0660286, "lon": -77.1526245 },
+    { "lat": -12.0661422, "lon": -77.1531504 },
+    { "lat": -12.0662009, "lon": -77.1534182 },
+    { "lat": -12.0662424, "lon": -77.1536164 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "45",
+    "name": "Avenida Almirante Miguel Grau",
+    "name:en": "Miguel Grau Avenue",
+    "name:es": "Avenida Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1183562660,
+  "bounds": {
+    "minlat": -12.0656825,
+    "minlon": -77.1506298,
+    "maxlat": -12.0655935,
+    "maxlon": -77.1505857
+  },
+  "geometry": [
+    { "lat": -12.0656825, "lon": -77.1505857 },
+    { "lat": -12.0655935, "lon": -77.1506298 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Fanning",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1187058983,
+  "bounds": {
+    "minlat": -12.0732448,
+    "minlon": -77.1642680,
+    "maxlat": -12.0729978,
+    "maxlon": -77.1639542
+  },
+  "geometry": [
+    { "lat": -12.0732448, "lon": -77.1642680 },
+    { "lat": -12.0729978, "lon": -77.1639542 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Avenida Almirante Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1187058984,
+  "bounds": {
+    "minlat": -12.0729978,
+    "minlon": -77.1639542,
+    "maxlat": -12.0727470,
+    "maxlon": -77.1636358
+  },
+  "geometry": [
+    { "lat": -12.0729978, "lon": -77.1639542 },
+    { "lat": -12.0728003, "lon": -77.1637033 },
+    { "lat": -12.0727470, "lon": -77.1636358 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Avenida Almirante Miguel Grau",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "left;through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 1187058985,
+  "bounds": {
+    "minlat": -12.0728564,
+    "minlon": -77.1648540,
+    "maxlat": -12.0725347,
+    "maxlon": -77.1645877
+  },
+  "geometry": [
+    { "lat": -12.0725347, "lon": -77.1648540 },
+    { "lat": -12.0728564, "lon": -77.1645877 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Jirón Medina",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1192608941,
+  "bounds": {
+    "minlat": -12.0664194,
+    "minlon": -77.1535858,
+    "maxlat": -12.0663415,
+    "maxlon": -77.1529871
+  },
+  "geometry": [
+    { "lat": -12.0663415, "lon": -77.1535858 },
+    { "lat": -12.0663819, "lon": -77.1532995 },
+    { "lat": -12.0664194, "lon": -77.1529871 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Calle Loreto",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1198817258,
+  "bounds": {
+    "minlat": -12.0654298,
+    "minlon": -77.1529802,
+    "maxlat": -12.0645248,
+    "maxlon": -77.1527353
+  },
+  "geometry": [
+    { "lat": -12.0654298, "lon": -77.1527353 },
+    { "lat": -12.0651441, "lon": -77.1528126 },
+    { "lat": -12.0648834, "lon": -77.1528832 },
+    { "lat": -12.0645248, "lon": -77.1529802 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Titicaca",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1199242452,
+  "bounds": {
+    "minlat": -12.0649948,
+    "minlon": -77.1516563,
+    "maxlat": -12.0647606,
+    "maxlon": -77.1510630
+  },
+  "geometry": [
+    { "lat": -12.0647606, "lon": -77.1510630 },
+    { "lat": -12.0649948, "lon": -77.1516563 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Ucayali",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1205276902,
+  "bounds": {
+    "minlat": -12.0664380,
+    "minlon": -77.1529871,
+    "maxlat": -12.0664194,
+    "maxlon": -77.1528243
+  },
+  "geometry": [
+    { "lat": -12.0664380, "lon": -77.1528243 },
+    { "lat": -12.0664194, "lon": -77.1529871 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Calle Loreto",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1337733811,
+  "bounds": {
+    "minlat": -12.0655126,
+    "minlon": -77.1556712,
+    "maxlat": -12.0646834,
+    "maxlon": -77.1551964
+  },
+  "geometry": [
+    { "lat": -12.0646834, "lon": -77.1556712 },
+    { "lat": -12.0647130, "lon": -77.1556542 },
+    { "lat": -12.0647630, "lon": -77.1556255 },
+    { "lat": -12.0648293, "lon": -77.1555876 },
+    { "lat": -12.0648652, "lon": -77.1555652 },
+    { "lat": -12.0649443, "lon": -77.1555203 },
+    { "lat": -12.0655126, "lon": -77.1551964 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "Calle Roca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1342952032,
+  "bounds": {
+    "minlat": -12.0676975,
+    "minlon": -77.1579456,
+    "maxlat": -12.0674283,
+    "maxlon": -77.1577522
+  },
+  "geometry": [
+    { "lat": -12.0676975, "lon": -77.1577522 },
+    { "lat": -12.0674533, "lon": -77.1579277 },
+    { "lat": -12.0674283, "lon": -77.1579456 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "name": "Calle Valle",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1343454964,
+  "bounds": {
+    "minlat": -12.0658900,
+    "minlon": -77.1515498,
+    "maxlat": -12.0658046,
+    "maxlon": -77.1515284
+  },
+  "geometry": [
+    { "lat": -12.0658046, "lon": -77.1515498 },
+    { "lat": -12.0658900, "lon": -77.1515284 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "tertiary",
+    "maxspeed": "30",
+    "name": "Avenida Estados Unidos",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1343454965,
+  "bounds": {
+    "minlat": -12.0661149,
+    "minlon": -77.1525761,
+    "maxlat": -12.0660182,
+    "maxlon": -77.1525499
+  },
+  "geometry": [
+    { "lat": -12.0661149, "lon": -77.1525499 },
+    { "lat": -12.0660182, "lon": -77.1525761 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "residential",
+    "maxspeed": "30",
+    "name": "Calle Titicaca",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}
