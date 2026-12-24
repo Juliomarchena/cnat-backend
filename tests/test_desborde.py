@@ -21,12 +21,14 @@ ok("con dos puertos no se calcula", de.sobre_marea(M, niv(0.2, ["call", "chan"])
 ok("los datos viejos no cuentan", de.sobre_marea(M, niv(0.2, ["call", "chan", "paita"]), A + timedelta(days=5)) is None)
 ini = datetime(2026, 12, 23, 5, tzinfo=timezone.utc)
 olas = lambda k, g: {p: [(x["subida"] + k, g)] * 24 for p, x in M["puertos"].items()}
-c, f = de.pronostico(M, s, olas(0, 1.0), ini), de.pronostico(M, s, olas(0.4, 1.8), ini)
+C, F = de.pronostico(M, s, olas(0, 1.0), ini), de.pronostico(M, s, olas(0.4, 1.8), ini)
+c, f = C["dias"], F["dias"]
+ok("144 horas y su máximo es el del día", all(len(F["horas"][p]) == 144 and max(F["horas"][p][24:48]) == f[p][1][0] for p in f))
 ok("más ola, más índice", all(b[0] > a[0] for p in c for a, b in zip(c[p], f[p])))
 ok("seis días y la hora dentro de su ventana", all(len(v) == 6 and all(a <= k <= b for _, _, k, a, b, _ in v) for v in f.values()))
-ok("mar tranquilo y nivel normal: nada", all(x[1] == 0 for v in de.pronostico(M, {p: -0.2 for p in s}, olas(-0.2, 0.8), ini).values() for x in v))
+ok("mar tranquilo y nivel normal: nada", all(x[1] == 0 for v in de.pronostico(M, {p: -0.2 for p in s}, olas(-0.2, 0.8), ini)["dias"].values() for x in v))
 o = olas(0, 1.0); o["call"][5] = None
-ok("un tramo sin olas deja ese día sin dato", de.pronostico(M, s, o, ini)["call"][1] is None)
+ok("un tramo sin olas deja ese día sin dato", de.pronostico(M, s, o, ini)["dias"]["call"][1] is None and de.pronostico(M, s, o, ini)["horas"]["call"][30] is None)
 ok("rechaza marea absurda", rechaza(lambda m: m["puertos"]["call"].update(z0=90)) and rechaza(lambda m: m["puertos"]["call"]["ondas"].pop()))
 ok("sin altura no rompe", de.subida({"SWELL1": None, "SWPER1": 12}) == 0)
 sys.exit(malas > 0)

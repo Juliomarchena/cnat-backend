@@ -64,10 +64,11 @@ def sobre_marea(m, niveles, ahora):
 
 def pronostico(m, sobre, olas, inicio):
     """sobre: {puerto: metros}; olas: {puerto: [(subida, agitación) o None, cada 6 horas desde la 1 a. m. de inicio]}; inicio: 0 h de Lima.
-    → {puerto: [por día: [índice, nivel 0-2, hora del máximo, desde, hasta, cm sobre su marea alta habitual] o None]}"""
-    r = {}
+    → {"dias": {puerto: [por día: [índice, nivel 0-2, hora del máximo, desde, hasta, cm sobre su marea alta habitual] o None]},
+       "horas": {puerto: [índice de cada hora desde inicio, o None]}}"""
+    r, horas = {}, {}
     for p, x in m["puertos"].items():
-        o, dias = olas.get(p) or [], []
+        o, dias, horas[p] = olas.get(p) or [], [], []
         for d in range(len(o) // 4):
             h = []
             for k in range(24):
@@ -80,6 +81,7 @@ def pronostico(m, sobre, olas, inicio):
                 s, g = (u[j] + (w[j] - u[j]) * f for j in (0, 1))
                 n = marea(m, p, inicio + i * HORA) + sobre[p] - x["maximo"]
                 h.append((n + 0.5 * (s - x["subida"]) + 0.2 * math.log(max(0.2, g)), n))
+            horas[p] += [round(v, 2) for v, _ in h] if len(h) == 24 else [None] * 24
             if len(h) < 24:
                 dias.append(None)
                 continue
@@ -92,4 +94,4 @@ def pronostico(m, sobre, olas, inicio):
                 b += 1
             dias.append([v, sum(v >= l for l in LIMITES), k, a, b, round(h[k][1] * 100)])
         r[p] = dias
-    return r
+    return {"dias": r, "horas": horas}
