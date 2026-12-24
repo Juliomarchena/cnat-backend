@@ -1,17 +1,13 @@
-import os,requests,json; os.makedirs('out',exist_ok=True); L=open('out/log.txt','w')
-def log(*a): print(*a); print(*a,file=L,flush=True)
-r=requests.get('https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp000fjta&format=geojson',timeout=60); log(r.status_code); P=r.json()['properties']['products']; log(list(P))
-for k in P.get('finite-fault',[]):
-    log(k['properties'])
-    for n,c in k['contents'].items(): 
-        if n.endswith(('.param','.fsp','.inp','.geojson')): t=requests.get(c['url'],timeout=60).text; open('out/ff_'+n.replace('/','_'),'w').write(t); log(n,len(t))
-for y,m in ((1966,10),(1974,10),(2007,8)):
-    u=f'https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?minYear={y}&maxYear={y}&country=PERU'
-    r=requests.get(u,timeout=60); log(y,r.status_code)
-    if r.ok:
-        for e in r.json().get('items',[]):
-            log(e.get('id'),e.get('year'),e.get('month'),e.get('eqMagnitude'),e.get('locationName'))
-            q=requests.get(f"https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events/{e['id']}/runups?itemsPerPage=200",timeout=60)
-            if q.ok:
-                for x in q.json().get('items',[]):
-                    if x.get('country')=='PERU': log('  ',x.get('locationName'),x.get('runupHt'),x.get('typeMeasurementId'),x.get('firstMotion'),'viaje',x.get('travHours'),x.get('travMins'),'periodo',x.get('period'),'dist',x.get('runupHoriz'))
+import os,requests,json,time; os.makedirs('out',exist_ok=True); L=open('out/log.txt','w')
+UA={'User-Agent':'mapa-vista-previa/1.0'}
+q='[out:json][timeout:90];(nwr["addr:housenumber"](-12.081,-77.174,-12.062,-77.150);way[highway][name](-12.081,-77.174,-12.062,-77.150);nwr[name~"Escuela Naval",i](-12.081,-77.174,-12.062,-77.150););out tags geom;'
+for u in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+    try:
+        r=requests.post(u,data={'data':q},timeout=120,headers=UA)
+        if r.ok: open('out/osm.json','w').write(r.text); L.write('ok\n'); break
+        L.write(f'{r.status_code}\n')
+    except Exception as e: L.write(str(e)+'\n')
+A=['Saenz Peña 275','Saenz Peña 285','Saenz Peña 400','Larco 151','Arrieta 295','Arrieta 320','Arrieta 492','Bolognesi 508','Bolognesi 100','Bolognesi 1100','Teniente Palacios 375','Ferre 460','Figueredo 470','More 496','Tarapaca 155','Tarapaca 288','Elias Aguirre 155']
+for a in A:
+    r=requests.get('https://nominatim.openstreetmap.org/search',params=dict(q=a+', La Punta, Callao, Peru',format='json',limit=2,viewbox='-77.174,-12.062,-77.150,-12.081',bounded=1),headers=UA,timeout=60)
+    L.write(a+' '+json.dumps([(x['lat'],x['lon'],x['display_name'][:80],x['type']) for x in (r.json() if r.ok else [])],ensure_ascii=False)+'\n'); time.sleep(1.2)
