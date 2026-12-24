@@ -1,5 +1,5 @@
 """
-desborde.py — v1.0
+desborde.py — v1.1
 CNAT · ¿A qué hora podría salirse el mar en cada puerto? Junta la marea alta con la ola larga. MICROHELP © 2026
 
 El mar se sale cuando coinciden tres cosas: marea alta, mar más alto de lo normal (El Niño) y ola larga. Por separado casi nunca basta.
@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 from olas_costa import TRENES
 
-LIMITES = (0.45, 0.55)               # metros: podría salirse / es probable (criterio de OceanWatch, no es oficial)
+LIMITES = (0.45, 0.55)               # metros: podría salirse / es probable. Son los iniciales: cada domingo aprenden del registro de desbordes
 T0      = datetime(2026, 7, 1, tzinfo=timezone.utc)
 HORA    = timedelta(hours=1)
 
@@ -62,7 +62,14 @@ def sobre_marea(m, niveles, ahora):
     return {p: d.get(p, c + x["comun"]) for p, x in m["puertos"].items()}
 
 
-def pronostico(m, sobre, olas, inicio):
+def revisar_limites(l):
+    if not (isinstance(l, (list, tuple)) and len(l) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in l)
+            and 0.3 <= l[0] <= 0.7 and l[0] + 0.04 <= l[1] <= 0.9):
+        raise ValueError("límites de desborde")
+    return tuple(l)
+
+
+def pronostico(m, sobre, olas, inicio, limites=LIMITES):
     """sobre: {puerto: metros}; olas: {puerto: [(subida, agitación) o None, cada 6 horas desde la 1 a. m. de inicio]}; inicio: 0 h de Lima.
     → {"dias": {puerto: [por día: [índice, nivel 0-2, hora del máximo, desde, hasta, cm sobre su marea alta habitual] o None]},
        "horas": {puerto: [índice de cada hora desde inicio, o None]}}"""
@@ -88,10 +95,10 @@ def pronostico(m, sobre, olas, inicio):
             k = max(range(24), key=lambda j: h[j][0])
             v = round(h[k][0], 2)
             a = b = k
-            while v >= LIMITES[0] and a > 0 and h[a - 1][0] >= LIMITES[0] - 0.05:
+            while v >= limites[0] and a > 0 and h[a - 1][0] >= limites[0] - 0.05:
                 a -= 1
-            while v >= LIMITES[0] and b < 23 and h[b + 1][0] >= LIMITES[0] - 0.05:
+            while v >= limites[0] and b < 23 and h[b + 1][0] >= limites[0] - 0.05:
                 b += 1
-            dias.append([v, sum(v >= l for l in LIMITES), k, a, b, round(h[k][1] * 100)])
+            dias.append([v, sum(v >= l for l in limites), k, a, b, round(h[k][1] * 100)])
         r[p] = dias
-    return {"dias": r, "horas": horas}
+    return {"dias": r, "horas": horas, "limites": list(limites)}

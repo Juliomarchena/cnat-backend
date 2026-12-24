@@ -31,4 +31,9 @@ o = olas(0, 1.0); o["call"][5] = None
 ok("un tramo sin olas deja ese día sin dato", de.pronostico(M, s, o, ini)["dias"]["call"][1] is None and de.pronostico(M, s, o, ini)["horas"]["call"][30] is None)
 ok("rechaza marea absurda", rechaza(lambda m: m["puertos"]["call"].update(z0=90)) and rechaza(lambda m: m["puertos"]["call"]["ondas"].pop()))
 ok("sin altura no rompe", de.subida({"SWELL1": None, "SWPER1": 12}) == 0)
+def malo(l):
+    try: de.revisar_limites(l); return False
+    except ValueError: return True
+ok("límites absurdos no entran", malo([0.1, 0.5]) and malo([0.5, 0.5]) and malo(["a", 1]) and malo(None) and de.revisar_limites([0.47, 0.54]) == (0.47, 0.54))
+ok("con límites más altos hay menos avisos", sum(x[1] > 0 for v in de.pronostico(M, s, olas(0.1, 1.2), ini, (0.69, 0.8))["dias"].values() for x in v) < sum(x[1] > 0 for v in de.pronostico(M, s, olas(0.1, 1.2), ini, (0.3, 0.4))["dias"].values() for x in v))
 sys.exit(malas > 0)

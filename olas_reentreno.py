@@ -1,5 +1,5 @@
 """
-olas_reentreno.py — v1.1
+olas_reentreno.py — v1.2
 CNAT · Reentrenamiento semanal del pronóstico de oleaje con olas medidas por satélite. MICROHELP © 2026
 Solo corre en GitHub Actions (.github/workflows/olas_reentreno.yml): usa bibliotecas que no caben en Render.
 
@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from desborde import revisar_limites
 from olas_costa import LIMITES as LIM_COSTA, NORTE, PUERTOS as PUERTOS_COSTA, RASGOS, agitacion, revisar_costa, trenes
 from olas_modelo import CELDAS, ZONAS, predecir, revisar
 
@@ -224,6 +225,45 @@ def costa_nueva(noaa, desde):
     return m[(m.horas >= 2) & m.p.isin(PUERTOS_COSTA)].merge(noaa, on=["p", "t"])[["l", "p", "t", "hf", *RASGOS]]
 
 
+# ─── Límites de «¿Podría salirse el mar?» ───
+
+RIESGO = (0.10, 0.20)          # amarillo: ese día el riesgo llega a 1 de cada 10; rojo: a 1 de cada 5 (y de ahí sube)
+
+
+def aprender_limites(h, registro, vigentes):
+    """h: pronóstico de tres días antes [p, dia, s]; registro: [[puerto, desde, hasta]]. Curva logística: qué tan seguido se salió el mar con
+    cada índice. Solo cuentan los puertos con algún desborde registrado: en los demás no se sabe si no pasó o si nadie lo anotó.
+    Se mueven como mucho 3 cm por semana, y solo si no dejan de ver un desborde que hoy se ve ni marcan muchos más días."""
+    from scipy.optimize import minimize
+    ps = {p for p, _, _ in registro}
+    d  = h[h.p.isin(ps)].reset_index(drop=True)
+    d["ep"] = -1
+    for i, (p, a, b) in enumerate(registro):
+        d.loc[(d.p == p) & (d.dia >= pd.Timestamp(a)) & (d.dia <= pd.Timestamp(b)), "ep"] = i
+    y = (d.ep >= 0).astype(float).values
+    n = d[d.ep >= 0].ep.nunique()
+    if n < 6:
+        return vigentes, {"episodios": int(n), "motivo": "pocos desbordes registrados"}
+    x = d.s.values - 0.5
+    b = minimize(lambda b: (np.logaddexp(0, b[0] + b[1] * x) - y * (b[0] + b[1] * x)).sum() + 0.5 * ((b[1] - 15) / 8) ** 2, [-1.0, 10.0]).x
+    mov = lambda v, a: round(float(min(a + 0.03, max(a - 0.03, v))), 3)
+    nuevos = [mov(0.5 + (float(np.log(q / (1 - q))) - b[0]) / b[1], a) for q, a in zip(RIESGO, vigentes)]
+    nuevos[1] = max(nuevos[1], round(nuevos[0] + 0.05, 3))
+    cuenta = lambda l: {"dias_amarillo": int((d.s >= l[0]).sum()), "dias_rojo": int((d.s >= l[1]).sum()),
+                        "episodios_vistos": int(d[(d.ep >= 0) & (d.s >= l[0])].ep.nunique()), "rojo_ciertos": int(((d.s >= l[1]) & (y > 0)).sum())}
+    antes, desp = cuenta(vigentes), cuenta(nuevos)
+    gana = desp["episodios_vistos"] >= antes["episodios_vistos"] and desp["dias_amarillo"] <= 1.15 * antes["dias_amarillo"] + 1
+    return (revisar_limites(nuevos) if gana else vigentes), {"episodios": int(n), "gana": bool(gana), "antes": antes, "nuevos": desp, "limites_nuevos": nuevos}
+
+
+def salida_nueva(desde):
+    import httpx
+    r = httpx.get(os.environ["BACKEND_URL"] + "/api/olas/desbordes", params={"desde": desde.isoformat()}, headers=pase(), timeout=90)
+    r.raise_for_status()
+    j = r.json()
+    return j["registro"], pd.DataFrame(j["pronosticos"], columns=["p", "dia", "s"]).astype({"s": float}).assign(dia=lambda x: pd.to_datetime(x.dia))
+
+
 def main(carpeta):
     hoy    = datetime.now(timezone.utc).date()
     pares  = pd.read_csv(f"{carpeta}/pares.csv.gz", parse_dates=["v", "t"])
@@ -258,19 +298,30 @@ def main(carpeta):
             c1.to_csv(f"{carpeta}/costa.csv.gz", index=False)
     except Exception as e:
         fila["error_costa"] = repr(e)[:200]
+    # los límites del aviso de desborde: si falla, se entregan los que ya estaban
+    limites = revisar_limites(json.load(open(f"{carpeta}/limites.json", encoding="utf-8")))
+    try:
+        registro, s1 = salida_nueva(desde)
+        s0 = pd.read_csv(f"{carpeta}/salida.csv.gz", parse_dates=["dia"])
+        s1 = pd.concat([s1[s1.dia < pd.Timestamp(hoy)], s0]).drop_duplicates(["p", "dia"]).sort_values(["dia", "p"]).reset_index(drop=True)
+        limites, med["desborde"] = aprender_limites(s1, registro, limites)
+        s1.to_csv(f"{carpeta}/salida.csv.gz", index=False)
+        json.dump(list(limites), open(f"{carpeta}/limites.json", "w", encoding="utf-8"))
+    except Exception as e:
+        fila["error_desborde"] = repr(e)[:200]
     print(json.dumps({**fila, **med}, ensure_ascii=False))
     for n, m in (("modelo", usar), ("modelo_costa", costa)):
         json.dump(m, open(f"{carpeta}/{n}.json", "w", encoding="utf-8"), indent=1)
     with open(f"{carpeta}/historial.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps({**fila, "version": usar["version"], "costa_version": costa["version"], **med}) + "\n")
-    entregar(usar, costa, med)
+    entregar(usar, costa, med, limites)
 
 
-def entregar(m, costa, med):
+def entregar(m, costa, med, limites):
     import httpx
     if not os.getenv("BACKEND_URL"):
         return print("sin BACKEND_URL: no se entrega")
-    r = httpx.post(os.environ["BACKEND_URL"] + "/api/olas/modelo", json={"modelo": m, "costa": costa, "medidas": med, "activo": True}, headers=pase(), timeout=90)
+    r = httpx.post(os.environ["BACKEND_URL"] + "/api/olas/modelo", json={"modelo": m, "costa": costa, "medidas": med, "activo": True, "limites": list(limites)}, headers=pase(), timeout=90)
     print("entrega:", r.status_code, r.text[:200])
     r.raise_for_status()
 

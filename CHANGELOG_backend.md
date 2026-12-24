@@ -5,6 +5,10 @@
 
 ---
 
+## [v2.10.0] — 23/12/2026 · Los límites aprenden de los desbordes reales
+- SQL `2026-12-23_registro_desbordes.sql`: tabla `desbordes` con los nueve episodios conocidos; solo un administrador activo registra o anula, y nada se borra.
+- `olas_reentreno.py` v1.2: cada domingo ajusta los límites amarillo y rojo con ese registro, como mucho 3 cm por semana y solo si no empeoran.
+
 ## [v2.9.1] — 23/12/2026
 - «¿Podría salirse el mar?» se calcula enseguida del pronóstico de olas; antes podía adelantarse tras un reinicio y quedar 15 minutos sin dato.
 

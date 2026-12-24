@@ -1,5 +1,5 @@
 """
-olas_estimacion.py — v2.2
+olas_estimacion.py — v2.3
 CNAT · Pronóstico de oleaje de OceanWatch, hoy y 5 días, por zona del litoral y tramo de 6 horas. MICROHELP © 2026
 
 Lee GFS-Wave de la NOAA (0.25°, archivo público en Amazon S3, sin clave), corrige la altura con olas_modelo.py y estima la
@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from desborde import pronostico, revisar_marea, sobre_marea, subida
+from desborde import LIMITES as LIM_DESBORDE, pronostico, revisar_limites, revisar_marea, sobre_marea, subida
 from olas_costa import LIMITES as LIM_COSTA, PUERTOS as PUERTOS_COSTA, TRENES, agitacion, rasgos, revisar_costa
 from olas_modelo import CELDAS, ZONAS, nivel, predecir, revisar
 from pase_github import solo_github
@@ -31,7 +31,7 @@ DIAS, PASO = 5, timedelta(hours=6)
 CAMPOS = ("HTSGW", "PERPW", "DIRPW")
 OTROS  = tuple(c for t in TRENES for c in t)          # trenes de olas: SWELL1, SWPER1, SWDIR1, …
 leer_json = lambda n: json.loads((Path(__file__).parent / n).read_text(encoding="utf-8"))
-_modelo = {"m": revisar(leer_json("modelo_oleaje.json")), "costa": revisar_costa(leer_json("modelo_costa.json")), "medidas": None}
+_modelo = {"m": revisar(leer_json("modelo_oleaje.json")), "costa": revisar_costa(leer_json("modelo_costa.json")), "medidas": None, "limites": LIM_DESBORDE}
 _ultima = {"clave": None, "v": None}
 _medido = {"t": None, "v": []}
 _marea  = revisar_marea(leer_json("modelo_marea.json"))
@@ -152,12 +152,14 @@ async def calcular(ahora=None):
 
 async def cargar_modelo(supabase):
     """El último modelo aprobado en la base; si no hay o viene mal, se queda el que ya estaba."""
-    f = (await asyncio.to_thread(lambda: supabase.table("wave_models").select("modelo,costa,medidas").eq("activo", True)
+    f = (await asyncio.to_thread(lambda: supabase.table("wave_models").select("modelo,costa,medidas,limites").eq("activo", True)
                                  .order("creado", desc=True).limit(1).execute())).data
     if f:
         _modelo.update(m=revisar(f[0]["modelo"]), medidas=f[0]["medidas"])
         if f[0].get("costa"):
             _modelo["costa"] = revisar_costa(f[0]["costa"])
+        if f[0].get("limites"):
+            _modelo["limites"] = revisar_limites(f[0]["limites"])
 
 
 async def actualizar_estimacion(supabase):
@@ -201,7 +203,7 @@ async def mirar_salida(supabase, ahora=None):
     s = sobre_marea(_marea, n, ahora)
     if not s:                        # sin mareógrafos suficientes no se calcula; el anterior vence solo
         return
-    d = pronostico(_marea, s, v["orilla"], datetime.fromisoformat(v["desde"]).replace(tzinfo=timezone.utc) + timedelta(hours=5))
+    d = pronostico(_marea, s, v["orilla"], datetime.fromisoformat(v["desde"]).replace(tzinfo=timezone.utc) + timedelta(hours=5), _modelo["limites"])
     nuevo = _salida.get("clave") != (v["corrida"], v["desde"])
     _salida.update(t=ahora, v=d, desde=v["desde"], clave=(v["corrida"], v["desde"]))
     if nuevo:                        # uno por corrida, para medir después cuánto acertó
@@ -241,10 +243,11 @@ async def recibir_modelo(request: Request):
     try:
         d = json.loads(crudo)
         m, costa, medidas, activo = revisar(d["modelo"]), revisar_costa(d["costa"]), dict(d["medidas"]), d["activo"] is True
+        limites = revisar_limites(d["limites"]) if d.get("limites") else None
     except (ValueError, KeyError, TypeError) as e:
         raise HTTPException(422, f"Modelo no válido: {e}")
     await asyncio.to_thread(lambda: request.app.state.supabase.table("wave_models").upsert(
-        {"version": m["version"], "modelo": m, "costa": costa, "medidas": medidas, "activo": activo}, on_conflict="version").execute())
+        {"version": m["version"], "modelo": m, "costa": costa, "medidas": medidas, "activo": activo, **({"limites": list(limites)} if limites else {})}, on_conflict="version").execute())
     logger.info(f"🌊 Modelo de oleaje {m['version']} recibido: {'en uso' if activo else 'guardado, no reemplaza al vigente'}")
     return {"version": m["version"], "activo": activo}
 
@@ -256,3 +259,19 @@ async def agitacion_medida(request: Request, desde: date):
         raise HTTPException(422, "Como mucho 90 días")
     r = await asyncio.to_thread(lambda: request.app.state.supabase.rpc("agitacion_costa", {"p_desde": desde.isoformat()}).execute())
     return r.data or []
+
+
+@router.get("/api/olas/desbordes", dependencies=[Depends(pase)], include_in_schema=False)
+async def desbordes_reales(request: Request, desde: date):
+    """Para que los límites aprendan: los desbordes registrados y lo que se pronosticó tres días antes de cada fecha"""
+    if desde < (datetime.now(timezone.utc) - timedelta(days=90)).date():
+        raise HTTPException(422, "Como mucho 90 días")
+    sb = request.app.state.supabase
+    reg, est = await asyncio.gather(
+        asyncio.to_thread(lambda: sb.table("desbordes").select("puerto,desde,hasta").eq("anulado", False).execute()),
+        asyncio.to_thread(lambda: sb.table("wave_estimates").select("desde,dias:desborde->dias").gte("desde", desde.isoformat()).not_.is_("desborde", "null").order("corrida").execute()))
+    pro = {}
+    for e in est.data or []:
+        dia = (date.fromisoformat(e["desde"]) + timedelta(days=3)).isoformat()
+        pro.update({(p, dia): d[3][0] for p, d in (e["dias"] or {}).items() if len(d) > 3 and d[3]})
+    return {"registro": [[r["puerto"], r["desde"], r["hasta"]] for r in reg.data or []], "pronosticos": [[p, d, v] for (p, d), v in pro.items()]}
