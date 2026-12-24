@@ -5,6 +5,9 @@
 
 ---
 
+## [v2.11.0] — 23/12/2026 · El registro de desbordes se llena solo
+- `noticias_desbordes.py` v1.0: dos veces al día lee la prensa peruana y anota un desborde cuando dos medios distintos lo cuentan. Nadie tiene que confirmar.
+
 ## [v2.10.0] — 23/12/2026 · Los límites aprenden de los desbordes reales
 - SQL `2026-12-23_registro_desbordes.sql`: tabla `desbordes` con los nueve episodios conocidos; solo un administrador activo registra o anula, y nada se borra.
 - `olas_reentreno.py` v1.2: cada domingo ajusta los límites amarillo y rojo con ese registro, como mucho 3 cm por semana y solo si no empeoran.
