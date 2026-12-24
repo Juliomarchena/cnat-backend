@@ -1,0 +1,5 @@
+correo 519795 100
+rpp 446120 60
+andina 19849 20
+opinion_ica 65340 10
+chimbote 35967 10
