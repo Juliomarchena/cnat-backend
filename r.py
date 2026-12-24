@@ -1,14 +1,7 @@
-import os,requests,time; os.makedirs('out',exist_ok=True); L=open('out/log.txt','w')
-def log(*a): print(*a); print(*a,file=L,flush=True)
-q='[(-12.5):1:(-11.6)][(-77.6):1:(-76.8)]'
-def baja(n,us):
-    for k in range(4):
-        for u in us:
-            try:
-                r=requests.get(u,timeout=200); log(n,r.status_code,len(r.content),u[:60])
-                if r.ok and len(r.text)>1e5: open(f'out/{n}.csv','w').write(r.text); return
-            except Exception as e: log(n,str(e)[:100])
-        time.sleep(20)
-S=['https://coastwatch.pfeg.noaa.gov/erddap/griddap/','https://upwell.pfeg.noaa.gov/erddap/griddap/','https://polarwatch.noaa.gov/erddap/griddap/']
-baja('reg',[s+'GEBCO_2020.csv?elevation[(-18):4:(-6)][(-84):4:(-74)]' for s in S])
-baja('sen',[s+'GEBCO_2020.csv?elevation[(37.9):1:(38.4)][(140.7):1:(141.7)]' for s in S])
+import os,requests,time; os.makedirs('out',exist_ok=True)
+q='''[out:json][timeout:120][bbox:-12.35,-77.25,-11.75,-76.85];(nwr[emergency=assembly_point];nwr[evacuation_route];nwr["hazard"="tsunami"];nwr["tsunami"];nwr["emergency"="evacuation_site"];nwr["information"="evacuation_plan"];relation[type=evacuation];nwr["name"~"vacuaci|tsunami",i];);out tags center;'''
+for u in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+    try:
+        r=requests.post(u,data={'data':q},timeout=150,headers={'User-Agent':'oceanwatch'}); print(r.status_code)
+        if r.ok: open('out/log.txt','w').write(r.text); break
+    except Exception as e: print(e)
