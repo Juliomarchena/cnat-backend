@@ -1,9 +1,9 @@
 """
-olas_estimacion.py — v2.1
+olas_estimacion.py — v2.2
 CNAT · Pronóstico de oleaje de OceanWatch, hoy y 5 días, por zona del litoral y tramo de 6 horas. MICROHELP © 2026
 
 Lee GFS-Wave de la NOAA (0.25°, archivo público en Amazon S3, sin clave), corrige la altura con olas_modelo.py y estima la
-agitación en la costa por la ola larga con olas_costa.py.
+agitación en la costa por la ola larga con olas_costa.py. Con la marea (desborde.py) dice a qué hora podría salirse el mar.
 El modelo se reentrena cada semana en GitHub Actions y llega por /api/olas/modelo; si no hay uno en la base, usa modelo_oleaje.json.
 Es una pieza aparte: si falla, el tablero sigue igual y la franja no se muestra. No toca la sirena ni Telegram.
 """
@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from desborde import pronostico, revisar_marea, sobre_marea, subida
 from olas_costa import LIMITES as LIM_COSTA, PUERTOS as PUERTOS_COSTA, TRENES, agitacion, rasgos, revisar_costa
 from olas_modelo import CELDAS, ZONAS, nivel, predecir, revisar
 from pase_github import solo_github
@@ -33,6 +34,8 @@ leer_json = lambda n: json.loads((Path(__file__).parent / n).read_text(encoding=
 _modelo = {"m": revisar(leer_json("modelo_oleaje.json")), "costa": revisar_costa(leer_json("modelo_costa.json")), "medidas": None}
 _ultima = {"clave": None, "v": None}
 _medido = {"t": None, "v": []}
+_marea  = revisar_marea(leer_json("modelo_marea.json"))
+_salida = {"t": None, "v": None, "desde": None}
 
 
 # ─── Lectura de la NOAA ───
@@ -114,8 +117,11 @@ def armar(horas, m, corrida, ahora):
             a = [(round(agitacion(_modelo["costa"], p, larga[i + 3][p]), 1), p) for p in puertos if p in PUERTOS_COSTA and larga[i + 3].get(p) and larga[i + 3][p][0]]
             a = max(a) if a else None
             costa[z].append(a and [a[0], sum(a[0] >= x for x in LIM_COSTA), a[1]])
+    # por puerto y tramo: cuánto sube la ola en la playa y cuánto se agita el agua. Lo usa «¿podría salirse el mar?»
+    par   = lambda p, i: (subida(horas[hora(i)][p]), agitacion(_modelo["costa"], p, larga[i + 3][p])) if larga[i + 3].get(p) and larga[i + 3][p][0] else None
+    orilla = {p: [par(p, i) for i in range(4 * (DIAS + 1))] for p in _marea["puertos"]}
     return {"corrida": corrida.isoformat(), "calculado": ahora.isoformat(), "desde": hoy.isoformat(),
-            "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas, "costa": costa}
+            "modelo": m["version"], "hasta": m["hasta"], "pares": m["pares"], "medidas": _modelo["medidas"], "zonas": zonas, "costa": costa, "orilla": orilla}
 
 
 async def calcular(ahora=None):
@@ -185,13 +191,38 @@ async def actualizar_medida(supabase):
         logger.error(f"🌊 Agitación medida: {e!r}")
 
 
+async def mirar_salida(supabase, ahora=None):
+    """¿A qué hora podría salirse el mar? Con el último pronóstico de olas y el nivel que miden hoy los mareógrafos."""
+    v, ahora = _ultima["v"], ahora or datetime.now(timezone.utc)
+    if not v:
+        return
+    n = (await asyncio.to_thread(lambda: supabase.rpc("nivel_3_dias", {}).execute())).data or []
+    s = sobre_marea(_marea, n, ahora)
+    if not s:                        # sin mareógrafos suficientes no se calcula; el anterior vence solo
+        return
+    d = pronostico(_marea, s, v["orilla"], datetime.fromisoformat(v["desde"]).replace(tzinfo=timezone.utc) + timedelta(hours=5))
+    nuevo = _salida.get("clave") != (v["corrida"], v["desde"])
+    _salida.update(t=ahora, v=d, desde=v["desde"], clave=(v["corrida"], v["desde"]))
+    if nuevo:                        # uno por corrida, para medir después cuánto acertó
+        await asyncio.to_thread(lambda: supabase.table("wave_estimates").update({"desborde": d}).eq("corrida", v["corrida"])
+                                .eq("desde", v["desde"]).eq("modelo", v["modelo"]).execute())
+
+
+async def actualizar_salida(supabase):
+    try:
+        await mirar_salida(supabase)
+    except Exception as e:
+        logger.error(f"🌊 ¿Podría salirse el mar?: {e!r}")
+
+
 def vigente(ahora=None):
     """El último pronóstico, o None si tiene más de 36 horas: uno viejo no se muestra."""
     v = _ultima["v"]
     if not v or (ahora or datetime.now(timezone.utc)) - datetime.fromisoformat(v["corrida"]) > timedelta(hours=36):
         return None
     fresco = _medido["t"] and (ahora or datetime.now(timezone.utc)) - _medido["t"] < timedelta(hours=1)
-    return {**v, "medido": _medido["v"] if fresco else []}
+    salida = _salida["t"] and _salida["desde"] == v["desde"] and (ahora or datetime.now(timezone.utc)) - _salida["t"] < timedelta(hours=3)
+    return {**{k: x for k, x in v.items() if k != "orilla"}, "medido": _medido["v"] if fresco else [], "desborde": _salida["v"] if salida else None}
 
 
 # ─── Entrega semanal desde GitHub Actions ───

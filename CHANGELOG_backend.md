@@ -5,6 +5,12 @@
 
 ---
 
+## [v2.9.0] — 23/12/2026 · ¿Podría salirse el mar?
+- `desborde.py` v1.0: junta la marea alta, lo que el mar está por encima de ella (El Niño) y la ola larga; por puerto y día dice a qué hora podría salirse el mar.
+- `modelo_marea.json`: marea de nueve puertos, ajustada con los mareógrafos de abril a diciembre de 2026.
+- SQL `2026-12-23_mar_se_sale.sql`: columna `desborde` en `wave_estimates` y función `nivel_3_dias()`, solo para el servidor.
+- No enciende la sirena ni manda avisos por Telegram.
+
 ## [v2.8.0] — 23/12/2026 · La ola larga y su efecto en la costa
 
 ### Agregado
