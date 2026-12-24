@@ -1,0 +1,34 @@
+# Reentrenamiento semanal del pronóstico de oleaje con olas medidas por satélite.
+# El backend exige este nombre de archivo y la rama main (olas_estimacion.py): si se cambia aquí, se cambia allá.
+name: Reentrenamiento semanal del oleaje
+on:
+  schedule:
+    - cron: "20 9 * * 0"      # domingos, 4:20 a. m. de Lima
+  workflow_dispatch:
+permissions:
+  contents: write              # guarda los datos en la rama datos-olas
+  id-token: write              # pase firmado para identificarse ante el backend
+concurrency: olas-reentreno
+jobs:
+  reentrenar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: datos-olas, path: datos-olas}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements-reentreno.txt
+      - run: python olas_reentreno.py datos-olas
+        env:
+          BACKEND_URL: https://cnat-backend-1.onrender.com
+          COPERNICUSMARINE_SERVICE_USERNAME: juliomarchena
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+      - name: Guardar los datos de la semana
+        run: |
+          cd datos-olas
+          git config user.name "OceanWatch" && git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Semana del $(date +%F)" && git push -q origin HEAD:datos-olas; }

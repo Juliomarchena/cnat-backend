@@ -1,0 +1,16 @@
+name: Prueba relieve Callao
+on: {push: {branches: [prueba-inundacion]}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q rasterio numpy requests
+      - run: python r.py
+        continue-on-error: true
+      - run: |
+          git config user.name x; git config user.email x@x; git checkout --orphan datos-prueba-inundacion; git rm -rfq --cached .; git add -f out; git commit -qm datos; git push -f origin datos-prueba-inundacion
