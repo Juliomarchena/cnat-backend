@@ -4,5 +4,5 @@ for z in (10,11):
     a,b=t(-11.6,-77.6,z); c,d=t(-12.45,-76.5,z)
     for x in range(a,c+1):
         for y in range(b,d+1):
-            r=requests.get(f'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',headers={'User-Agent':'Mozilla/5.0','Referer':'https://cnat-frontend.vercel.app/'})
+            r=requests.get(f'https://tile.openstreetmap.org/{z}/{x}/{y}.png',headers={'User-Agent':'mapa-vista-previa/1.0'})
             if r.ok: open(f'out/t/{z}_{x}_{y}.png','wb').write(r.content)
