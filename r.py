@@ -1,7 +1,8 @@
-import os,requests,time; os.makedirs('out',exist_ok=True)
-q='''[out:json][timeout:120][bbox:-12.35,-77.25,-11.75,-76.85];(nwr[emergency=assembly_point];nwr[evacuation_route];nwr["hazard"="tsunami"];nwr["tsunami"];nwr["emergency"="evacuation_site"];nwr["information"="evacuation_plan"];relation[type=evacuation];nwr["name"~"vacuaci|tsunami",i];);out tags center;'''
-for u in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
-    try:
-        r=requests.post(u,data={'data':q},timeout=150,headers={'User-Agent':'oceanwatch'}); print(r.status_code)
-        if r.ok: open('out/log.txt','w').write(r.text); break
-    except Exception as e: print(e)
+import os,math,requests; os.makedirs('out/t',exist_ok=True); open('out/log.txt','w').write('x')
+def t(la,lo,z): n=2**z; return int((lo+180)/360*n),int((1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*n)
+for z in (10,11):
+    a,b=t(-11.6,-77.6,z); c,d=t(-12.45,-76.5,z)
+    for x in range(a,c+1):
+        for y in range(b,d+1):
+            r=requests.get(f'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',headers={'User-Agent':'Mozilla/5.0','Referer':'https://cnat-frontend.vercel.app/'})
+            if r.ok: open(f'out/t/{z}_{x}_{y}.png','wb').write(r.content)
