@@ -10,5 +10,5 @@ def baja(n,us):
             except Exception as e: log(n,str(e)[:100])
         time.sleep(20)
 S=['https://coastwatch.pfeg.noaa.gov/erddap/griddap/','https://upwell.pfeg.noaa.gov/erddap/griddap/','https://polarwatch.noaa.gov/erddap/griddap/']
-baja('gebco',[s+'GEBCO_2020.csv?elevation'+q for s in S])
+baja('reg',[s+'GEBCO_2020.csv?elevation[(-18):4:(-6)][(-84):4:(-74)]' for s in S])
 baja('sen',[s+'GEBCO_2020.csv?elevation[(37.9):1:(38.4)][(140.7):1:(141.7)]' for s in S])
